@@ -11,12 +11,17 @@ export const siteConfig = {
   phoneHref: "tel:+381641220286",
   phoneIntl: "+381641220286",
   whatsappNumber: "381641220286",
-  viberHref: "viber://chat?number=%2B381641220286",
   email: "dmilinkovic9@gmail.com",
   emailHref: "mailto:dmilinkovic9@gmail.com",
-  // Placeholders — zameniti pravim podacima iz docs/content-todo.md
-  address: "Adresa ateljea — u pripremi",
-  city: "",
+  address: "Krnjesevacka 27",
+  postalAddress: "Krnjesevacka 27, 11277 Ugrinovci",
+  city: "Ugrinovci",
+  latitude: 44.87713638014079,
+  longitude: 20.18240133029295,
+  googleMapsUrl:
+    "https://www.google.com/maps/dir/?api=1&destination=44.87713638014079%2C20.18240133029295",
+  googleMapsEmbedUrl:
+    "https://www.google.com/maps?q=44.87713638014079%2C20.18240133029295&z=15&output=embed",
   hours: "Termini po dogovoru",
   instagramHandle: "",
   instagramUrl: "",

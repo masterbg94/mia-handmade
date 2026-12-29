@@ -44,7 +44,7 @@ export function BookingForm() {
 
   const composedMessage = useMemo(() => {
     const lines = [
-      `Zdravo! Zovem se ${name.trim() || "…"}.`,
+      `Zdravo! Ja sam ${name.trim() || "…"}.`,
       `Zanima me: ${serviceLabel || "…"}.`,
     ]
     if (garment.trim()) lines.push(`Tip odeće: ${garment.trim()}.`)
@@ -87,7 +87,7 @@ export function BookingForm() {
 
   return (
     <form
-      className="border border-line bg-cream p-6 sm:p-8"
+      className="border border-line bg-cream p-5 sm:p-8"
       onSubmit={(event) => event.preventDefault()}
       noValidate
       aria-label="Forma za zakazivanje termina"
@@ -252,19 +252,11 @@ export function BookingForm() {
           <Phone className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
           Pozovite: {siteConfig.phoneDisplay}
         </a>
-        <a
-          href={siteConfig.viberHref}
-          className="inline-flex min-h-11 items-center gap-2 no-underline transition-colors hover:text-oxblood"
-        >
-          <Phone className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
-          Viber
-        </a>
       </div>
 
       <p className="mt-5 text-xs leading-relaxed text-muted">
         Podaci iz forme se ne čuvaju na sajtu. Klikom na WhatsApp otvara se vaša
-        aplikacija sa gotovom porukom koju šaljete direktno ateljeu. Ako WhatsApp ne
-        radi, kopirajte poruku i pošaljite je na telefon ili email.
+        aplikacija sa gotovom porukom koju šaljete direktno ateljeu.
       </p>
     </form>
   )

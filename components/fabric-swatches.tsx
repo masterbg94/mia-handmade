@@ -10,12 +10,13 @@ export function FabricSwatches({ className = "" }: { className?: string }) {
 
   return (
     <div className={`grid gap-6 lg:grid-cols-12 lg:items-stretch ${className}`}>
-      <div className="relative min-h-[22rem] overflow-hidden bg-sand lg:col-span-7 lg:min-h-[32rem]">
+      <div className="relative min-h-[18rem] overflow-hidden bg-sand sm:min-h-[22rem] lg:col-span-7 lg:min-h-[32rem]">
         {materials.map((item, index) => (
           <Image
             key={item.name}
             src={item.image}
-            alt={item.alt}
+            alt={index === active ? item.alt : ""}
+            aria-hidden={index !== active}
             fill
             sizes="(max-width: 1024px) 100vw, 58vw"
             className={`object-cover transition-all duration-700 ease-out ${
@@ -24,7 +25,10 @@ export function FabricSwatches({ className = "" }: { className?: string }) {
           />
         ))}
         <div className="absolute inset-0 bg-gradient-to-t from-coal/55 via-transparent to-transparent" />
-        <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4 text-bone">
+        <div
+          className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4 text-bone"
+          aria-live="polite"
+        >
           <div>
             <p className="label uppercase tracking-[0.15em] text-bone/70">
               Materijal
@@ -41,7 +45,7 @@ export function FabricSwatches({ className = "" }: { className?: string }) {
         </div>
       </div>
 
-      <div className="flex flex-col justify-between border border-line bg-cream p-6 sm:p-8 lg:col-span-5">
+      <div className="flex flex-col justify-between border border-line bg-cream p-5 sm:p-8 lg:col-span-5">
         <div>
           <p className="eyebrow text-oxblood">Izbor materijala</p>
           <h3 className="mt-4 font-display text-[clamp(1.8rem,2.8vw,2.6rem)] leading-[1.03] tracking-[-0.02em]">
@@ -52,7 +56,11 @@ export function FabricSwatches({ className = "" }: { className?: string }) {
             Zato tkaninu birate na konsultaciji, uz uzorke i naš savet.
           </p>
 
-          <div className="mt-7 flex flex-col" role="group" aria-label="Izaberite materijal">
+          <div
+            className="mt-6 grid grid-cols-2 border-b border-line sm:mt-7 sm:flex sm:flex-col"
+            role="group"
+            aria-label="Izaberite materijal"
+          >
             {materials.map((item, index) => {
               const isActive = index === active
               return (
@@ -60,8 +68,9 @@ export function FabricSwatches({ className = "" }: { className?: string }) {
                   key={item.name}
                   type="button"
                   aria-pressed={isActive}
+                  aria-controls="active-material-description"
                   onClick={() => setActive(index)}
-                  className={`flex min-h-[3.4rem] items-center gap-4 border-t border-line py-3 text-left transition-colors last:border-b ${
+                  className={`flex min-h-[3.25rem] items-center gap-3 border-t border-line py-3 pr-3 text-left transition-colors sm:min-h-[3.4rem] sm:pr-0 ${
                     isActive ? "text-oxblood" : "text-ink/65 hover:text-ink"
                   }`}
                 >
@@ -71,7 +80,7 @@ export function FabricSwatches({ className = "" }: { className?: string }) {
                       style={{ backgroundColor: item.color }}
                       aria-hidden="true"
                     />
-                    <span className="font-display text-[1.35rem] leading-none">
+                    <span className="font-display text-[1.15rem] leading-none sm:text-[1.35rem]">
                       {item.name}
                     </span>
                   </span>
@@ -81,7 +90,11 @@ export function FabricSwatches({ className = "" }: { className?: string }) {
           </div>
         </div>
 
-        <p className="mt-6 border-t border-line pt-5 text-sm leading-relaxed text-muted">
+        <p
+          id="active-material-description"
+          className="mt-6 border-t border-line pt-5 text-sm leading-relaxed text-muted"
+          aria-live="polite"
+        >
           {material.description}
         </p>
       </div>

@@ -42,7 +42,7 @@ export default function ProcessPage() {
             {processSteps.map((step) => (
               <article
                 key={step.title}
-                className="grid gap-6 border-b border-line py-10 sm:py-12 lg:grid-cols-12 lg:gap-10"
+                className="grid gap-4 border-b border-line py-7 sm:gap-6 sm:py-12 lg:grid-cols-12 lg:gap-10"
                 data-reveal
               >
                 <div className="lg:col-span-3">
@@ -77,7 +77,7 @@ export default function ProcessPage() {
       </section>
 
       <section className="dark-section bg-coal text-bone">
-        <div className="wrap grid gap-12 py-20 sm:py-24 lg:grid-cols-12 lg:gap-16">
+        <div className="wrap grid gap-8 py-12 sm:gap-12 sm:py-24 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5" data-reveal>
             <p className="eyebrow flex items-center gap-3 text-brass">
               <span className="inline-block h-px w-8 bg-brass" aria-hidden="true" />
@@ -144,11 +144,11 @@ export default function ProcessPage() {
             </p>
           </div>
 
-          <div className="mt-12 grid gap-px border-t border-line sm:grid-cols-2 lg:grid-cols-4" data-reveal>
+          <div className="mt-8 grid gap-px border-t border-line sm:mt-12 sm:grid-cols-2 lg:grid-cols-4" data-reveal>
             {timeframes.map((item) => (
               <div
                 key={item.label}
-                className="border-b border-line py-7 sm:border-b-0 sm:border-l sm:px-6 sm:first:border-l-0 sm:first:pl-0 lg:pr-6"
+                className="border-b border-line py-5 sm:border-b-0 sm:border-l sm:px-6 sm:py-7 sm:first:border-l-0 sm:first:pl-0 lg:pr-6"
               >
                 <h3 className="min-h-[2.6rem] font-display text-[1.3rem] leading-tight">
                   {item.label}
@@ -161,7 +161,7 @@ export default function ProcessPage() {
             ))}
           </div>
 
-          <div className="mt-10 border border-line bg-cream p-6 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-8" data-reveal>
+          <div className="mt-8 border border-line bg-cream p-5 sm:mt-10 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-8" data-reveal>
             <div>
               <p className="font-display text-[1.5rem] leading-tight">
                 Imate čvrst datum događaja?

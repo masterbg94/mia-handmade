@@ -68,8 +68,8 @@ export default function ServicesPage() {
               index % 2 === 1 ? "bg-cream" : "bg-bone"
             }`}
           >
-            <div className="wrap py-16 sm:py-20 lg:py-28">
-              <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
+            <div className="wrap py-12 sm:py-20 lg:py-28">
+              <div className="grid gap-7 lg:grid-cols-12 lg:items-center lg:gap-16">
                 <div
                   className={`relative aspect-[4/5] overflow-hidden bg-sand lg:col-span-5 ${
                     reversed ? "lg:order-2" : ""
@@ -94,11 +94,11 @@ export default function ServicesPage() {
                   <h2 className="mt-4 font-display text-[clamp(2.2rem,4.3vw,3.9rem)] leading-[0.98] tracking-[-0.03em]">
                     {service.title}
                   </h2>
-                  <p className="mt-6 max-w-2xl text-[1rem] leading-relaxed text-muted">
+                  <p className="mt-4 max-w-2xl text-[1rem] leading-relaxed text-muted sm:mt-6">
                     {service.description}
                   </p>
 
-                  <div className="mt-8 grid gap-7 border-t border-line pt-7 sm:grid-cols-2">
+                  <div className="mt-6 grid gap-6 border-t border-line pt-6 sm:mt-8 sm:gap-7 sm:pt-7 sm:grid-cols-2">
                     <div>
                       <h3 className="label text-muted">Šta uključuje</h3>
                       <ul className="mt-4 space-y-2.5">
@@ -126,7 +126,7 @@ export default function ServicesPage() {
                     </div>
                   </div>
 
-                  <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                  <div className="mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap">
                     <Link
                       href={`/kontakt?usluga=${service.slug}`}
                       className="btn btn-primary"
@@ -150,7 +150,7 @@ export default function ServicesPage() {
 
       {/* Mini vodic */}
       <section id="mini-vodic" className="scroll-mt-[calc(var(--header-h)+1.5rem)] section bg-bone">
-        <div className="wrap grid gap-10 lg:grid-cols-12 lg:gap-14">
+        <div className="wrap grid gap-8 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-5" data-reveal>
             <p className="eyebrow flex items-center gap-3 text-oxblood">
               <span className="inline-block h-px w-8 bg-rosewood" aria-hidden="true" />

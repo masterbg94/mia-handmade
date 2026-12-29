@@ -418,6 +418,12 @@ h4,
   }
 }
 
+@media (max-width: 639px) {
+  .section {
+    padding-block: 3rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

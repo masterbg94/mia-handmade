@@ -42,13 +42,13 @@ export default function FaqPage() {
       />
 
       <section className="section bg-bone">
-        <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="wrap grid gap-8 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-8">
             <FaqAccordion items={faqs} openFirst />
           </div>
 
           <aside className="lg:col-span-4" data-reveal>
-            <div className="border border-line bg-cream p-6 sm:p-8 lg:sticky lg:top-[calc(var(--header-h)+2rem)]">
+            <div className="border border-line bg-cream p-5 sm:p-8 lg:sticky lg:top-[calc(var(--header-h)+2rem)]">
               <p className="eyebrow text-oxblood">Ipak vas nešto zanima?</p>
               <h2 className="mt-4 font-display text-[clamp(1.8rem,2.6vw,2.4rem)] leading-[1.03] tracking-[-0.02em]">
                 Nema glupih pitanja.

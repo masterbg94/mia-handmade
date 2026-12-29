@@ -84,7 +84,15 @@ const jsonLd = {
       priceRange: "$$",
       address: {
         "@type": "PostalAddress",
+        streetAddress: siteConfig.postalAddress,
+        postalCode: "11277",
+        addressLocality: siteConfig.city,
         addressCountry: "RS",
+      },
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: siteConfig.latitude,
+        longitude: siteConfig.longitude,
       },
       areaServed: "RS",
       makesOffer: services.map((service) => ({

@@ -50,7 +50,7 @@ export default function AboutPage() {
 
       {/* Story */}
       <section className="section bg-bone">
-        <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="wrap grid gap-8 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5" data-reveal>
             <div className="relative aspect-[4/5] overflow-hidden bg-sand">
               <Image
@@ -110,7 +110,7 @@ export default function AboutPage() {
 
       {/* 3D */}
       <section className="dark-section relative overflow-hidden bg-coal text-bone">
-        <div className="wrap py-20 sm:py-24">
+        <div className="wrap py-12 sm:py-24">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end" data-reveal>
             <div className="lg:col-span-7">
               <p className="eyebrow flex items-center gap-3 text-brass">
@@ -128,7 +128,7 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="mt-12" data-reveal>
+          <div className="mt-8 sm:mt-12" data-reveal>
             <Atelier3DWrapper />
           </div>
         </div>
@@ -154,11 +154,11 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="mt-12 grid gap-px sm:grid-cols-2" data-reveal-group>
+          <div className="mt-8 grid gap-px sm:mt-12 sm:grid-cols-2" data-reveal-group>
             {principles.map((item) => (
               <article
                 key={item.title}
-                className="border border-line bg-cream p-7 sm:p-9"
+                className="border border-line bg-cream p-5 sm:p-9"
               >
                 <span className="block h-px w-8 bg-rosewood" aria-hidden="true" />
                 <h3 className="mt-4 font-display text-[clamp(1.6rem,2.5vw,2.2rem)] leading-[1.04] tracking-[-0.02em]">
@@ -175,7 +175,7 @@ export default function AboutPage() {
 
       {/* Image + craft */}
       <section className="border-y border-line bg-blush">
-        <div className="wrap grid gap-10 py-16 sm:py-20 lg:grid-cols-12 lg:items-center lg:gap-16">
+        <div className="wrap grid gap-7 py-12 sm:gap-10 sm:py-20 lg:grid-cols-12 lg:items-center lg:gap-16">
           <div className="relative aspect-[5/4] overflow-hidden bg-sand lg:col-span-6" data-reveal>
             <Image
               src="/images/about-cutting.jpg"
@@ -195,7 +195,7 @@ export default function AboutPage() {
               <br />
               najviše govori.
             </h2>
-            <p className="mt-6 max-w-lg text-[0.98rem] leading-relaxed text-muted">
+            <p className="mt-4 max-w-lg text-[0.98rem] leading-relaxed text-muted sm:mt-6">
               Unutrašnji šavovi, postava, učvršćenja i završna obrada mesta su na
               kojima se prepoznaje ozbiljan rad. Kada komad obučete, ne razmišljate
               o njima — i upravo je to cilj.

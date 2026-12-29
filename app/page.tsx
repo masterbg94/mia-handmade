@@ -178,7 +178,7 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="mt-14 grid gap-x-8 gap-y-14 md:grid-cols-2 lg:gap-x-12">
+          <div className="mt-8 grid gap-x-6 gap-y-10 sm:mt-12 md:grid-cols-2 lg:gap-x-12 lg:gap-y-14">
             {services.map((service, index) => (
               <article
                 key={service.slug}
@@ -199,7 +199,7 @@ export default function HomePage() {
                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                     />
                   </div>
-                  <div className="mt-5 flex items-start justify-between gap-6">
+                  <div className="mt-4 flex items-start justify-between gap-4 sm:mt-5 sm:gap-6">
                     <div>
                       <h3 className="card-title text-ink transition-colors group-hover:text-oxblood">
                         {service.title}
@@ -220,8 +220,8 @@ export default function HomePage() {
       </section>
 
       {/* Mini quiz */}
-      <section className="border-y border-line bg-cream py-16 sm:py-20 lg:py-24">
-        <div className="wrap grid gap-10 lg:grid-cols-12 lg:gap-14">
+      <section className="border-y border-line bg-cream py-12 sm:py-20 lg:py-24">
+        <div className="wrap grid gap-8 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-5" data-reveal>
             <p className="eyebrow flex items-center gap-3 text-oxblood">
               <span className="inline-block h-px w-8 bg-rosewood" aria-hidden="true" />
@@ -274,7 +274,7 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:auto-rows-[16rem] xl:auto-rows-[18rem]">
+          <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-4 lg:grid-cols-4 lg:auto-rows-[16rem] xl:auto-rows-[18rem]">
             {featuredWorks.map((work, index) => {
               const layout =
                 index === 0
@@ -323,7 +323,7 @@ export default function HomePage() {
 
       {/* Process */}
       <section className="dark-section section bg-coal text-bone">
-        <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="wrap grid gap-8 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5" data-reveal>
             <div className="relative aspect-[4/5] overflow-hidden bg-[#2a1e1a]">
               <Image
@@ -356,11 +356,11 @@ export default function HomePage() {
               </p>
             </div>
 
-            <ol className="mt-9 border-t border-bone/12" data-reveal>
+            <ol className="mt-7 border-t border-bone/12 sm:mt-9" data-reveal>
               {processSteps.map((step) => (
                 <li
                   key={step.title}
-                  className="grid gap-1.5 border-b border-bone/12 py-5 sm:grid-cols-[1fr_1fr] sm:items-baseline sm:gap-6"
+                  className="grid gap-1.5 border-b border-bone/12 py-4 sm:grid-cols-[1fr_1fr] sm:items-baseline sm:gap-6 sm:py-5"
                 >
                   <h3 className="font-display text-[1.5rem] leading-[1.08] tracking-[-0.015em]">
                     {step.title}
@@ -402,7 +402,7 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="mt-12">
+          <div className="mt-8 sm:mt-12">
             <FabricSwatches />
           </div>
         </div>
@@ -410,7 +410,7 @@ export default function HomePage() {
 
       {/* Testimonials */}
       <section className="border-y border-line bg-blush">
-        <div className="wrap py-20 sm:py-24">
+        <div className="wrap py-12 sm:py-24">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div data-reveal>
               <p className="eyebrow flex items-center gap-3 text-oxblood">
@@ -429,11 +429,11 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="mt-12 grid gap-5 md:grid-cols-3" data-reveal-group>
+          <div className="mt-8 grid gap-4 sm:mt-12 sm:gap-5 md:grid-cols-3" data-reveal-group>
             {testimonials.map((testimonial) => (
               <figure
                 key={testimonial.name}
-                className="flex h-full flex-col justify-between border border-line bg-bone p-6 sm:p-7"
+                className="flex h-full flex-col justify-between border border-line bg-bone p-5 sm:p-7"
               >
                 <Quote
                   className="h-6 w-6 text-oxblood/40"
@@ -457,7 +457,7 @@ export default function HomePage() {
 
       {/* FAQ */}
       <section className="section bg-bone">
-        <div className="wrap grid gap-10 lg:grid-cols-12 lg:gap-16">
+        <div className="wrap grid gap-8 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5" data-reveal>
             <p className="eyebrow flex items-center gap-3 text-oxblood">
               <span className="inline-block h-px w-8 bg-rosewood" aria-hidden="true" />

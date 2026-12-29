@@ -117,7 +117,7 @@ export function GalleryGrid() {
         })}
       </div>
 
-      <div className="mt-8 grid auto-rows-[13rem] grid-flow-dense grid-cols-2 gap-3 sm:auto-rows-[15rem] lg:grid-cols-4 lg:auto-rows-[15.5rem]">
+      <div className="mt-6 grid auto-rows-[11rem] grid-flow-dense grid-cols-2 gap-3 sm:mt-8 sm:auto-rows-[15rem] lg:grid-cols-4 lg:auto-rows-[15.5rem]">
         {filtered.map((item, index) => (
           <button
             key={item.id}

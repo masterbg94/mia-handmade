@@ -68,7 +68,7 @@ export function ServiceQuiz({ className = "" }: { className?: string }) {
 
   return (
     <div
-      className={`border border-line bg-cream p-6 sm:p-8 lg:p-10 ${className}`}
+      className={`border border-line bg-cream p-5 sm:p-8 lg:p-10 ${className}`}
       aria-live="polite"
     >
       <div className="flex items-center justify-between gap-4 border-b border-line pb-5">

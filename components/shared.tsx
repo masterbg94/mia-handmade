@@ -21,7 +21,7 @@ export function FaqAccordion({
           className="faq-item group border-b border-line"
           open={openFirst && index === 0}
         >
-          <summary className="flex items-start justify-between gap-6 py-5 text-left font-display text-[1.3rem] leading-snug tracking-[-0.01em] transition-colors sm:text-[1.5rem]">
+          <summary className="flex items-start justify-between gap-4 py-4 text-left font-display text-[1.3rem] leading-snug tracking-[-0.01em] transition-colors sm:gap-6 sm:py-5 sm:text-[1.5rem]">
             <span>{item.question}</span>
             <span
               className="faq-icon mt-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-ink/20 text-ink"
@@ -37,7 +37,7 @@ export function FaqAccordion({
               </svg>
             </span>
           </summary>
-          <div className="max-w-3xl pb-6 pr-10 text-[0.95rem] leading-relaxed text-muted">
+          <div className="max-w-3xl pb-5 pr-10 text-[0.95rem] leading-relaxed text-muted sm:pb-6">
             <p>{item.answer}</p>
           </div>
         </details>
@@ -56,7 +56,7 @@ type PageHeroProps = {
 
 export function PageHero({ eyebrow, title, intro, meta, children }: PageHeroProps) {
   return (
-    <section className="relative overflow-hidden border-b border-line bg-bone pb-14 pt-[calc(var(--header-h)+4rem)] sm:pb-18 sm:pt-[calc(var(--header-h)+5.5rem)]">
+    <section className="relative overflow-hidden border-b border-line bg-bone pb-10 pt-[calc(var(--header-h)+2.5rem)] sm:pb-18 sm:pt-[calc(var(--header-h)+5.5rem)]">
       <div className="wrap">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-9" data-reveal-group>
@@ -117,7 +117,7 @@ export function CtaBand({
         className="pointer-events-none absolute -right-4 top-10 h-[22rem] w-[22rem] rounded-full border border-dashed border-bone/15"
       />
 
-      <div className="wrap relative grid gap-10 py-20 sm:py-24 lg:grid-cols-12 lg:items-end">
+      <div className="wrap relative grid gap-6 py-12 sm:gap-10 sm:py-24 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-8" data-reveal>
           <p className="eyebrow flex items-center gap-3 text-bone/70">
             <span className="inline-block h-px w-8 bg-bone/50" aria-hidden="true" />
@@ -126,7 +126,7 @@ export function CtaBand({
           <h2 className="mt-5 max-w-3xl font-display text-[clamp(2.5rem,5.4vw,5rem)] leading-[0.96] tracking-[-0.03em]">
             {title}
           </h2>
-          <p className="mt-6 max-w-xl text-[0.98rem] leading-relaxed text-bone/75">
+          <p className="mt-4 max-w-xl text-[0.98rem] leading-relaxed text-bone/75 sm:mt-6">
             {description}
           </p>
         </div>

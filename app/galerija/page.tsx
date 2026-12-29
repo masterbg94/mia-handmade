@@ -42,7 +42,7 @@ export default function GalleryPage() {
       </section>
 
       <section className="border-y border-line bg-blush">
-        <div className="wrap py-16 sm:py-20 lg:py-24">
+        <div className="wrap py-12 sm:py-20 lg:py-24">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div data-reveal>
               <p className="eyebrow flex items-center gap-3 text-oxblood">
@@ -59,7 +59,7 @@ export default function GalleryPage() {
             </p>
           </div>
 
-          <div className="mt-12 grid gap-5 lg:grid-cols-2">
+          <div className="mt-8 grid gap-4 sm:mt-12 sm:gap-5 lg:grid-cols-2">
             {beforeAfterPairs.map((pair, index) => (
               <div
                 key={pair.id}
@@ -71,7 +71,7 @@ export default function GalleryPage() {
             ))}
           </div>
 
-          <div className="mt-12 flex flex-col gap-4 sm:flex-row" data-reveal>
+          <div className="mt-8 flex flex-col gap-3 sm:mt-12 sm:flex-row sm:gap-4" data-reveal>
             <Link href="/kontakt" className="btn btn-primary">
               Zakažite termin za prepravku
               <ArrowUpRight className="h-4 w-4" strokeWidth={1.6} />

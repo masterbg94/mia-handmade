@@ -112,7 +112,7 @@ export function Atelier3DWrapper({ className = "" }: { className?: string }) {
         )}
       </div>
 
-      <div className="flex flex-col justify-between border-t border-bone/12 bg-coal p-6 text-bone sm:p-8 lg:col-span-5 lg:border-l lg:border-t-0">
+      <div className="flex flex-col justify-between border-t border-bone/12 bg-coal p-5 text-bone sm:p-8 lg:col-span-5 lg:border-l lg:border-t-0">
         <div>
           <p className="label uppercase tracking-[0.15em] text-brass">
             Detalji iz ateljea

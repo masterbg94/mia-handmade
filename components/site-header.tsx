@@ -130,7 +130,7 @@ export function SiteHeader() {
           <div className="flex items-center gap-3">
             <Link
               href="/kontakt"
-              className="btn btn-primary hidden !min-h-[2.65rem] !px-4 !text-[0.64rem] lg:inline-flex"
+              className="btn btn-primary hidden !min-h-[2.65rem] !px-4 lg:inline-flex"
             >
               Zakažite termin
               <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.6} />
@@ -196,7 +196,7 @@ export function SiteHeader() {
               Zakažite termin
               <ArrowUpRight className="h-4 w-4" strokeWidth={1.6} />
             </Link>
-            <div className="flex flex-wrap gap-x-6 gap-y-2 pt-2 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-muted">
+            <div className="flex flex-wrap gap-x-6 gap-y-2 pt-2 label uppercase tracking-[0.12em] text-muted">
               <a href={siteConfig.phoneHref} tabIndex={open ? 0 : -1} className="no-underline hover:text-oxblood">
                 {siteConfig.phoneDisplay}
               </a>

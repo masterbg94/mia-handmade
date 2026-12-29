@@ -45,7 +45,7 @@ export default function AboutPage() {
           </>
         }
         intro="Mia handmade je posvećen ručnom i mašinskom šivenju po meri — od venčanica i svečanih haljina, preko muške odeće i kostima, do prepravki koje omiljenim komadima vraćaju pravu meru."
-        meta={["Atelje po meri", "Ručni rad", "4 usluge"]}
+        meta={["Atelje po meri", "Ručni rad", "Po vašoj meri"]}
       />
 
       {/* Story */}
@@ -63,7 +63,7 @@ export default function AboutPage() {
                 className="object-cover"
               />
             </div>
-            <div className="mt-4 flex items-center justify-between gap-4 font-mono text-[0.62rem] uppercase tracking-[0.13em] text-muted">
+            <div className="mt-4 flex items-center justify-between gap-4 label uppercase tracking-[0.13em] text-muted">
               <span>Atelje Mia handmade</span>
               <span>Ilustrativna fotografija</span>
             </div>
@@ -71,7 +71,7 @@ export default function AboutPage() {
 
           <div className="lg:col-span-7" data-reveal>
             <p className="eyebrow flex items-center gap-3 text-oxblood">
-              <span className="inline-block h-px w-8 bg-oxblood" aria-hidden="true" />
+              <span className="inline-block h-px w-8 bg-rosewood" aria-hidden="true" />
               Naš pristup
             </p>
             <h2 className="section-title mt-5">
@@ -140,7 +140,7 @@ export default function AboutPage() {
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end" data-reveal>
             <div className="lg:col-span-7">
               <p className="eyebrow flex items-center gap-3 text-oxblood">
-                <span className="inline-block h-px w-8 bg-oxblood" aria-hidden="true" />
+                <span className="inline-block h-px w-8 bg-rosewood" aria-hidden="true" />
                 Kako radimo
               </p>
               <h2 className="section-title mt-5">
@@ -160,7 +160,7 @@ export default function AboutPage() {
                 key={item.title}
                 className="border border-line bg-cream p-7 sm:p-9"
               >
-                <span className="block h-px w-8 bg-oxblood/50" aria-hidden="true" />
+                <span className="block h-px w-8 bg-rosewood" aria-hidden="true" />
                 <h3 className="mt-4 font-display text-[clamp(1.6rem,2.5vw,2.2rem)] leading-[1.04] tracking-[-0.02em]">
                   {item.title}
                 </h3>
@@ -174,7 +174,7 @@ export default function AboutPage() {
       </section>
 
       {/* Image + craft */}
-      <section className="border-y border-line bg-cream">
+      <section className="border-y border-line bg-blush">
         <div className="wrap grid gap-10 py-16 sm:py-20 lg:grid-cols-12 lg:items-center lg:gap-16">
           <div className="relative aspect-[5/4] overflow-hidden bg-sand lg:col-span-6" data-reveal>
             <Image
@@ -187,7 +187,7 @@ export default function AboutPage() {
           </div>
           <div className="lg:col-span-6" data-reveal>
             <p className="eyebrow flex items-center gap-3 text-oxblood">
-              <span className="inline-block h-px w-8 bg-oxblood" aria-hidden="true" />
+              <span className="inline-block h-px w-8 bg-rosewood" aria-hidden="true" />
               Detalj
             </p>
             <h2 className="mt-5 font-display text-[clamp(2.1rem,4vw,3.6rem)] leading-[1] tracking-[-0.03em]">

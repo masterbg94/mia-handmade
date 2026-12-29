@@ -1,7 +1,8 @@
 # Predlog dizajn izmena — Mia handmade
 
-Status: predlog za odobrenje. Uklanjanje brojeva je već primenjeno. Paleta,
-fontovi i ostale izmene čekaju odluku.
+Status: implementirano. Primenjena je preporučena topla paleta, Fraunces + DM
+Sans bez monospace labela, uklonjeni su svi indeksni brojevi i brojke iz meta
+podataka, a marquee traka je u Burgundy tonu.
 
 ## 1. Šta je već uklonjeno
 
@@ -167,20 +168,18 @@ JetBrains Mono i podići labele na `12px`.
 - CTA sekcija Burgundy sa Parchment tekstom i Brass detaljem.
 - Bez povećanja broja elemenata; akcenat je na toplini i čitljivosti.
 
-## 7. Otvorena pitanja
+## 7. Odluke i primena
 
-1. Paleta: predložena topla paleta (Parchment + Burgundy + Blush + Cocoa) ili
-   samo blaže zagrevanje postojeće palete bez nove Blush sekcije?
-2. Fontovi: Fraunces + DM Sans bez mono labela (preporuka), ili zadržati Manrope
-   i ukloniti samo JetBrains Mono?
-3. Brojke u meta podacima („4 usluge”, „5 koraka”, „14 radova”): ostaviti kao
-   informaciju ili ukloniti sve brojeve sa sajta?
-4. Marquee traka u Burgundy tonu: da ili ne?
+1. Paleta: primenjena je topla paleta Parchment + Burgundy + Blush + Cocoa, sa
+   Rosewood linijama i Warm Taupe sekundarnim tekstom.
+2. Fontovi: Fraunces ostaje display, DM Sans zamenjuje Manrope, JetBrains Mono je
+   uklonjen iz interfejsa. Sve labels su DM Sans 600, minimalno 12px.
+3. Brojke: uklonjeni su indeksni brojevi i brojke iz meta podataka. Preostale su
+   samo poslovne informacije kao što su rokovi i telefoni.
+4. Marquee: traka je u Burgundy tonu sa Parchment tekstom i Brass zvezdicom.
 
-## 8. Redosled primene kada se odobri
+Sekcije su raspoređene po planu: Blush trust strip i utisci, Linen vodič i forme,
+Cocoa tamne sekcije, Burgundy CTA i marquee, Cocoa footer sa Burgundy linijom.
 
-1. Tokeni u `app/globals.css` i zamena boja u komponentama.
-2. Fontovi u `app/layout.tsx` i uklanjanje mono labela kroz komponente.
-3. Sekcije po sekcijama: header, hero, marquee, kartice, galerija, 3D, footer.
-4. Kontrast audit i provera na 390px i 1440px.
-5. `tsc`, lint, build i browser provera svih stranica.
+Provera: `tsc`, lint, build, kontrast audit i browser provera svih stranica na
+390px i 1440px.

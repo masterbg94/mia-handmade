@@ -143,7 +143,7 @@ export function BookingForm() {
             className="input appearance-none bg-[length:14px] bg-[right_1rem_center] bg-no-repeat pr-10"
             style={{
               backgroundImage:
-                "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none'%3E%3Cpath d='m3 5 4 4 4-4' stroke='%231A1714' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\")",
+                "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none'%3E%3Cpath d='m3 5 4 4 4-4' stroke='%23241B18' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\")",
             }}
             value={service}
             onChange={(event) => {
@@ -213,7 +213,7 @@ export function BookingForm() {
       </div>
 
       <div className="mt-7 border border-line bg-bone/60 p-4">
-        <p className="mono-label text-muted">Pregled poruke</p>
+        <p className="label text-muted">Pregled poruke</p>
         <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-relaxed text-ink/85">
           {composedMessage}
         </p>

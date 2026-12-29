@@ -69,7 +69,7 @@ export default function ContactPage() {
           <div className="lg:col-span-5">
             <div data-reveal>
               <p className="eyebrow flex items-center gap-3 text-oxblood">
-                <span className="inline-block h-px w-8 bg-oxblood" aria-hidden="true" />
+                <span className="inline-block h-px w-8 bg-rosewood" aria-hidden="true" />
                 Direktan kontakt
               </p>
               <h2 className="mt-5 font-display text-[clamp(2rem,3.5vw,3.1rem)] leading-[1.02] tracking-[-0.025em]">
@@ -101,7 +101,7 @@ export default function ContactPage() {
                           )}
                         </span>
                         <span>
-                          <span className="mono-label block text-muted">
+                          <span className="label block text-muted">
                             {channel.label}
                           </span>
                           <span className="mt-1 block break-all text-[0.98rem] font-medium text-ink transition-colors group-hover:text-oxblood">
@@ -124,13 +124,13 @@ export default function ContactPage() {
             </ul>
 
             <div className="mt-8 grid gap-4 sm:grid-cols-2" data-reveal>
-              <div className="border border-line bg-cream p-5">
+              <div className="border border-line bg-blush p-5">
                 <MapPin
                   className="h-4 w-4 text-oxblood"
                   strokeWidth={1.5}
                   aria-hidden="true"
                 />
-                <p className="mono-label mt-3 text-muted">Adresa ateljea</p>
+                <p className="label mt-3 text-muted">Adresa ateljea</p>
                 <p className="mt-2 text-sm leading-relaxed text-ink/80">
                   {siteConfig.address}
                 </p>
@@ -138,13 +138,13 @@ export default function ContactPage() {
                   Tačna adresa i mapa biće dodati naknadno.
                 </p>
               </div>
-              <div className="border border-line bg-cream p-5">
+              <div className="border border-line bg-blush p-5">
                 <Clock
                   className="h-4 w-4 text-oxblood"
                   strokeWidth={1.5}
                   aria-hidden="true"
                 />
-                <p className="mono-label mt-3 text-muted">Radno vreme</p>
+                <p className="label mt-3 text-muted">Radno vreme</p>
                 <p className="mt-2 text-sm leading-relaxed text-ink/80">
                   {siteConfig.hours}
                 </p>

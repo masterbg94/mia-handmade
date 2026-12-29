@@ -61,7 +61,7 @@ export function PageHero({ eyebrow, title, intro, meta, children }: PageHeroProp
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-9" data-reveal-group>
             <p className="eyebrow flex items-center gap-3 text-oxblood">
-              <span className="inline-block h-px w-8 bg-oxblood" aria-hidden="true" />
+              <span className="inline-block h-px w-8 bg-rosewood" aria-hidden="true" />
               {eyebrow}
             </p>
             <h1 className="mt-5 max-w-5xl font-display text-[clamp(2.7rem,6.3vw,5.9rem)] leading-[0.94] tracking-[-0.035em]">
@@ -77,7 +77,7 @@ export function PageHero({ eyebrow, title, intro, meta, children }: PageHeroProp
 
           {meta && meta.length > 0 ? (
             <div className="lg:col-span-3">
-              <div className="flex flex-wrap gap-x-5 gap-y-2 border-t border-line pt-4 font-mono text-[0.65rem] uppercase tracking-[0.13em] text-muted lg:flex-col">
+              <div className="flex flex-wrap gap-x-5 gap-y-2 border-t border-line pt-4 label uppercase tracking-[0.13em] text-muted lg:flex-col">
                 {meta.map((item) => (
                   <span key={item}>{item}</span>
                 ))}

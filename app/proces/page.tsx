@@ -26,14 +26,14 @@ export default function ProcessPage() {
           </>
         }
         intro="Dobar komad nije sreća — to je red rada. Zato svaki projekat prolazi istih pet koraka, uz jasne dogovore o roku, probama i ceni."
-        meta={["5 koraka", "2–3 probe", "Jasan dogovor"]}
+        meta={["Korak po korak", "Probe po dogovoru", "Jasan dogovor"]}
       />
 
       <section className="section bg-bone">
         <div className="wrap">
           <div className="flex flex-col gap-3 border-b border-line pb-5 sm:flex-row sm:items-baseline sm:justify-between">
             <p className="eyebrow text-oxblood">Tok izrade</p>
-            <p className="font-mono text-[0.64rem] uppercase tracking-[0.14em] text-muted">
+            <p className="label text-muted">
               Od konsultacije do preuzimanja
             </p>
           </div>
@@ -46,7 +46,7 @@ export default function ProcessPage() {
                 data-reveal
               >
                 <div className="lg:col-span-3">
-                  <span className="block h-px w-10 bg-oxblood/60" aria-hidden="true" />
+                  <span className="block h-px w-10 bg-rosewood" aria-hidden="true" />
                   <h2 className="mt-4 font-display text-[clamp(1.9rem,3.2vw,2.9rem)] leading-[1] tracking-[-0.025em]">
                     {step.title}
                   </h2>
@@ -134,7 +134,7 @@ export default function ProcessPage() {
         <div className="wrap">
           <div className="max-w-2xl" data-reveal>
             <p className="eyebrow flex items-center gap-3 text-oxblood">
-              <span className="inline-block h-px w-8 bg-oxblood" aria-hidden="true" />
+              <span className="inline-block h-px w-8 bg-rosewood" aria-hidden="true" />
               Okvirni rokovi
             </p>
             <h2 className="section-title mt-5">Koliko traje izrada?</h2>
@@ -153,7 +153,7 @@ export default function ProcessPage() {
                 <h3 className="min-h-[2.6rem] font-display text-[1.3rem] leading-tight">
                   {item.label}
                 </h3>
-                <p className="mt-4 font-mono text-[1.05rem] uppercase tracking-[0.06em] text-oxblood">
+                <p className="mt-4 font-display text-[1.55rem] leading-none tracking-[-0.01em] text-oxblood">
                   {item.time}
                 </p>
                 <p className="mt-3 text-sm leading-relaxed text-muted">{item.note}</p>

@@ -26,7 +26,7 @@ export function FabricSwatches({ className = "" }: { className?: string }) {
         <div className="absolute inset-0 bg-gradient-to-t from-coal/55 via-transparent to-transparent" />
         <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4 text-bone">
           <div>
-            <p className="font-mono text-[0.62rem] uppercase tracking-[0.15em] text-bone/70">
+            <p className="label uppercase tracking-[0.15em] text-bone/70">
               Materijal
             </p>
             <p className="mt-2 font-display text-[2.2rem] leading-none tracking-[-0.02em]">

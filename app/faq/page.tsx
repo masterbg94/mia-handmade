@@ -38,7 +38,7 @@ export default function FaqPage() {
           </>
         }
         intro="Termini, rokovi, tkanine, mere, cene. Ovde su odgovori na pitanja koja dobijamo najčešće. Ako nešto nedostaje, javite se — odgovaramo lično."
-        meta={["10 pitanja", "Jasni odgovori", "Bez obaveze"]}
+        meta={["Česta pitanja", "Jasni odgovori", "Bez obaveze"]}
       />
 
       <section className="section bg-bone">

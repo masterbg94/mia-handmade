@@ -16,9 +16,9 @@ function Poster({ note }: { note?: string }) {
         sizes="(max-width: 1024px) 100vw, 58vw"
         className="object-cover opacity-60"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#1c1916] via-[#1c1916]/20 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-coal via-coal/20 to-transparent" />
       {note ? (
-        <p className="absolute bottom-5 left-5 right-20 max-w-xs font-mono text-[0.62rem] uppercase leading-relaxed tracking-[0.13em] text-bone/70 sm:right-5">
+        <p className="absolute bottom-5 left-5 right-20 max-w-xs label uppercase leading-relaxed tracking-[0.13em] text-bone/70 sm:right-5">
           {note}
         </p>
       ) : null}
@@ -91,12 +91,12 @@ export function Atelier3DWrapper({ className = "" }: { className?: string }) {
     <div className={`grid border border-bone/12 lg:grid-cols-12 ${className}`}>
       <div
         ref={stageRef}
-        className="relative min-h-[29rem] overflow-hidden bg-[#211c18] lg:col-span-7 lg:min-h-[38rem]"
+        className="relative min-h-[29rem] overflow-hidden bg-coal lg:col-span-7 lg:min-h-[38rem]"
       >
         {showScene ? (
           <>
             <AtelierScene active={active} onSelect={setActive} />
-            <div className="pointer-events-none absolute left-4 top-4 inline-flex items-center gap-2 border border-bone/20 bg-coal/55 px-2.5 py-1.5 font-mono text-[0.6rem] uppercase tracking-[0.12em] text-bone/80 backdrop-blur-sm">
+            <div className="pointer-events-none absolute left-4 top-4 inline-flex items-center gap-2 border border-bone/20 bg-coal/55 px-2.5 py-1.5 label uppercase tracking-[0.12em] text-bone/80 backdrop-blur-sm">
               <Rotate3d className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
               Povucite da rotirate
             </div>
@@ -112,9 +112,9 @@ export function Atelier3DWrapper({ className = "" }: { className?: string }) {
         )}
       </div>
 
-      <div className="flex flex-col justify-between border-t border-bone/12 bg-[#211c18] p-6 text-bone sm:p-8 lg:col-span-5 lg:border-l lg:border-t-0">
+      <div className="flex flex-col justify-between border-t border-bone/12 bg-coal p-6 text-bone sm:p-8 lg:col-span-5 lg:border-l lg:border-t-0">
         <div>
-          <p className="font-mono text-[0.62rem] uppercase tracking-[0.15em] text-brass">
+          <p className="label uppercase tracking-[0.15em] text-brass">
             Detalji iz ateljea
           </p>
           <h3

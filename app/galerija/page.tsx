@@ -27,7 +27,7 @@ export default function GalleryPage() {
           </>
         }
         intro="Izbor fotografija koje ilustruju naš pristup kroju, tkanini i detalju. Filtrirajte po kategoriji, otvorite uvećani prikaz ili uporedite stanje pre i posle prepravke."
-        meta={["14 radova", "5 kategorija", "Pre / posle"]}
+        meta={["Izbor radova", "Po kategorijama", "Pre / posle"]}
       />
 
       <section className="section bg-bone">
@@ -41,12 +41,12 @@ export default function GalleryPage() {
         </div>
       </section>
 
-      <section className="border-y border-line bg-cream">
+      <section className="border-y border-line bg-blush">
         <div className="wrap py-16 sm:py-20 lg:py-24">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div data-reveal>
               <p className="eyebrow flex items-center gap-3 text-oxblood">
-                <span className="inline-block h-px w-8 bg-oxblood" aria-hidden="true" />
+                <span className="inline-block h-px w-8 bg-rosewood" aria-hidden="true" />
                 Pre i posle
               </p>
               <h2 className="section-title mt-5 max-w-2xl">

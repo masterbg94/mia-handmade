@@ -34,7 +34,7 @@ export default function ServicesPage() {
           </>
         }
         intro="Jedan atelje za obećanja, svakodnevicu i scenu. Od venčanice koja se pamti do sakoa koji stoji tačno tamo gde treba — radimo komade po meri, ali i prepravke koje produžavaju život omiljenoj garderobi."
-        meta={["4 usluge", "Mere uživo", "Probe po dogovoru"]}
+        meta={["Sve usluge", "Mere uživo", "Probe po dogovoru"]}
       />
 
       <section className="border-b border-line bg-cream">
@@ -87,7 +87,10 @@ export default function ServicesPage() {
                 </div>
 
                 <div className={`lg:col-span-7 ${reversed ? "lg:order-1" : ""}`} data-reveal>
-                  <p className="eyebrow text-oxblood">Usluga</p>
+                  <p className="eyebrow flex items-center gap-3 text-oxblood">
+                    <span className="inline-block h-px w-8 bg-rosewood" aria-hidden="true" />
+                    Usluga
+                  </p>
                   <h2 className="mt-4 font-display text-[clamp(2.2rem,4.3vw,3.9rem)] leading-[0.98] tracking-[-0.03em]">
                     {service.title}
                   </h2>
@@ -97,7 +100,7 @@ export default function ServicesPage() {
 
                   <div className="mt-8 grid gap-7 border-t border-line pt-7 sm:grid-cols-2">
                     <div>
-                      <h3 className="mono-label text-muted">Šta uključuje</h3>
+                      <h3 className="label text-muted">Šta uključuje</h3>
                       <ul className="mt-4 space-y-2.5">
                         {service.includes.map((item) => (
                           <li key={item} className="flex items-start gap-2.5 text-sm leading-relaxed">
@@ -112,7 +115,7 @@ export default function ServicesPage() {
                       </ul>
                     </div>
                     <div>
-                      <h3 className="mono-label text-muted">Okvirni rok</h3>
+                      <h3 className="label text-muted">Okvirni rok</h3>
                       <p className="mt-4 font-display text-[2rem] leading-none tracking-[-0.02em]">
                         {serviceTimeframes[service.slug]}
                       </p>
@@ -150,7 +153,7 @@ export default function ServicesPage() {
         <div className="wrap grid gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-5" data-reveal>
             <p className="eyebrow flex items-center gap-3 text-oxblood">
-              <span className="inline-block h-px w-8 bg-oxblood" aria-hidden="true" />
+              <span className="inline-block h-px w-8 bg-rosewood" aria-hidden="true" />
               Mini vodič
             </p>
             <h2 className="section-title mt-5">
@@ -168,7 +171,7 @@ export default function ServicesPage() {
               {timeframes.map((item) => (
                 <div key={item.label} className="grid grid-cols-[1fr_auto] gap-x-4">
                   <dt className="text-muted">{item.label}</dt>
-                  <dd className="font-mono text-[0.68rem] uppercase tracking-[0.1em] text-ink">
+                  <dd className="label uppercase tracking-[0.1em] text-ink">
                     {item.time}
                   </dd>
                   <dd className="col-span-2 mt-1 text-xs leading-relaxed text-muted">

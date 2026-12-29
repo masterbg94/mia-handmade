@@ -68,7 +68,7 @@ export default function HomePage() {
 
         <div className="wrap relative flex flex-1 flex-col justify-end pb-10 pt-[calc(var(--header-h)+3rem)] sm:pb-14">
           <div className="max-w-4xl">
-            <p className="eyebrow flex items-center gap-3 text-brass [text-shadow:0_1px_12px_rgba(28,25,22,0.85)]">
+            <p className="eyebrow flex items-center gap-3 text-brass [text-shadow:0_1px_12px_rgba(35,25,23,0.85)]">
               <span className="inline-block h-px w-8 bg-brass" aria-hidden="true" />
               Atelje za šivenje i krojenje po meri
             </p>
@@ -96,11 +96,11 @@ export default function HomePage() {
         </div>
 
         <div className="relative border-t border-bone/15">
-          <div className="wrap grid gap-3 py-5 text-[0.7rem] text-bone/65 sm:grid-cols-2 sm:items-center sm:pr-48">
-            <p className="font-mono uppercase tracking-[0.14em] text-brass">
+          <div className="wrap grid gap-3 py-5 text-xs text-bone/70 sm:grid-cols-2 sm:items-center sm:pr-48">
+            <p className="label uppercase tracking-[0.14em] text-brass">
               Venčanice i svečano
             </p>
-            <p className="font-mono uppercase tracking-[0.14em] sm:text-right">
+            <p className="label uppercase tracking-[0.14em] sm:text-right">
               <a
                 href={siteConfig.phoneHref}
                 className="-my-2 inline-flex items-center py-2 no-underline transition-colors hover:text-bone"
@@ -114,7 +114,7 @@ export default function HomePage() {
 
       {/* Marquee */}
       <div
-        className="marquee border-b border-ink/10 bg-ink py-3.5 text-bone"
+        className="marquee border-b border-oxblood-deep/50 bg-oxblood py-3.5 text-bone"
         aria-hidden="true"
       >
         {[0, 1].map((copy) => (
@@ -129,7 +129,7 @@ export default function HomePage() {
             ].map((item) => (
               <span
                 key={`${copy}-${item}`}
-                className="flex items-center gap-11 font-mono text-[0.66rem] uppercase tracking-[0.16em] text-bone/75"
+                className="flex items-center gap-11 label uppercase tracking-[0.14em] text-bone/90"
               >
                 {item}
                 <span className="text-brass">✦</span>
@@ -140,7 +140,7 @@ export default function HomePage() {
       </div>
 
       {/* Trust strip */}
-      <section className="border-b border-line bg-cream">
+      <section className="border-b border-line bg-blush">
         <div className="wrap grid gap-px py-12 sm:grid-cols-2 sm:py-14 lg:grid-cols-4">
           {trustPoints.map((point) => (
             <div
@@ -148,7 +148,7 @@ export default function HomePage() {
               className="border-t border-line px-0 py-6 sm:border-t-0 sm:border-l sm:px-6 sm:py-1 sm:first:border-l-0 sm:first:pl-0 lg:px-8"
               data-reveal
             >
-              <span className="mb-4 block h-px w-8 bg-oxblood/50" aria-hidden="true" />
+              <span className="mb-4 block h-px w-8 bg-rosewood" aria-hidden="true" />
               <h2 className="font-display text-[1.45rem] leading-[1.1] tracking-[-0.015em]">
                 {point.title}
               </h2>
@@ -164,7 +164,7 @@ export default function HomePage() {
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-3xl" data-reveal>
               <p className="eyebrow flex items-center gap-3 text-oxblood">
-                <span className="inline-block h-px w-8 bg-oxblood" aria-hidden="true" />
+                <span className="inline-block h-px w-8 bg-rosewood" aria-hidden="true" />
                 Usluge
               </p>
               <h2 className="section-title mt-5">
@@ -224,7 +224,7 @@ export default function HomePage() {
         <div className="wrap grid gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-5" data-reveal>
             <p className="eyebrow flex items-center gap-3 text-oxblood">
-              <span className="inline-block h-px w-8 bg-oxblood" aria-hidden="true" />
+              <span className="inline-block h-px w-8 bg-rosewood" aria-hidden="true" />
               Mini vodič
             </p>
             <h2 className="mt-5 font-display text-[clamp(2.2rem,4vw,3.7rem)] leading-[1] tracking-[-0.03em]">
@@ -239,13 +239,11 @@ export default function HomePage() {
             </p>
             <div className="mt-8 flex items-center gap-4 text-sm text-muted">
               <span className="flex items-center gap-2">
-                <span className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-oxblood/30 font-mono text-[0.6rem] text-oxblood">
-                  3
-                </span>
-                kratka pitanja
+                <span className="h-1.5 w-1.5 rounded-full bg-oxblood" aria-hidden="true" />
+                Kratka pitanja
               </span>
               <span className="h-px flex-1 bg-line" aria-hidden="true" />
-              <span className="font-mono text-[0.62rem] uppercase tracking-[0.13em]">
+              <span className="label uppercase tracking-[0.13em]">
                 Bez obaveze
               </span>
             </div>
@@ -262,7 +260,7 @@ export default function HomePage() {
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl" data-reveal>
               <p className="eyebrow flex items-center gap-3 text-oxblood">
-                <span className="inline-block h-px w-8 bg-oxblood" aria-hidden="true" />
+                <span className="inline-block h-px w-8 bg-rosewood" aria-hidden="true" />
                 Izdvojeni radovi
               </p>
               <h2 className="section-title mt-5">
@@ -327,7 +325,7 @@ export default function HomePage() {
       <section className="dark-section section bg-coal text-bone">
         <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5" data-reveal>
-            <div className="relative aspect-[4/5] overflow-hidden bg-[#2a241f]">
+            <div className="relative aspect-[4/5] overflow-hidden bg-[#2a1e1a]">
               <Image
                 src="/images/process-pattern.jpg"
                 alt="Ruka crta kroj na papiru u ateljeu"
@@ -336,7 +334,7 @@ export default function HomePage() {
                 className="object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-coal/60 via-transparent to-transparent" />
-              <p className="absolute bottom-5 left-5 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-bone/70">
+              <p className="absolute bottom-5 left-5 label uppercase tracking-[0.14em] text-bone/70">
                 Kroj — početak svakog komada
               </p>
             </div>
@@ -344,7 +342,7 @@ export default function HomePage() {
 
           <div className="lg:col-span-7">
             <div data-reveal>
-              <p className="eyebrow flex items-center gap-3 text-brass [text-shadow:0_1px_12px_rgba(28,25,22,0.85)]">
+              <p className="eyebrow flex items-center gap-3 text-brass [text-shadow:0_1px_12px_rgba(35,25,23,0.85)]">
                 <span className="inline-block h-px w-8 bg-brass" aria-hidden="true" />
                 Proces
               </p>
@@ -390,7 +388,7 @@ export default function HomePage() {
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end" data-reveal>
             <div className="lg:col-span-7">
               <p className="eyebrow flex items-center gap-3 text-oxblood">
-                <span className="inline-block h-px w-8 bg-oxblood" aria-hidden="true" />
+                <span className="inline-block h-px w-8 bg-rosewood" aria-hidden="true" />
                 Zanat i materijali
               </p>
               <h2 className="section-title mt-5">
@@ -411,19 +409,19 @@ export default function HomePage() {
       </section>
 
       {/* Testimonials */}
-      <section className="border-y border-line bg-cream">
+      <section className="border-y border-line bg-blush">
         <div className="wrap py-20 sm:py-24">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div data-reveal>
               <p className="eyebrow flex items-center gap-3 text-oxblood">
-                <span className="inline-block h-px w-8 bg-oxblood" aria-hidden="true" />
+                <span className="inline-block h-px w-8 bg-rosewood" aria-hidden="true" />
                 Utisci
               </p>
               <h2 className="section-title mt-5 max-w-2xl">
                 Kako komad treba da se oseća.
               </h2>
             </div>
-            <p className="max-w-xs font-mono text-[0.62rem] uppercase leading-relaxed tracking-[0.13em] text-muted">
+            <p className="max-w-xs label uppercase leading-relaxed tracking-[0.13em] text-muted">
               Primeri utisaka u pripremi
               <span className="mt-1 block normal-case tracking-normal">
                 Biće zamenjeni stvarnim recenzijama klijenata.
@@ -447,7 +445,7 @@ export default function HomePage() {
                 </blockquote>
                 <figcaption className="mt-7 border-t border-line pt-4">
                   <p className="text-sm font-semibold">{testimonial.name}</p>
-                  <p className="mt-0.5 font-mono text-[0.62rem] uppercase tracking-[0.13em] text-muted">
+                  <p className="mt-0.5 label uppercase tracking-[0.13em] text-muted">
                     {testimonial.service}
                   </p>
                 </figcaption>
@@ -462,7 +460,7 @@ export default function HomePage() {
         <div className="wrap grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5" data-reveal>
             <p className="eyebrow flex items-center gap-3 text-oxblood">
-              <span className="inline-block h-px w-8 bg-oxblood" aria-hidden="true" />
+              <span className="inline-block h-px w-8 bg-rosewood" aria-hidden="true" />
               Česta pitanja
             </p>
             <h2 className="section-title mt-5">

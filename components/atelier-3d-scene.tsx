@@ -44,7 +44,7 @@ function DressForm() {
       </mesh>
       <mesh position={[0, 0.04, 0]} rotation={[Math.PI / 2, 0, 0]}>
         <torusGeometry args={[0.508, 0.008, 8, 64]} />
-        <meshStandardMaterial color="#b08a5a" roughness={0.3} metalness={0.8} />
+        <meshStandardMaterial color="#b58b58" roughness={0.3} metalness={0.8} />
       </mesh>
       <mesh position={[0, -1.72, 0]}>
         <cylinderGeometry args={[0.035, 0.045, 1.0, 24]} />
@@ -135,7 +135,7 @@ function SilkDrape() {
   return (
     <mesh ref={meshRef} geometry={data.geometry} castShadow>
       <meshPhysicalMaterial
-        color="#7a2230"
+        color="#7a2030"
         roughness={0.32}
         metalness={0.06}
         clearcoat={0.35}
@@ -168,7 +168,7 @@ function MeasuringTape() {
 
   return (
     <mesh geometry={geometry}>
-      <meshStandardMaterial color="#b08a5a" roughness={0.28} metalness={0.85} />
+      <meshStandardMaterial color="#b58b58" roughness={0.28} metalness={0.85} />
     </mesh>
   )
 }
@@ -201,8 +201,8 @@ function HotspotMarker({
       >
         <sphereGeometry args={[isActive ? 0.062 : 0.044, 24, 24]} />
         <meshStandardMaterial
-          color={isActive ? "#b08a5a" : "#f4eee4"}
-          emissive={isActive ? "#b08a5a" : "#f4eee4"}
+          color={isActive ? "#b58b58" : "#f4ebe1"}
+          emissive={isActive ? "#b58b58" : "#f4ebe1"}
           emissiveIntensity={isActive ? 0.7 : 0.35}
           roughness={0.3}
           metalness={0.2}
@@ -211,7 +211,7 @@ function HotspotMarker({
       <mesh rotation={[Math.PI / 2, 0, 0]}>
         <ringGeometry args={[isActive ? 0.1 : 0.075, isActive ? 0.115 : 0.082, 32]} />
         <meshBasicMaterial
-          color="#f4eee4"
+          color="#f4ebe1"
           transparent
           opacity={isActive ? 0.85 : 0.4}
           side={THREE.DoubleSide}
@@ -230,10 +230,10 @@ export function AtelierScene({ active, onSelect }: SceneProps) {
       aria-label="Interaktivni 3D prikaz krojačke lutke sa svilom"
       role="img"
     >
-      <ambientLight intensity={0.75} color="#f4eee4" />
+      <ambientLight intensity={0.75} color="#f4ebe1" />
       <directionalLight position={[4.5, 6, 5]} intensity={2.6} color="#fff1df" />
-      <directionalLight position={[-4, 2, -2]} intensity={1.4} color="#6e1e2a" />
-      <spotLight position={[0, 4.5, 3]} angle={0.55} penumbra={0.8} intensity={26} color="#b08a5a" />
+      <directionalLight position={[-4, 2, -2]} intensity={1.4} color="#7a2030" />
+      <spotLight position={[0, 4.5, 3]} angle={0.55} penumbra={0.8} intensity={26} color="#b58b58" />
 
       <group position={[0, -0.18, 0]}>
         <DressForm />

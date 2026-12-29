@@ -59,15 +59,15 @@ export function BeforeAfter({ pair }: { pair: BeforeAfterPair }) {
           />
         </div>
 
-        <span className="absolute left-3 top-3 bg-coal/72 px-2.5 py-1 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-bone">
+        <span className="absolute left-3 top-3 bg-coal/72 px-2.5 py-1 label uppercase tracking-[0.14em] text-bone">
           Pre
         </span>
-        <span className="absolute right-3 top-3 bg-coal/72 px-2.5 py-1 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-bone">
+        <span className="absolute right-3 top-3 bg-coal/72 px-2.5 py-1 label uppercase tracking-[0.14em] text-bone">
           Posle
         </span>
 
         <div
-          className="pointer-events-none absolute inset-y-0 z-10 w-px bg-bone shadow-[0_0_0_1px_rgba(26,23,20,0.18)]"
+          className="pointer-events-none absolute inset-y-0 z-10 w-px bg-bone shadow-[0_0_0_1px_rgba(36,27,24,0.18)]"
           style={{ left: `${position}%` }}
         >
           <span className="absolute left-1/2 top-1/2 inline-flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-bone/70 bg-oxblood text-bone shadow-lg">
@@ -78,7 +78,7 @@ export function BeforeAfter({ pair }: { pair: BeforeAfterPair }) {
 
       <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="font-mono text-[0.62rem] uppercase tracking-[0.14em] text-oxblood">
+          <p className="label uppercase tracking-[0.14em] text-oxblood">
             {pair.category}
           </p>
           <h3 className="mt-1.5 font-display text-[1.6rem] leading-none tracking-[-0.02em]">
@@ -96,7 +96,7 @@ export function BeforeAfter({ pair }: { pair: BeforeAfterPair }) {
             step={1}
             value={Math.round(position)}
             onChange={(event) => setPosition(Number(event.target.value))}
-            className="h-1.5 w-full cursor-ew-resize accent-[#6e1e2a]"
+            className="h-1.5 w-full cursor-ew-resize accent-[#7a2030]"
           />
         </label>
       </div>

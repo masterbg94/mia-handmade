@@ -73,7 +73,7 @@ export function ServiceQuiz({ className = "" }: { className?: string }) {
     >
       <div className="flex items-center justify-between gap-4 border-b border-line pb-5">
         <p className="eyebrow text-oxblood">Vodič kroz usluge</p>
-        <p className="font-mono text-[0.66rem] tracking-[0.14em] text-muted">
+        <p className="label tracking-[0.14em] text-muted">
           {step === 3 ? "Preporuka" : "Kratka procena"}
         </p>
       </div>
@@ -142,7 +142,7 @@ export function ServiceQuiz({ className = "" }: { className?: string }) {
             <button
               type="button"
               onClick={() => setStep((current) => Math.max(0, current - 1) as Step)}
-              className="mt-6 inline-flex items-center gap-2 font-mono text-[0.66rem] uppercase tracking-[0.13em] text-muted transition-colors hover:text-oxblood"
+              className="mt-6 inline-flex items-center gap-2 label uppercase tracking-[0.13em] text-muted transition-colors hover:text-oxblood"
             >
               <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
               Nazad
@@ -151,7 +151,7 @@ export function ServiceQuiz({ className = "" }: { className?: string }) {
         </div>
       ) : recommendation ? (
         <div className="pt-7">
-          <p className="mono-label text-muted">Za vas preporučujemo</p>
+          <p className="label text-muted">Za vas preporučujemo</p>
           <h3 className="mt-3 font-display text-[clamp(2rem,3.6vw,3rem)] leading-[1.02] tracking-[-0.02em]">
             {recommendation.item.title}
           </h3>
@@ -189,7 +189,7 @@ export function ServiceQuiz({ className = "" }: { className?: string }) {
             <button
               type="button"
               onClick={reset}
-              className="inline-flex min-h-12 items-center gap-2 px-2 font-mono text-[0.66rem] uppercase tracking-[0.13em] text-muted transition-colors hover:text-oxblood"
+              className="inline-flex min-h-12 items-center gap-2 px-2 label uppercase tracking-[0.13em] text-muted transition-colors hover:text-oxblood"
             >
               <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
               Počni ponovo

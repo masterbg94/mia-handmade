@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next"
-import { Fraunces, JetBrains_Mono, Manrope } from "next/font/google"
+import { DM_Sans, Fraunces } from "next/font/google"
 import "./globals.css"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
@@ -14,15 +14,9 @@ const fraunces = Fraunces({
   display: "swap",
 })
 
-const manrope = Manrope({
+const dmSans = DM_Sans({
   subsets: ["latin", "latin-ext"],
-  variable: "--font-manrope",
-  display: "swap",
-})
-
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-jetbrains",
+  variable: "--font-dm-sans",
   display: "swap",
 })
 
@@ -70,7 +64,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#f4eee4",
+  themeColor: "#f4ebe1",
   width: "device-width",
   initialScale: 1,
 }
@@ -119,7 +113,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="sr-Latn-RS"
       data-scroll-behavior="smooth"
-      className={`${fraunces.variable} ${manrope.variable} ${jetbrains.variable}`}
+      className={`${fraunces.variable} ${dmSans.variable}`}
     >
       <body className="min-h-screen bg-bone font-sans text-ink antialiased">
         <a

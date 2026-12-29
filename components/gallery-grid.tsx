@@ -105,7 +105,7 @@ export function GalleryGrid() {
                 setActive(category.id)
                 setSelectedId(null)
               }}
-              className={`min-h-11 border px-4 font-mono text-[0.65rem] uppercase tracking-[0.12em] transition-colors ${
+              className={`min-h-11 border px-4 label uppercase tracking-[0.12em] transition-colors ${
                 isActive
                   ? "border-oxblood bg-oxblood text-bone"
                   : "border-line bg-cream text-muted hover:border-oxblood hover:text-oxblood"
@@ -140,7 +140,7 @@ export function GalleryGrid() {
             <span className="absolute inset-0 bg-gradient-to-t from-coal/78 via-coal/10 to-transparent opacity-85 transition-opacity duration-300 group-hover:opacity-100" />
             <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 text-bone sm:p-5">
               <span>
-                <span className="block font-mono text-[0.6rem] uppercase tracking-[0.14em] text-bone/65">
+                <span className="block label uppercase tracking-[0.14em] text-bone/65">
                   {galleryCategories.find((c) => c.id === item.category)?.label}
                 </span>
                 <span className="mt-1.5 block font-display text-[1.15rem] leading-tight tracking-[-0.01em] sm:text-[1.3rem]">
@@ -165,7 +165,7 @@ export function GalleryGrid() {
         >
           <div className="flex items-center justify-between gap-4 border-b border-bone/12 px-5 py-4 sm:px-8">
             <div>
-              <p className="font-mono text-[0.62rem] uppercase tracking-[0.14em] text-brass">
+              <p className="label uppercase tracking-[0.14em] text-brass">
                 {galleryCategories.find((c) => c.id === selected.category)?.label}
               </p>
               <p className="mt-1 font-display text-lg leading-tight sm:text-xl">
@@ -198,7 +198,7 @@ export function GalleryGrid() {
             <button
               type="button"
               onClick={() => step(-1)}
-              className="inline-flex min-h-11 items-center gap-2 font-mono text-[0.64rem] uppercase tracking-[0.12em] text-bone/75 transition-colors hover:text-bone"
+              className="inline-flex min-h-11 items-center gap-2 label uppercase tracking-[0.12em] text-bone/75 transition-colors hover:text-bone"
             >
               <ChevronLeft className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
               Prethodna
@@ -209,7 +209,7 @@ export function GalleryGrid() {
             <button
               type="button"
               onClick={() => step(1)}
-              className="inline-flex min-h-11 items-center gap-2 font-mono text-[0.64rem] uppercase tracking-[0.12em] text-bone/75 transition-colors hover:text-bone"
+              className="inline-flex min-h-11 items-center gap-2 label uppercase tracking-[0.12em] text-bone/75 transition-colors hover:text-bone"
             >
               Sledeća
               <ChevronRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />

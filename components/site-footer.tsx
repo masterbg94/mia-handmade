@@ -6,7 +6,7 @@ import { navLinks, services, siteConfig, whatsappHref } from "@/lib/site"
 
 export function SiteFooter() {
   return (
-    <footer className="dark-section bg-coal text-bone">
+    <footer className="dark-section border-t border-oxblood bg-coal text-bone">
       <div className="wrap pb-24 pt-16 sm:pt-20">
         <div className="flex flex-col gap-10 border-b border-bone/12 pb-14 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
@@ -33,7 +33,7 @@ export function SiteFooter() {
 
           <div className="hidden items-center gap-3 text-brass lg:flex">
             <StitchIcon className="w-24" />
-            <span className="font-mono text-[0.65rem] uppercase tracking-[0.18em]">
+            <span className="label uppercase tracking-[0.18em]">
               Od mere do šava
             </span>
           </div>
@@ -41,7 +41,7 @@ export function SiteFooter() {
 
         <div className="grid gap-10 border-b border-bone/12 py-12 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <h2 className="font-mono text-[0.63rem] uppercase tracking-[0.16em] text-brass">
+            <h2 className="label uppercase tracking-[0.16em] text-brass">
               Usluge
             </h2>
             <ul className="mt-3 text-sm text-bone/72">
@@ -59,7 +59,7 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h2 className="font-mono text-[0.63rem] uppercase tracking-[0.16em] text-brass">
+            <h2 className="label uppercase tracking-[0.16em] text-brass">
               Sajt
             </h2>
             <ul className="mt-3 text-sm text-bone/72">
@@ -77,7 +77,7 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h2 className="font-mono text-[0.63rem] uppercase tracking-[0.16em] text-brass">
+            <h2 className="label uppercase tracking-[0.16em] text-brass">
               Kontakt
             </h2>
             <ul className="mt-3 text-sm text-bone/72">
@@ -119,7 +119,7 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h2 className="font-mono text-[0.63rem] uppercase tracking-[0.16em] text-brass">
+            <h2 className="label uppercase tracking-[0.16em] text-brass">
               Radno vreme
             </h2>
             <p className="mt-5 text-sm leading-relaxed text-bone/72">
@@ -134,7 +134,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-4 pt-7 text-[0.7rem] text-bone/60 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-4 pt-7 text-xs text-bone/60 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {siteConfig.name}. Sva prava zadržana.
           </p>

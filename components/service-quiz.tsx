@@ -74,7 +74,7 @@ export function ServiceQuiz({ className = "" }: { className?: string }) {
       <div className="flex items-center justify-between gap-4 border-b border-line pb-5">
         <p className="eyebrow text-oxblood">Vodič kroz usluge</p>
         <p className="font-mono text-[0.66rem] tracking-[0.14em] text-muted">
-          {step === 3 ? "Preporuka" : `0${step + 1} / 03`}
+          {step === 3 ? "Preporuka" : "Kratka procena"}
         </p>
       </div>
 

@@ -41,15 +41,13 @@ export default function ProcessPage() {
           <div className="mt-4">
             {processSteps.map((step) => (
               <article
-                key={step.number}
+                key={step.title}
                 className="grid gap-6 border-b border-line py-10 sm:py-12 lg:grid-cols-12 lg:gap-10"
                 data-reveal
               >
                 <div className="lg:col-span-3">
-                  <span className="font-mono text-[0.7rem] tracking-[0.16em] text-oxblood">
-                    Korak {step.number}
-                  </span>
-                  <h2 className="mt-3 font-display text-[clamp(1.9rem,3.2vw,2.9rem)] leading-[1] tracking-[-0.025em]">
+                  <span className="block h-px w-10 bg-oxblood/60" aria-hidden="true" />
+                  <h2 className="mt-4 font-display text-[clamp(1.9rem,3.2vw,2.9rem)] leading-[1] tracking-[-0.025em]">
                     {step.title}
                   </h2>
                 </div>
@@ -107,19 +105,17 @@ export default function ProcessPage() {
           </div>
 
           <div className="lg:col-span-7" data-reveal>
-            <ol className="border-t border-bone/12">
-              {processDeliverables.map((item, index) => (
+            <ul className="border-t border-bone/12">
+              {processDeliverables.map((item) => (
                 <li
                   key={item}
-                  className="flex items-start gap-5 border-b border-bone/12 py-5 text-[1rem] leading-relaxed text-bone/82"
+                  className="flex items-start gap-4 border-b border-bone/12 py-5 text-[1rem] leading-relaxed text-bone/82"
                 >
-                  <span className="mt-0.5 font-mono text-[0.64rem] tracking-[0.14em] text-brass">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  {item}
+                  <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brass" aria-hidden="true" />
+                  <span>{item}</span>
                 </li>
               ))}
-            </ol>
+            </ul>
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Link href="/kontakt" className="btn btn-light">
@@ -143,7 +139,7 @@ export default function ProcessPage() {
             </p>
             <h2 className="section-title mt-5">Koliko traje izrada?</h2>
             <p className="mt-6 text-[0.98rem] leading-relaxed text-muted">
-              Rokeni zavise od modela, dostupnosti tkanine i broja proba. Ovo su
+              Rokovi zavise od modela, dostupnosti tkanine i broja proba. Ovo su
               polazne procene — tačan datum potvrđujemo na konsultaciji.
             </p>
           </div>

@@ -147,9 +147,6 @@ export function GalleryGrid() {
                   {item.title}
                 </span>
               </span>
-              <span className="font-mono text-[0.6rem] tracking-[0.12em] text-bone/55">
-                {String(index + 1).padStart(2, "0")}
-              </span>
             </span>
           </button>
         ))}
@@ -206,8 +203,8 @@ export function GalleryGrid() {
               <ChevronLeft className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
               Prethodna
             </button>
-            <p className="font-mono text-[0.62rem] tracking-[0.14em] text-bone/55">
-              {String(selectedIndex + 1).padStart(2, "0")} / {String(filtered.length).padStart(2, "0")}
+            <p className="sr-only" aria-live="polite">
+              Slika {selectedIndex + 1} od {filtered.length}
             </p>
             <button
               type="button"

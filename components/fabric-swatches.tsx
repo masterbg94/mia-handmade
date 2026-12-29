@@ -27,7 +27,7 @@ export function FabricSwatches({ className = "" }: { className?: string }) {
         <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4 text-bone">
           <div>
             <p className="font-mono text-[0.62rem] uppercase tracking-[0.15em] text-bone/70">
-              Materijal {String(active + 1).padStart(2, "0")} / {String(materials.length).padStart(2, "0")}
+              Materijal
             </p>
             <p className="mt-2 font-display text-[2.2rem] leading-none tracking-[-0.02em]">
               {material.name}
@@ -61,7 +61,7 @@ export function FabricSwatches({ className = "" }: { className?: string }) {
                   type="button"
                   aria-pressed={isActive}
                   onClick={() => setActive(index)}
-                  className={`flex min-h-[3.4rem] items-center justify-between gap-4 border-t border-line py-3 text-left transition-colors last:border-b ${
+                  className={`flex min-h-[3.4rem] items-center gap-4 border-t border-line py-3 text-left transition-colors last:border-b ${
                     isActive ? "text-oxblood" : "text-ink/65 hover:text-ink"
                   }`}
                 >
@@ -74,9 +74,6 @@ export function FabricSwatches({ className = "" }: { className?: string }) {
                     <span className="font-display text-[1.35rem] leading-none">
                       {item.name}
                     </span>
-                  </span>
-                  <span className="font-mono text-[0.6rem] tracking-[0.12em] text-muted">
-                    0{index + 1}
                   </span>
                 </button>
               )

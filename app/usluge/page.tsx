@@ -45,13 +45,8 @@ export default function ServicesPage() {
               href={`#${service.slug}`}
               className="group flex items-baseline justify-between gap-4 border-t border-line py-5 pr-6 transition-colors hover:text-oxblood sm:border-t-0 sm:border-l sm:px-6 lg:first:border-l-0 lg:first:pl-0"
             >
-              <span>
-                <span className="font-mono text-[0.62rem] tracking-[0.14em] text-oxblood">
-                  {service.number}
-                </span>
-                <span className="mt-1.5 block font-display text-[1.2rem] leading-tight">
-                  {service.title}
-                </span>
+              <span className="font-display text-[1.2rem] leading-tight">
+                {service.title}
               </span>
               <ArrowUpRight
                 className="h-4 w-4 shrink-0 text-muted transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-oxblood"
@@ -89,13 +84,10 @@ export default function ServicesPage() {
                     sizes="(max-width: 1024px) 100vw, 42vw"
                     className="object-cover"
                   />
-                  <span className="absolute left-4 top-4 inline-flex h-10 min-w-10 items-center justify-center bg-bone/90 px-2 font-mono text-[0.66rem] tracking-[0.14em] text-ink backdrop-blur-sm">
-                    {service.number}
-                  </span>
                 </div>
 
                 <div className={`lg:col-span-7 ${reversed ? "lg:order-1" : ""}`} data-reveal>
-                  <p className="eyebrow text-oxblood">Usluga {service.number}</p>
+                  <p className="eyebrow text-oxblood">Usluga</p>
                   <h2 className="mt-4 font-display text-[clamp(2.2rem,4.3vw,3.9rem)] leading-[0.98] tracking-[-0.03em]">
                     {service.title}
                   </h2>

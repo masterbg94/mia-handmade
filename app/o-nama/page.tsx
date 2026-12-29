@@ -15,22 +15,18 @@ export const metadata: Metadata = {
 
 const principles = [
   {
-    number: "01",
     title: "Mere pre svega",
     text: "Nijedan komad ne počinjemo bez razgovora i mera. Kroj nastaje prema vašoj građi, držanju i načinu na koji se krećete.",
   },
   {
-    number: "02",
     title: "Tkanina se bira uživo",
     text: "Boja i pad ne mogu se proceniti sa ekrana. Materijale gledamo i dodirujemo zajedno, na svetlosti koja je najbliža onoj u kojoj ćete komad nositi.",
   },
   {
-    number: "03",
     title: "Vreme je sastojak",
     text: "Dobra obrada ne može se ubrzati. Probe su tu da se korekcije urade na vreme, a završni detalji dobijaju pažnju koju zaslužuju.",
   },
   {
-    number: "04",
     title: "Jasna reč",
     text: "Pre početka znate šta radimo, okvirni rok i kako se formira cena. Ako nešto ne može da se uradi kako treba, reći ćemo vam iskreno.",
   },
@@ -161,12 +157,10 @@ export default function AboutPage() {
           <div className="mt-12 grid gap-px sm:grid-cols-2" data-reveal-group>
             {principles.map((item) => (
               <article
-                key={item.number}
+                key={item.title}
                 className="border border-line bg-cream p-7 sm:p-9"
               >
-                <p className="font-mono text-[0.66rem] tracking-[0.16em] text-oxblood">
-                  {item.number}
-                </p>
+                <span className="block h-px w-8 bg-oxblood/50" aria-hidden="true" />
                 <h3 className="mt-4 font-display text-[clamp(1.6rem,2.5vw,2.2rem)] leading-[1.04] tracking-[-0.02em]">
                   {item.title}
                 </h3>

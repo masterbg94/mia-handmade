@@ -16,22 +16,18 @@ import {
 
 const trustPoints = [
   {
-    number: "01",
     title: "Mere po vašoj građi",
     text: "Kroj nastaje prema vašem telu, držanju i načinu na koji se krećete — ne prema tabeli veličina.",
   },
   {
-    number: "02",
     title: "Probe dok ne legne",
     text: "Komad se koriguje na probama bez žurbe. Ne predajemo ništa dok svaki detalj nije na mestu.",
   },
   {
-    number: "03",
     title: "Ručna završna obrada",
     text: "Detalji koji se ne vide često odlučuju koliko će komad trajati. Njima posvećujemo posebnu pažnju.",
   },
   {
-    number: "04",
     title: "Jasan dogovor o roku",
     text: "Pre početka znate šta radimo, kada su probe i okvirno kada vas komad čeka.",
   },
@@ -101,8 +97,8 @@ export default function HomePage() {
 
         <div className="relative border-t border-bone/15">
           <div className="wrap grid gap-3 py-5 text-[0.7rem] text-bone/65 sm:grid-cols-2 sm:items-center sm:pr-48">
-            <p className="font-mono uppercase tracking-[0.14em]">
-              <span className="text-brass">01</span> — Venčanice i svečano
+            <p className="font-mono uppercase tracking-[0.14em] text-brass">
+              Venčanice i svečano
             </p>
             <p className="font-mono uppercase tracking-[0.14em] sm:text-right">
               <a
@@ -148,14 +144,12 @@ export default function HomePage() {
         <div className="wrap grid gap-px py-12 sm:grid-cols-2 sm:py-14 lg:grid-cols-4">
           {trustPoints.map((point) => (
             <div
-              key={point.number}
+              key={point.title}
               className="border-t border-line px-0 py-6 sm:border-t-0 sm:border-l sm:px-6 sm:py-1 sm:first:border-l-0 sm:first:pl-0 lg:px-8"
               data-reveal
             >
-              <p className="font-mono text-[0.64rem] tracking-[0.16em] text-oxblood">
-                {point.number}
-              </p>
-              <h2 className="mt-3 font-display text-[1.45rem] leading-[1.1] tracking-[-0.015em]">
+              <span className="mb-4 block h-px w-8 bg-oxblood/50" aria-hidden="true" />
+              <h2 className="font-display text-[1.45rem] leading-[1.1] tracking-[-0.015em]">
                 {point.title}
               </h2>
               <p className="mt-2.5 text-sm leading-relaxed text-muted">{point.text}</p>
@@ -204,9 +198,6 @@ export default function HomePage() {
                       sizes="(max-width: 768px) 100vw, 46vw"
                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                     />
-                    <span className="absolute left-4 top-4 inline-flex h-10 min-w-10 items-center justify-center bg-bone/92 px-2 font-mono text-[0.66rem] tracking-[0.14em] text-ink backdrop-blur-sm">
-                      {service.number}
-                    </span>
                   </div>
                   <div className="mt-5 flex items-start justify-between gap-6">
                     <div>
@@ -319,9 +310,6 @@ export default function HomePage() {
                     <span className="font-display text-[1.1rem] leading-tight tracking-[-0.01em] sm:text-[1.35rem]">
                       {work.title}
                     </span>
-                    <span className="hidden font-mono text-[0.6rem] tracking-[0.14em] text-bone/65 sm:inline">
-                      0{index + 1}
-                    </span>
                   </span>
                 </Link>
               )
@@ -373,16 +361,13 @@ export default function HomePage() {
             <ol className="mt-9 border-t border-bone/12" data-reveal>
               {processSteps.map((step) => (
                 <li
-                  key={step.number}
-                  className="grid grid-cols-[2.6rem_1fr] gap-4 border-b border-bone/12 py-5 sm:grid-cols-[3.5rem_1fr_1fr] sm:items-baseline sm:gap-6"
+                  key={step.title}
+                  className="grid gap-1.5 border-b border-bone/12 py-5 sm:grid-cols-[1fr_1fr] sm:items-baseline sm:gap-6"
                 >
-                  <span className="font-mono text-[0.66rem] tracking-[0.14em] text-brass">
-                    {step.number}
-                  </span>
                   <h3 className="font-display text-[1.5rem] leading-[1.08] tracking-[-0.015em]">
                     {step.title}
                   </h3>
-                  <p className="col-start-2 text-sm leading-relaxed text-bone/60 sm:col-start-3">
+                  <p className="text-sm leading-relaxed text-bone/60">
                     {step.short}
                   </p>
                 </li>

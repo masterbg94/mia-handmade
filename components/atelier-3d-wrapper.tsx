@@ -130,7 +130,7 @@ export function Atelier3DWrapper({ className = "" }: { className?: string }) {
 
         <div className="mt-8">
           <div className="flex flex-col" role="group" aria-label="Tačke priče u 3D prikazu">
-            {atelierHotspots.map((item, index) => {
+            {atelierHotspots.map((item) => {
               const isActive = item.id === activeHotspot.id
               return (
                 <button
@@ -138,7 +138,7 @@ export function Atelier3DWrapper({ className = "" }: { className?: string }) {
                   type="button"
                   aria-pressed={isActive}
                   onClick={() => setActive(item.id)}
-                  className={`flex min-h-[3.25rem] items-center justify-between border-t border-bone/12 text-left transition-colors last:border-b ${
+                  className={`flex min-h-[3.25rem] items-center border-t border-bone/12 text-left transition-colors last:border-b ${
                     isActive ? "text-bone" : "text-bone/55 hover:text-bone"
                   }`}
                 >
@@ -150,9 +150,6 @@ export function Atelier3DWrapper({ className = "" }: { className?: string }) {
                     <span className="font-display text-[1.3rem] leading-none">
                       {item.label}
                     </span>
-                  </span>
-                  <span className="font-mono text-[0.6rem] tracking-[0.12em] text-bone/55">
-                    0{index + 1}
                   </span>
                 </button>
               )

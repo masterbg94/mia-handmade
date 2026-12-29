@@ -169,7 +169,7 @@ export function SiteHeader() {
       >
         <div className="flex h-full flex-col overflow-y-auto px-6 pb-10 pt-[calc(var(--header-h)+2rem)]">
           <nav className="flex flex-col" aria-label="Mobilna navigacija">
-            {navLinks.map((link, index) => {
+            {navLinks.map((link) => {
               const active = isActive(link.href)
               return (
                 <Link
@@ -177,14 +177,11 @@ export function SiteHeader() {
                   href={link.href}
                   tabIndex={open ? 0 : -1}
                   aria-current={active ? "page" : undefined}
-                  className={`flex items-baseline justify-between border-b border-line py-4 font-display text-[2rem] leading-none no-underline transition-colors ${
+                  className={`flex items-center border-b border-line py-4 font-display text-[2rem] leading-none no-underline transition-colors ${
                     active ? "text-oxblood" : "text-ink hover:text-oxblood"
                   }`}
                 >
-                  <span>{link.label}</span>
-                  <span className="font-mono text-[0.62rem] tracking-[0.15em] text-muted">
-                    0{index + 1}
-                  </span>
+                  {link.label}
                 </Link>
               )
             })}

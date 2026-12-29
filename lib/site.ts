@@ -47,7 +47,6 @@ export type ServiceSlug =
 
 export type Service = {
   slug: ServiceSlug
-  number: string
   title: string
   short: string
   description: string
@@ -60,7 +59,6 @@ export type Service = {
 export const services: Service[] = [
   {
     slug: "vencanice-i-svecane-haljine",
-    number: "01",
     title: "Venčanice i svečane haljine",
     short:
       "Od prve skice do poslednje probe. Haljina koja prati vaše telo, vašu priču i dan koji se ne ponavlja.",
@@ -79,7 +77,6 @@ export const services: Service[] = [
   },
   {
     slug: "prepravke-i-sirenje",
-    number: "02",
     title: "Prepravke i širenje",
     short:
       "Sužavanje, širenje, skraćivanje i prilagođavanje. Komad koji već volite, podešen da stoji kako treba.",
@@ -98,7 +95,6 @@ export const services: Service[] = [
   },
   {
     slug: "muska-odeca-po-meri",
-    number: "03",
     title: "Muška odeća po meri",
     short:
       "Odela, sakoi, košulje i pantalone krojene po merama i tempu života koji vodite.",
@@ -117,7 +113,6 @@ export const services: Service[] = [
   },
   {
     slug: "kostimi-i-uniforme",
-    number: "04",
     title: "Kostimi i uniforme",
     short:
       "Kostimi za scenu, film i nastup, kao i uniforme i unikatni komadi za posebne prilike.",
@@ -141,7 +136,6 @@ export function getService(slug: ServiceSlug) {
 }
 
 export type ProcessStep = {
-  number: string
   title: string
   short: string
   description: string
@@ -151,14 +145,12 @@ export type ProcessStep = {
 
 export const processSteps: ProcessStep[] = [
   {
-    number: "01",
     title: "Konsultacija",
     short: "Upoznavanje, ideja i prilika.",
     description:
       "Razgovaramo o tome šta vam treba, za koju priliku, kakav stil i rok imate. Donesite fotografije, skice ili komad koji volite — sve što vam pomaže da opišete ideju.",
   },
   {
-    number: "02",
     title: "Mere i dizajn",
     short: "Mere, kroj, tkanina i detalji.",
     description:
@@ -167,7 +159,6 @@ export const processSteps: ProcessStep[] = [
     imageAlt: "Ruke kroje papirni šnit krojačkim makazama",
   },
   {
-    number: "03",
     title: "Krojenje i šivenje",
     short: "Ručni i mašinski rad.",
     description:
@@ -176,7 +167,6 @@ export const processSteps: ProcessStep[] = [
     imageAlt: "Ruke šiju belu tkaninu iglom i koncem",
   },
   {
-    number: "04",
     title: "Probe i korekcije",
     short: "Dok ne legne tačno.",
     description:
@@ -185,7 +175,6 @@ export const processSteps: ProcessStep[] = [
     imageAlt: "Krojačice prilagođavaju haljinu na lutki",
   },
   {
-    number: "05",
     title: "Završna obrada i preuzimanje",
     short: "Poslednji šav, peglanje, predaja.",
     description:

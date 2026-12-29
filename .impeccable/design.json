@@ -1,0 +1,367 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-29T17:15:01Z",
+  "title": "Design System: Mia handmade",
+  "extensions": {
+    "colorMeta": {
+      "bone": {
+        "role": "primary-neutral",
+        "displayName": "Parchment",
+        "canonical": "#f4ebe1",
+        "tonalRamp": [
+          "#241b18",
+          "#493b34",
+          "#74645a",
+          "#98897d",
+          "#b8aa9b",
+          "#d0c1b0",
+          "#e2d4c4",
+          "#f4ebe1"
+        ]
+      },
+      "cream": {
+        "role": "surface",
+        "displayName": "Linen",
+        "canonical": "#fbf5ec",
+        "tonalRamp": [
+          "#4a3d35",
+          "#66584d",
+          "#807268",
+          "#9b8f84",
+          "#b7aca2",
+          "#d1c8bf",
+          "#e9e1d6",
+          "#fbf5ec"
+        ]
+      },
+      "blush": {
+        "role": "alternating-section",
+        "displayName": "Blush",
+        "canonical": "#f1e3d9",
+        "tonalRamp": [
+          "#4a352f",
+          "#665046",
+          "#816a60",
+          "#9d887d",
+          "#baa69b",
+          "#d1beb2",
+          "#e3d2c5",
+          "#f1e3d9"
+        ]
+      },
+      "ink": {
+        "role": "text",
+        "displayName": "Espresso",
+        "canonical": "#241b18",
+        "tonalRamp": [
+          "#241b18",
+          "#3a302c",
+          "#51433e",
+          "#6a5b54",
+          "#88796f",
+          "#a79a8f",
+          "#c7bdaf",
+          "#e8dfd3"
+        ]
+      },
+      "oxblood": {
+        "role": "primary",
+        "displayName": "Burgundy",
+        "canonical": "#7a2030",
+        "tonalRamp": [
+          "#2d0c13",
+          "#451019",
+          "#5d1521",
+          "#741c2c",
+          "#8a2b3e",
+          "#a34d5d",
+          "#c27d85",
+          "#dfafb2"
+        ]
+      },
+      "oxblood-deep": {
+        "role": "deep-accent",
+        "displayName": "Deep Wine",
+        "canonical": "#55141f",
+        "tonalRamp": [
+          "#24070d",
+          "#3a0c16",
+          "#55141f",
+          "#681927",
+          "#7d2634",
+          "#99424e",
+          "#bd757a",
+          "#ddb3b1"
+        ]
+      },
+      "rosewood": {
+        "role": "decorative",
+        "displayName": "Rosewood",
+        "canonical": "#a85c52",
+        "tonalRamp": [
+          "#3b1e1a",
+          "#58322d",
+          "#75453f",
+          "#925950",
+          "#a85c52",
+          "#bd7b72",
+          "#d3a59d",
+          "#ead1cb"
+        ]
+      },
+      "brass": {
+        "role": "dark-detail",
+        "displayName": "Antique Brass",
+        "canonical": "#b58b58",
+        "tonalRamp": [
+          "#3e2f20",
+          "#5b472f",
+          "#785b3e",
+          "#96734d",
+          "#b58b58",
+          "#c6a879",
+          "#d7c39d",
+          "#ede1c6"
+        ]
+      },
+      "line": {
+        "role": "border",
+        "displayName": "Warm Oat Line",
+        "canonical": "#e1d2c2",
+        "tonalRamp": [
+          "#4d433a",
+          "#685d52",
+          "#83776a",
+          "#9e9183",
+          "#b5a697",
+          "#cbbdad",
+          "#ddd0c0",
+          "#eee4d7"
+        ]
+      },
+      "coal": {
+        "role": "dark-surface",
+        "displayName": "Cocoa",
+        "canonical": "#231917",
+        "tonalRamp": [
+          "#231917",
+          "#3b302d",
+          "#554944",
+          "#70635d",
+          "#8d8077",
+          "#aa9f94",
+          "#c8beb3",
+          "#e7dfd4"
+        ]
+      },
+      "muted": {
+        "role": "secondary-text",
+        "displayName": "Warm Taupe",
+        "canonical": "#74645a",
+        "tonalRamp": [
+          "#2f2925",
+          "#4a4039",
+          "#66574e",
+          "#74645a",
+          "#8d7f72",
+          "#a99c8e",
+          "#c7bcaf",
+          "#e5ddd2"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Editorial page and section headlines."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Descriptions, navigation copy and form content."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Small uppercase labels and interface actions."
+      }
+    },
+    "shadows": [
+      {
+        "name": "input-focus",
+        "value": "0 0 0 3px rgba(122,32,48,0.14)",
+        "purpose": "Visible focus and active input state."
+      },
+      {
+        "name": "input-invalid",
+        "value": "0 0 0 3px rgba(163,41,41,0.12)",
+        "purpose": "Inline validation error state."
+      },
+      {
+        "name": "keyboard-focus",
+        "value": "0 0 0 4px #7a2030",
+        "purpose": "Global keyboard focus ring."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-standard",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Hero image and deliberate UI transitions."
+      },
+      {
+        "name": "duration-standard",
+        "value": "220ms",
+        "purpose": "Buttons, links and state changes."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0.01ms",
+        "purpose": "Prefers-reduced-motion fallback."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1440px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main conversion action.",
+      "html": "<button class=\"ds-btn-primary\">ZAKAZITE TERMIN</button>",
+      "css": ".ds-btn-primary { min-height:50px; display:inline-flex; align-items:center; justify-content:center; gap:11px; border:1px solid #7a2030; border-radius:0; background:#7a2030; color:#f4ebe1; padding:14px 23px; font-family:'DM Sans',sans-serif; font-size:12px; font-weight:600; letter-spacing:0.1em; } .ds-btn-primary:hover { background:#241b18; border-color:#241b18; } .ds-btn-primary:focus-visible { outline:2px solid #f4ebe1; outline-offset:2px; box-shadow:0 0 0 4px #7a2030; } .ds-btn-primary:active { transform:translateY(0); }"
+    },
+    {
+      "name": "Light Button",
+      "kind": "button",
+      "refersTo": "button-light",
+      "description": "Primary action on dark Burgundy surfaces.",
+      "html": "<button class=\"ds-btn-light\">ZAKAZITE TERMIN</button>",
+      "css": ".ds-btn-light { min-height:50px; border:1px solid #f4ebe1; border-radius:0; background:#f4ebe1; color:#241b18; padding:14px 23px; font-family:'DM Sans',sans-serif; font-size:12px; font-weight:600; letter-spacing:0.1em; } .ds-btn-light:hover { background:#b58b58; border-color:#b58b58; } .ds-btn-light:focus-visible { outline:2px solid #f4ebe1; outline-offset:2px; box-shadow:0 0 0 4px #7a2030; }"
+    },
+    {
+      "name": "Ghost Light Button",
+      "kind": "button",
+      "refersTo": "button-ghost-light",
+      "description": "Secondary action on dark surfaces.",
+      "html": "<button class=\"ds-btn-ghost-light\">PISITE NA WHATSAPP</button>",
+      "css": ".ds-btn-ghost-light { min-height:50px; border:1px solid rgba(244,235,225,0.38); border-radius:0; background:transparent; color:#f4ebe1; padding:14px 23px; font-family:'DM Sans',sans-serif; font-size:12px; font-weight:600; letter-spacing:0.1em; } .ds-btn-ghost-light:hover { background:#f4ebe1; border-color:#f4ebe1; color:#241b18; } .ds-btn-ghost-light:focus-visible { outline:2px solid #f4ebe1; outline-offset:2px; box-shadow:0 0 0 4px #7a2030; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Standard booking form field.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">IME *</span><input class=\"ds-input\" placeholder=\"Vase ime\"></label>",
+      "css": ".ds-field { display:block; max-width:420px; }.ds-field-label { display:block; margin-bottom:7px; color:#241b18; font-family:'DM Sans',sans-serif; font-size:12px; font-weight:600; letter-spacing:0.08em; }.ds-input { width:100%; min-height:50px; border:1px solid #bfb1a3; border-radius:0; background:#fbf5ec; color:#241b18; padding:14px 16px; font-family:'DM Sans',sans-serif; font-size:15px; }.ds-input::placeholder { color:#74645a; }.ds-input:focus { outline:none; border-color:#7a2030; box-shadow:0 0 0 3px rgba(122,32,48,0.14); }"
+    },
+    {
+      "name": "Navigation Link",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Desktop navigation link with active underline.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Glavna navigacija\"><a class=\"ds-nav-link ds-nav-active\" aria-current=\"page\" href=\"#\">USLUGE</a></nav>",
+      "css": ".ds-nav { display:flex; gap:24px; }.ds-nav-link { position:relative; padding:8px 0; color:#241b18; text-decoration:none; font-family:'DM Sans',sans-serif; font-size:13px; }.ds-nav-link::after { content:''; position:absolute; left:0; right:0; bottom:0; height:1px; background:#7a2030; transform:scaleX(0); transition:transform 300ms ease; }.ds-nav-link:hover::after,.ds-nav-active::after { transform:scaleX(1); }.ds-nav-link:focus-visible { outline:2px solid #f4ebe1; outline-offset:4px; box-shadow:0 0 0 6px #7a2030; }"
+    },
+    {
+      "name": "Service Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Editorial service card with thin rule and open spacing.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-card-rule\"></div><h2 class=\"ds-card-title\">Venčanice i svečane haljine</h2><p class=\"ds-card-copy\">Od prve skice do poslednje probe. Haljina koja prati vaše telo i dan koji se ne ponavlja.</p></article>",
+      "css": ".ds-card { max-width:420px; border-top:1px solid #e1d2c2; background:#f4ebe1; padding:24px 0 32px; }.ds-card-rule { width:48px; height:1px; margin-bottom:24px; background:#a85c52; }.ds-card-title { margin:0; color:#241b18; font-family:Fraunces,Georgia,serif; font-size:35px; line-height:1.05; letter-spacing:-0.02em; }.ds-card-copy { margin:16px 0 0; color:#74645a; font-family:'DM Sans',sans-serif; font-size:16px; line-height:1.65; }"
+    },
+    {
+      "name": "FAQ Row",
+      "kind": "custom",
+      "refersTo": "faq",
+      "description": "Native details row with rotating plus marker.",
+      "html": "<details class=\"ds-faq\" open><summary class=\"ds-faq-summary\"><span>Koliko unapred zakazati konsultaciju?</span><span class=\"ds-faq-icon\">+</span></summary><p class=\"ds-faq-copy\">Termin zavisi od usluge i datuma događaja.</p></details>",
+      "css": ".ds-faq { max-width:720px; border-bottom:1px solid #e1d2c2; }.ds-faq-summary { display:flex; align-items:flex-start; justify-content:space-between; gap:24px; padding:20px 0; list-style:none; color:#241b18; font-family:Fraunces,Georgia,serif; font-size:24px; }.ds-faq-summary::-webkit-details-marker { display:none; }.ds-faq-icon { display:inline-flex; width:32px; height:32px; flex:none; align-items:center; justify-content:center; border:1px solid rgba(36,27,24,0.2); border-radius:9999px; transition:transform 260ms ease; }.ds-faq[open] .ds-faq-icon { transform:rotate(45deg); }.ds-faq-copy { margin:0; padding:0 40px 24px 0; color:#74645a; font-family:'DM Sans',sans-serif; font-size:15px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Atelier Archive",
+    "overview": "The interface reads as a warm editorial archive: Fraunces gives each page an authored, tactile voice, while DM Sans keeps services, forms and contact actions direct. Large photography and asymmetric grids provide rhythm, and warm surfaces keep the site closer to a material workshop than a generic fashion template.\n\nThe visual character is restrained, tactile and clear. Decorative elements come from sewing marks, fine rules, paper, brass and burgundy rather than effects or badges. Liquid glass, Swiss minimalism, neon accents and a generic SaaS aesthetic are intentionally rejected.",
+    "keyCharacteristics": [
+      "Warm Parchment, Linen, Blush and Cocoa surfaces",
+      "Editorial Fraunces headlines and practical DM Sans text",
+      "Fine warm borders, ruled sections and no display indexes",
+      "Burgundy primary actions and Brass details on dark surfaces",
+      "Real photography, asymmetric editorial layouts and generous negative space"
+    ],
+    "rules": [
+      {
+        "name": "The Surface Ladder Rule",
+        "body": "Move between Parchment, Linen and Blush for light rhythm, using Cocoa or Burgundy only for deliberate dark or conversion moments.",
+        "section": "colors"
+      },
+      {
+        "name": "The Contrast Rule",
+        "body": "Burgundy and Espresso are the readable text anchors. Rosewood is decorative because its Parchment contrast is below 4.5:1.",
+        "section": "colors"
+      },
+      {
+        "name": "The Italic Accent Rule",
+        "body": "Reserve Fraunces italic for editorial emphasis. Buttons and labels stay upright.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Index Rule",
+        "body": "Do not add section indexes or decorative card numbers; thin rules and typographic hierarchy carry the sequence.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Surface Rule",
+        "body": "Declare separation once through a border or tonal color change, never through both a border and a broad shadow.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Tailored Edge Rule",
+        "body": "Avoid oversized cards, ornamental blobs and excessive rounding. Geometry should feel cut and fitted, not software-like.",
+        "section": "elevation"
+      },
+      {
+        "name": "The One Action Rule",
+        "body": "Give each screen one primary conversion action. Secondary contact actions remain visually subordinate.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Use Parchment, Linen, Blush and Cocoa in the observed surface order.",
+      "Keep labels DM Sans 600 at 12px minimum with uppercase tracking.",
+      "Reserve Fraunces italic for editorial accents.",
+      "Maintain a 44px minimum height for touch targets.",
+      "Preserve visible focus and a skip link.",
+      "Stop marquee and decorative motion for reduced-motion preferences."
+    ],
+    "donts": [
+      "Add monospace fonts or technical indexes to interface labels.",
+      "Use Rosewood or Brass for small body text.",
+      "Introduce blue, neon or glass effects.",
+      "Use broad card shadows or nested rounded panels.",
+      "Rely on hover alone for navigation or actions.",
+      "Invent prices, testimonials, availability or address details."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "46868eca95c6c6c1eb2e5de8dd00dd58c733f9350eae7b9e9bb7ab16509c1b83"
+  }
+}

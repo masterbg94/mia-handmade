@@ -46,15 +46,9 @@ function morphStyle(name: string): CSSProperties {
 export function GalleryGrid() {
   const [active, setActive] = useState<GalleryCategory>("sve")
   const [selectedId, setSelectedId] = useState<string | null>(null)
-  const [zoom, setZoom] = useState(false)
   const closeRef = useRef<HTMLButtonElement>(null)
   const dialogRef = useRef<HTMLDivElement>(null)
   const openerRef = useRef<HTMLElement | null>(null)
-  const zoomRef = useRef(false)
-
-  useEffect(() => {
-    zoomRef.current = zoom
-  }, [zoom])
 
   const filtered = useMemo(
     () =>
@@ -73,35 +67,18 @@ export function GalleryGrid() {
     : -1
 
   const close = useCallback(() => {
-    const restoreFocus = () => {
-      window.requestAnimationFrame(() => {
-        const opener = openerRef.current
-        if (opener && opener.isConnected) opener.focus()
-        openerRef.current = null
-      })
-    }
-    const doc = document as ViewTransitionDocument
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    if (doc.startViewTransition && !reduced) {
-      const transition = doc.startViewTransition(() => {
-        flushSync(() => {
-          setSelectedId(null)
-          setZoom(false)
-        })
-      })
-      transition.finished.then(restoreFocus, restoreFocus)
-    } else {
-      setSelectedId(null)
-      setZoom(false)
-      restoreFocus()
-    }
+    setSelectedId(null)
+    window.requestAnimationFrame(() => {
+      const opener = openerRef.current
+      if (opener && opener.isConnected) opener.focus()
+      openerRef.current = null
+    })
   }, [])
 
   const step = useCallback(
     (direction: 1 | -1) => {
       if (selectedIndex < 0) return
       const nextIndex = (selectedIndex + direction + filtered.length) % filtered.length
-      setZoom(false)
       setSelectedId(filtered[nextIndex].id)
     },
     [filtered, selectedIndex],
@@ -114,18 +91,14 @@ export function GalleryGrid() {
     closeRef.current?.focus()
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        if (zoomRef.current) {
-          setZoom(false)
-        } else {
-          close()
-        }
+        close()
         return
       }
-      if (event.key === "ArrowRight" && !zoomRef.current) {
+      if (event.key === "ArrowRight") {
         step(1)
         return
       }
-      if (event.key === "ArrowLeft" && !zoomRef.current) {
+      if (event.key === "ArrowLeft") {
         step(-1)
         return
       }
@@ -171,7 +144,6 @@ export function GalleryGrid() {
                 withViewTransition(() => {
                   setActive(category.id)
                   setSelectedId(null)
-                  setZoom(false)
                 })
               }}
               className={`relative -mb-px min-h-11 pb-3 text-sm font-semibold transition-colors ${
@@ -195,24 +167,20 @@ export function GalleryGrid() {
           const categoryLabel = galleryCategories.find(
             (category) => category.id === item.category,
           )?.label
-          const showName = selectedId !== item.id
           return (
             <figure key={item.id} className="mb-6 break-inside-avoid">
               <button
                 type="button"
                 onClick={(event) => {
                   openerRef.current = event.currentTarget
-                  withViewTransition(() => {
-                    setSelectedId(item.id)
-                    setZoom(false)
-                  })
+                  setSelectedId(item.id)
                 }}
                 className="group block w-full text-left"
                 aria-label={`Otvori uvećanu fotografiju: ${item.title}`}
               >
                 <div
                   className={`relative overflow-hidden bg-stone ${aspectClasses[item.size]}`}
-                  style={showName ? morphStyle(`gallery-photo-${item.id}`) : undefined}
+                  style={morphStyle(`gallery-photo-${item.id}`)}
                 >
                   <Image
                     src={item.image}
@@ -238,7 +206,7 @@ export function GalleryGrid() {
       {selected ? (
         <div
           ref={dialogRef}
-          className="fixed inset-0 z-[75] flex flex-col bg-graphite text-chalk"
+          className="gallery-lightbox fixed inset-0 z-[75] flex flex-col bg-graphite text-chalk"
           role="dialog"
           aria-modal="true"
           aria-label={selected.title}
@@ -263,27 +231,21 @@ export function GalleryGrid() {
             </button>
           </div>
 
-          {zoom ? (
-            <div
-              className="relative flex-1 overflow-auto"
-              style={morphStyle(`gallery-photo-${selected.id}`)}
+          <div className="relative flex-1 overflow-hidden">
+            <button
+              type="button"
+              onClick={() => step(-1)}
+              aria-label="Prethodna fotografija"
+              className="absolute left-3 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center border border-chalk/30 bg-graphite text-chalk transition-colors hover:bg-chalk hover:text-graphite sm:left-6"
             >
-              <div className="relative h-[200%] w-[200%]">
-                <Image
-                  src={selected.image}
-                  alt={selected.alt}
-                  fill
-                  sizes="200vw"
-                  className="object-contain p-4 sm:p-8"
-                  draggable={false}
-                />
-              </div>
-            </div>
-          ) : (
-            <div className="relative flex-1" onClick={close}>
+              <ChevronLeft className="h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
+            </button>
+
+            <div className="absolute inset-0 p-4 sm:p-8" onClick={close}>
               <div
-                className="absolute inset-0 p-4 sm:p-8"
-                style={morphStyle(`gallery-photo-${selected.id}`)}
+                key={selected.id}
+                className="gallery-lightbox-media relative h-full w-full"
+                onClick={(event) => event.stopPropagation()}
               >
                 <Image
                   src={selected.image}
@@ -291,41 +253,20 @@ export function GalleryGrid() {
                   fill
                   sizes="100vw"
                   className="object-contain"
-                  onClick={(event) => event.stopPropagation()}
+                  draggable={false}
                 />
               </div>
             </div>
-          )}
 
-          <div className="flex items-center justify-between gap-4 border-t border-chalk/15 px-5 py-3 sm:px-8">
-            <button
-              type="button"
-              onClick={() => step(-1)}
-              className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-chalk transition-colors hover:text-brass"
-            >
-              <ChevronLeft className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
-              Prethodna
-            </button>
-            <button
-              type="button"
-              aria-pressed={zoom}
-              onClick={() => setZoom((value) => !value)}
-              className={`inline-flex min-h-11 items-center border px-4 text-sm font-semibold transition-colors ${
-                zoom
-                  ? "border-chalk bg-chalk text-graphite"
-                  : "border-chalk/35 text-chalk hover:border-chalk"
-              }`}
-            >
-              {zoom ? "Prikaži celu sliku" : "Detalj 2×"}
-            </button>
             <button
               type="button"
               onClick={() => step(1)}
-              className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-chalk transition-colors hover:text-brass"
+              aria-label="Sledeća fotografija"
+              className="absolute right-3 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center border border-chalk/30 bg-graphite text-chalk transition-colors hover:bg-chalk hover:text-graphite sm:right-6"
             >
-              Sledeća
-              <ChevronRight className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
+              <ChevronRight className="h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
             </button>
+
             <p className="sr-only" aria-live="polite">
               Slika {selectedIndex + 1} od {filtered.length}
             </p>

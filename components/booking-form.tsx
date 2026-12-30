@@ -2,7 +2,7 @@
 
 import { useMemo, useRef, useState } from "react"
 import { useSearchParams } from "next/navigation"
-import { ArrowUpRight, Check, Copy, Phone } from "lucide-react"
+import { AlertCircle, ArrowUpRight, Check, Copy, Phone } from "lucide-react"
 import { WhatsAppIcon } from "@/components/icons"
 import { services, siteConfig, whatsappHref, type ServiceSlug } from "@/lib/site"
 
@@ -32,6 +32,7 @@ export function BookingForm() {
   const [copied, setCopied] = useState(false)
   const nameRef = useRef<HTMLInputElement>(null)
   const serviceRef = useRef<HTMLSelectElement>(null)
+  const summaryRef = useRef<HTMLDivElement>(null)
 
   const serviceLabel = useMemo(() => {
     if (service === "konsultacija") return "Konsultacija / nisam siguran"
@@ -55,17 +56,18 @@ export function BookingForm() {
 
   const waHref = useMemo(() => whatsappHref(composedMessage), [composedMessage])
 
+  const focusField = (field: "name" | "service") => {
+    if (field === "name") nameRef.current?.focus()
+    else serviceRef.current?.focus()
+  }
+
   const validate = () => {
     const next: Errors = {}
     if (!name.trim()) next.name = "Upišite vaše ime."
     if (!service) next.service = "Izaberite uslugu ili „nisam siguran”."
     setErrors(next)
-    if (next.name) {
-      nameRef.current?.focus()
-      return false
-    }
-    if (next.service) {
-      serviceRef.current?.focus()
+    if (next.name || next.service) {
+      window.requestAnimationFrame(() => summaryRef.current?.focus())
       return false
     }
     return true
@@ -87,22 +89,76 @@ export function BookingForm() {
 
   return (
     <form
-      className="border border-line bg-cream p-5 sm:p-8"
+      className="card-surface shadow-soft p-5 sm:p-7 lg:p-8"
       onSubmit={(event) => event.preventDefault()}
       noValidate
       aria-label="Forma za zakazivanje termina"
     >
-      <div className="flex items-start justify-between gap-4 border-b border-line pb-5">
+      <div className="flex items-start justify-between gap-4 border-b border-line pb-6">
         <div>
-          <p className="eyebrow text-oxblood">Zakažite termin</p>
-          <h2 className="mt-3 font-display text-[clamp(1.9rem,3vw,2.6rem)] leading-[1.02] tracking-[-0.02em]">
-            Pošaljite upit za nekoliko trenutaka
+          <p className="pill">
+            <span className="pill-dot" aria-hidden="true" />
+            Zakažite termin
+          </p>
+          <h2 className="mt-4 font-display text-[clamp(2rem,3.3vw,2.8rem)] leading-[0.98] tracking-[-0.015em]">
+            Pošaljite upit za <em className="italic text-thread">nekoliko trenutaka</em>
           </h2>
         </div>
-        <span className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line text-oxblood sm:inline-flex">
-          <WhatsAppIcon className="h-5 w-5" />
+        <span
+          className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-full bg-thread/10 text-thread sm:inline-flex"
+          aria-hidden="true"
+        >
+          <WhatsAppIcon className="h-6 w-6" />
         </span>
       </div>
+
+      {errors.name || errors.service ? (
+        <div
+          ref={summaryRef}
+          tabIndex={-1}
+          role="alert"
+          aria-labelledby="booking-error-title"
+          className="mt-6 rounded-2xl border border-[#b3261e]/25 bg-[#b3261e]/[0.06] p-4 outline-none"
+        >
+          <p
+            id="booking-error-title"
+            className="flex items-center gap-2 text-sm font-semibold text-[#8f1d16]"
+          >
+            <AlertCircle className="h-4 w-4 shrink-0" strokeWidth={1.7} aria-hidden="true" />
+            Proverite označena polja
+          </p>
+          <ul className="mt-2 space-y-1 pl-6 text-sm text-[#8f1d16]">
+            {errors.name ? (
+              <li>
+                <a
+                  href="#booking-name"
+                  onClick={(event) => {
+                    event.preventDefault()
+                    focusField("name")
+                  }}
+                  className="underline underline-offset-4"
+                >
+                  {errors.name}
+                </a>
+              </li>
+            ) : null}
+            {errors.service ? (
+              <li>
+                <a
+                  href="#booking-service"
+                  onClick={(event) => {
+                    event.preventDefault()
+                    focusField("service")
+                  }}
+                  className="underline underline-offset-4"
+                >
+                  {errors.service}
+                </a>
+              </li>
+            ) : null}
+          </ul>
+        </div>
+      ) : null}
 
       <div className="mt-6 grid gap-5 sm:grid-cols-2">
         <div>
@@ -122,11 +178,12 @@ export function BookingForm() {
               setName(event.target.value)
               if (errors.name) setErrors((current) => ({ ...current, name: undefined }))
             }}
+            aria-required="true"
             aria-invalid={Boolean(errors.name)}
             aria-describedby={errors.name ? "error-name" : undefined}
           />
           {errors.name ? (
-            <p id="error-name" className="mt-2 text-xs text-[#a32929]" role="alert">
+            <p id="error-name" className="mt-2 text-xs font-medium text-[#8f1d16]" role="alert">
               {errors.name}
             </p>
           ) : null}
@@ -143,13 +200,14 @@ export function BookingForm() {
             className="input appearance-none bg-[length:14px] bg-[right_1rem_center] bg-no-repeat pr-10"
             style={{
               backgroundImage:
-                "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none'%3E%3Cpath d='m3 5 4 4 4-4' stroke='%23241B18' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\")",
+                "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none'%3E%3Cpath d='m3 5 4 4 4-4' stroke='%23191512' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\")",
             }}
             value={service}
             onChange={(event) => {
               setService(event.target.value)
               if (errors.service) setErrors((current) => ({ ...current, service: undefined }))
             }}
+            aria-required="true"
             aria-invalid={Boolean(errors.service)}
             aria-describedby={errors.service ? "error-service" : undefined}
           >
@@ -162,7 +220,7 @@ export function BookingForm() {
             <option value="konsultacija">Nisam siguran — treba mi savet</option>
           </select>
           {errors.service ? (
-            <p id="error-service" className="mt-2 text-xs text-[#a32929]" role="alert">
+            <p id="error-service" className="mt-2 text-xs font-medium text-[#8f1d16]" role="alert">
               {errors.service}
             </p>
           ) : null}
@@ -204,7 +262,7 @@ export function BookingForm() {
           <textarea
             id="booking-message"
             name="message"
-            className="input min-h-[7rem] resize-y"
+            className="input min-h-[7.5rem] resize-y"
             placeholder="Ukratko opišite ideju, stanje komada ili pitanje. Ako nemate tačan datum, napišite okvirno."
             value={message}
             onChange={(event) => setMessage(event.target.value)}
@@ -212,23 +270,29 @@ export function BookingForm() {
         </div>
       </div>
 
-      <div className="mt-7 border border-line bg-bone/60 p-4">
-        <p className="label text-muted">Pregled poruke</p>
-        <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-relaxed text-ink/85">
+      <div className="mt-6 rounded-2xl rounded-tl-md bg-linen p-4 sm:p-5">
+        <div className="flex items-center justify-between gap-3">
+          <p className="label text-muted">Pregled poruke</p>
+          <span className="inline-flex items-center gap-1.5 text-xs text-muted">
+            <WhatsAppIcon className="h-3.5 w-3.5 text-thread" />
+            WhatsApp
+          </span>
+        </div>
+        <p className="mt-2 whitespace-pre-wrap break-words text-[0.95rem] leading-relaxed text-ink/90">
           {composedMessage}
         </p>
       </div>
 
-      <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
         <a
           href={waHref}
           target="_blank"
           rel="noopener noreferrer"
           onClick={onWhatsAppClick}
-          className="btn btn-primary"
+          className="btn btn-primary sm:flex-1"
         >
           <WhatsAppIcon className="h-[1.1rem] w-[1.1rem]" />
-          Otvori WhatsApp sa porukom
+          Pošalji na WhatsApp
           <ArrowUpRight className="h-4 w-4" strokeWidth={1.6} />
         </a>
         <button type="button" onClick={copyMessage} className="btn btn-outline">
@@ -244,20 +308,19 @@ export function BookingForm() {
         </span>
       </div>
 
-      <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted">
+      <div className="mt-6 flex flex-col gap-3 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
         <a
           href={siteConfig.phoneHref}
-          className="inline-flex min-h-11 items-center gap-2 no-underline transition-colors hover:text-oxblood"
+          className="inline-flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap text-sm font-medium text-ink no-underline transition-colors hover:text-thread"
         >
-          <Phone className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+          <Phone className="h-3.5 w-3.5 text-thread" strokeWidth={1.6} aria-hidden="true" />
           Pozovite: {siteConfig.phoneDisplay}
         </a>
+        <p className="max-w-sm text-xs leading-relaxed text-muted">
+          Podaci iz forme se ne čuvaju na sajtu. Klikom na WhatsApp otvara se vaša
+          aplikacija sa gotovom porukom koju šaljete direktno ateljeu.
+        </p>
       </div>
-
-      <p className="mt-5 text-xs leading-relaxed text-muted">
-        Podaci iz forme se ne čuvaju na sajtu. Klikom na WhatsApp otvara se vaša
-        aplikacija sa gotovom porukom koju šaljete direktno ateljeu.
-      </p>
     </form>
   )
 }

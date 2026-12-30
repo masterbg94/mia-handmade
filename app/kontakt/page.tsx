@@ -5,8 +5,9 @@ import Link from "next/link"
 import { ArrowDown, ArrowUpRight, Clock, Mail, MapPin, Phone } from "lucide-react"
 import { BookingForm } from "@/components/booking-form"
 import { ContactMap } from "@/components/contact-map"
+import { FaqAccordion } from "@/components/shared"
 import { WhatsAppIcon } from "@/components/icons"
-import { siteConfig, whatsappHref } from "@/lib/site"
+import { faqTeaser, siteConfig, whatsappHref } from "@/lib/site"
 import { RevealObserver } from "@/components/reveal-observer"
 
 export const metadata: Metadata = {
@@ -18,19 +19,19 @@ export const metadata: Metadata = {
 
 const channels = [
   {
-    label: "Telefon",
-    value: siteConfig.phoneDisplay,
-    href: siteConfig.phoneHref,
-    note: "Radnim danima, po dogovoru",
-    icon: Phone,
-  },
-  {
     label: "WhatsApp",
     value: siteConfig.phoneDisplay,
     href: whatsappHref(),
     note: "Najbrži put do odgovora",
     icon: null,
     external: true,
+  },
+  {
+    label: "Telefon",
+    value: siteConfig.phoneDisplay,
+    href: siteConfig.phoneHref,
+    note: "Radnim danima, po dogovoru",
+    icon: Phone,
   },
   {
     label: "Email",
@@ -41,281 +42,278 @@ const channels = [
   },
 ]
 
+const prepareItems = [
+  "Fotografije ili inspiraciju, ako ih imate",
+  "Tkaninu ako je imate (ili ćemo vas posavetovati)",
+  "Cipele i poddonene za probu kod haljina i odela",
+  "Datum događaja ili okvirni rok",
+]
+
 export default function ContactPage() {
   return (
     <>
-      <section className="relative overflow-hidden border-b border-line bg-bone pb-10 pt-[calc(var(--header-h)+2.5rem)] sm:pb-14 sm:pt-[calc(var(--header-h)+4rem)] lg:pb-16 lg:pt-[calc(var(--header-h)+5rem)]">
-        <div className="wrap">
-          <div className="grid items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-12">
+      <section className="relative overflow-hidden bg-paper">
+        <div
+          aria-hidden="true"
+          className="paper-dots pointer-events-none absolute inset-0 opacity-60 [mask-image:linear-gradient(to_bottom,black_20%,transparent_90%)]"
+        />
+        <div className="wrap relative pb-12 pt-[calc(var(--header-h)+2.5rem)] sm:pb-16 sm:pt-[calc(var(--header-h)+3.5rem)] lg:pb-20 lg:pt-[calc(var(--header-h)+4.5rem)]">
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-7" data-reveal-group>
-              <h1 className="max-w-4xl font-display text-[clamp(2.9rem,6.4vw,6rem)] leading-[0.93] tracking-[-0.035em]">
-                Zakažite termin.{" "}
-                <span className="mt-1 block font-light italic text-oxblood">
-                  Bez komplikacija.
-                </span>
+              <p className="pill">
+                <span className="pill-dot" aria-hidden="true" />
+                Kontakt i zakazivanje
+              </p>
+              <h1 className="mt-6 font-display text-[clamp(3rem,6.8vw,6.4rem)] leading-[0.92] tracking-[-0.02em]">
+                Zakažite termin.
+                <span className="mt-1 block italic text-thread">Bez komplikacija.</span>
               </h1>
-              <p className="mt-7 max-w-xl text-pretty text-base leading-relaxed text-muted">
+              <p className="mt-6 max-w-xl text-[1.05rem] leading-relaxed text-muted">
                 Popunite kratku formu i otvorite WhatsApp sa gotovom porukom — ili nas
                 pozovite. Nakon vaše poruke predložićemo termin i reći vam šta da
                 donesete.
               </p>
-              <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
-                <a href="#zakazivanje" className="btn btn-primary w-full sm:w-auto">
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <a href="#zakazivanje" className="btn btn-primary">
                   Popunite formu
                   <ArrowDown className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
                 </a>
-                <a
-                  href={siteConfig.phoneHref}
-                  className="inline-flex min-h-11 items-center justify-center gap-2.5 text-sm font-medium text-ink underline decoration-rosewood/70 decoration-1 underline-offset-[6px] transition-colors hover:text-oxblood sm:justify-start"
-                >
-                  <Phone
-                    className="h-4 w-4 text-oxblood"
-                    strokeWidth={1.5}
-                    aria-hidden="true"
-                  />
-                  Pozovite {siteConfig.phoneDisplay}
+                <a href={siteConfig.phoneHref} className="btn btn-outline">
+                  <Phone className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
+                  {siteConfig.phoneDisplay}
                 </a>
+              </div>
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted">
+                <span className="inline-flex items-center gap-2">
+                  <MapPin className="h-4 w-4 text-thread" strokeWidth={1.6} aria-hidden="true" />
+                  Ugrinovci
+                </span>
+                <span className="hidden h-4 w-px bg-line sm:block" aria-hidden="true" />
+                <span className="inline-flex items-center gap-2">
+                  <Clock className="h-4 w-4 text-thread" strokeWidth={1.6} aria-hidden="true" />
+                  {siteConfig.hours}
+                </span>
               </div>
             </div>
 
-            <figure className="lg:col-span-5" data-reveal>
-              <div className="relative aspect-[4/3] overflow-hidden bg-sand sm:aspect-[16/10] lg:aspect-[4/5]">
+            <figure className="relative lg:col-span-5" data-reveal>
+              <div className="relative aspect-[4/3] overflow-hidden rounded-[2.25rem] bg-sand shadow-soft sm:aspect-[16/10] lg:aspect-[4/5]">
                 <Image
                   src="/images/atelier-tools.jpg"
                   alt="Krojačka traka, makaze, konac i tkanina boje šampanjca na radnom stolu"
                   fill
                   preload
                   fetchPriority="high"
-                  sizes="(max-width: 1024px) 100vw, 38vw"
+                  sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover object-[50%_48%]"
                 />
               </div>
-              <figcaption className="mt-3 flex items-start justify-between gap-4 border-t border-line pt-3">
-                <span className="max-w-sm font-display text-base italic leading-snug text-ink/80">
-                  Mere, tkanina i vreme — sve počinje razgovorom.
-                </span>
-              </figcaption>
+              <div className="absolute -bottom-5 left-6 hidden items-center gap-2 rounded-full bg-surface px-4 py-2.5 text-sm font-semibold text-ink shadow-soft sm:inline-flex">
+                <span className="h-2 w-2 rounded-full bg-thread" aria-hidden="true" />
+                Sve počinje razgovorom
+              </div>
             </figure>
-          </div>
-
-          <div
-            className="mt-9 flex flex-col gap-3 border-t border-line pt-4 label uppercase tracking-[0.14em] text-muted sm:mt-12 sm:flex-row sm:items-center sm:justify-between"
-            data-reveal
-          >
-            <span className="text-oxblood">Ugrinovci · termini po dogovoru</span>
-            <span className="flex flex-wrap gap-x-3 gap-y-1">
-              <span>WhatsApp</span>
-              <span aria-hidden="true">·</span>
-              <span>Telefon</span>
-              <span aria-hidden="true">·</span>
-              <span>Email</span>
-            </span>
           </div>
         </div>
       </section>
 
       <section
         id="zakazivanje"
-        className="scroll-mt-[calc(var(--header-h)+1.5rem)] border-b border-line bg-blush"
+        className="scroll-mt-[calc(var(--header-h)+1rem)] border-y border-line bg-linen"
       >
-        <div className="wrap grid gap-10 py-12 sm:py-16 lg:grid-cols-12 lg:gap-14 lg:py-24">
-          <div className="order-2 lg:order-1 lg:col-span-5" data-reveal>
-            <span className="block h-px w-10 bg-rosewood" aria-hidden="true" />
-            <h2 className="mt-5 font-display text-[clamp(2.2rem,4vw,3.7rem)] leading-[1] tracking-[-0.03em]">
-              Izaberite kanal
-              <br />{" "}
-              koji vam odgovara.
-            </h2>
-            <p className="mt-5 max-w-md text-pretty text-base leading-relaxed text-ink/75">
-              Ako vam je brže da pišete ili pozovete, svaki kanal vodi direktno u
-              atelje. Za termin je dovoljno da ostavite ime i uslugu.
-            </p>
+        <div className="wrap py-12 sm:py-16 lg:py-20">
+          <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
+            <div className="order-2 lg:order-1 lg:col-span-5" data-reveal>
+              <p className="pill">
+                <span className="pill-dot" aria-hidden="true" />
+                Direktan kontakt
+              </p>
+              <h2 className="section-title mt-5">
+                Izaberite kanal
+                <br /> koji vam <em className="italic text-thread">odgovara.</em>
+              </h2>
+              <p className="mt-5 max-w-md text-[1rem] leading-relaxed text-muted">
+                Ako vam je brže da pišete ili pozovete, svaki kanal vodi direktno u
+                atelje. Za termin je dovoljno da ostavite ime i uslugu.
+              </p>
 
-            <ul className="mt-8 border-t border-ink/20">
-              {channels.map((channel) => {
-                const Icon = channel.icon
-                return (
-                  <li key={channel.label} className="border-b border-ink/15">
-                    <a
-                      href={channel.href}
-                      target={channel.external ? "_blank" : undefined}
-                      rel={channel.external ? "noopener noreferrer" : undefined}
-                      className="group flex min-h-11 items-center justify-between gap-4 py-4 no-underline sm:py-5"
-                    >
-                      <span className="flex min-w-0 items-start gap-4">
-                        <span className="mt-0.5 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-ink/20 bg-cream/70 text-oxblood transition-colors group-hover:border-oxblood group-hover:bg-oxblood group-hover:text-bone">
-                          {Icon ? (
-                            <Icon
-                              className="h-4 w-4"
-                              strokeWidth={1.5}
-                              aria-hidden="true"
-                            />
-                          ) : channel.label === "WhatsApp" ? (
-                            <WhatsAppIcon className="h-4 w-4" />
-                          ) : (
-                            <Phone
-                              className="h-4 w-4"
-                              strokeWidth={1.5}
-                              aria-hidden="true"
-                            />
-                          )}
-                        </span>
-                        <span className="min-w-0">
-                          <span className="label block text-oxblood">
-                            {channel.label}
+              <ul className="mt-8 space-y-3">
+                {channels.map((channel) => {
+                  const Icon = channel.icon
+                  return (
+                    <li key={channel.label}>
+                      <a
+                        href={channel.href}
+                        target={channel.external ? "_blank" : undefined}
+                        rel={channel.external ? "noopener noreferrer" : undefined}
+                        className="group flex min-h-[4.5rem] items-center justify-between gap-4 rounded-2xl border border-line bg-surface p-4 no-underline transition-all duration-200 hover:border-thread hover:shadow-soft sm:p-5"
+                      >
+                        <span className="flex min-w-0 items-center gap-4">
+                          <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-thread/10 text-thread transition-colors group-hover:bg-thread group-hover:text-[#fff8ee]">
+                            {Icon ? (
+                              <Icon className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
+                            ) : (
+                              <WhatsAppIcon className="h-[1.1rem] w-[1.1rem]" />
+                            )}
                           </span>
-                          <span className="mt-1 block break-all text-[1rem] font-medium text-ink transition-colors group-hover:text-oxblood">
-                            {channel.value}
-                          </span>
-                          <span className="mt-1 block text-xs leading-relaxed text-ink/70">
-                            {channel.note}
-                            {channel.external ? (
-                              <span className="sr-only">
-                                {" "}
-                                (otvara se u novom prozoru)
-                              </span>
-                            ) : null}
+                          <span className="min-w-0">
+                            <span className="block text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-muted">
+                              {channel.label}
+                            </span>
+                            <span className="mt-0.5 block break-all text-[1rem] font-semibold text-ink transition-colors group-hover:text-thread">
+                              {channel.value}
+                            </span>
+                            <span className="mt-0.5 block text-xs leading-relaxed text-muted">
+                              {channel.note}
+                              {channel.external ? (
+                                <span className="sr-only">
+                                  {" "}
+                                  (otvara se u novom prozoru)
+                                </span>
+                              ) : null}
+                            </span>
                           </span>
                         </span>
-                      </span>
-                      <ArrowUpRight
-                        className="h-4 w-4 shrink-0 text-ink/60 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-oxblood"
-                        strokeWidth={1.5}
+                        <ArrowUpRight
+                          className="h-4 w-4 shrink-0 text-ink/50 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-thread"
+                          strokeWidth={1.6}
+                          aria-hidden="true"
+                        />
+                      </a>
+                    </li>
+                  )
+                })}
+              </ul>
+
+              <div className="mt-6 rounded-2xl border border-line bg-surface/70 p-5">
+                <p className="label text-muted">Šta da donesete na prvi termin</p>
+                <ul className="mt-3 space-y-2 text-[0.95rem] leading-relaxed text-ink/85">
+                  {prepareItems.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5">
+                      <span
+                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-thread"
                         aria-hidden="true"
                       />
-                    </a>
-                  </li>
-                )
-              })}
-            </ul>
-
-            <div className="mt-7 flex items-start gap-3 border-t border-ink/20 pt-5 text-sm leading-relaxed text-ink/75">
-              <Clock
-                className="mt-0.5 h-4 w-4 shrink-0 text-oxblood"
-                strokeWidth={1.5}
-                aria-hidden="true"
-              />
-              <p>Termin potvrđujemo porukom ili telefonom.</p>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-4 flex items-start gap-2 text-xs leading-relaxed text-muted">
+                  <Clock
+                    className="mt-0.5 h-3.5 w-3.5 shrink-0 text-thread"
+                    strokeWidth={1.6}
+                    aria-hidden="true"
+                  />
+                  Termin potvrđujemo porukom ili telefonom. Ne morate ništa da
+                  spremate savršeno — ostalo rešavamo zajedno.
+                </p>
+              </div>
             </div>
-          </div>
 
-          <div className="order-1 lg:order-2 lg:col-span-7" data-reveal>
-            <Suspense
-              fallback={
-                <div className="flex min-h-[28rem] items-center justify-center border border-line bg-cream p-8 text-sm text-muted">
-                  Učitavanje forme…
-                </div>
-              }
-            >
-              <BookingForm />
-            </Suspense>
+            <div className="order-1 lg:order-2 lg:col-span-7" data-reveal>
+              <Suspense
+                fallback={
+                  <div className="card-surface flex min-h-[28rem] items-center justify-center p-8 text-sm text-muted">
+                    Učitavanje forme…
+                  </div>
+                }
+              >
+                <BookingForm />
+              </Suspense>
+            </div>
           </div>
         </div>
       </section>
 
-      <section
-        className="border-b border-line bg-cream"
-        aria-labelledby="contact-location-title"
-      >
-        <div className="wrap grid gap-8 py-12 sm:py-16 lg:grid-cols-12 lg:items-stretch lg:gap-12 lg:py-20">
-          <div className="flex flex-col lg:col-span-5" data-reveal>
-            <div>
-              <span className="block h-px w-10 bg-rosewood" aria-hidden="true" />
-              <h2
-                id="contact-location-title"
-                className="mt-5 font-display text-[clamp(2.2rem,4.2vw,3.8rem)] leading-[0.98] tracking-[-0.03em]"
-              >
-                Ugrinovci,
-                <br />{" "}
-                <em className="font-light italic text-oxblood">po dogovoru.</em>
-              </h2>
-              <p className="mt-5 max-w-md text-pretty text-base leading-relaxed text-muted">
-                Atelje se posećuje po zakazanim terminima. Javite se porukom ili
-                telefonom pre dolaska kako bismo vas primili u dogovoreno vreme.
-              </p>
-            </div>
+      <section className="bg-paper" aria-labelledby="contact-location-title">
+        <div className="wrap grid gap-8 py-12 sm:py-16 lg:grid-cols-12 lg:items-center lg:gap-12 lg:py-20">
+          <div className="lg:col-span-5" data-reveal>
+            <p className="pill">
+              <span className="pill-dot" aria-hidden="true" />
+              Lokacija
+            </p>
+            <h2 id="contact-location-title" className="section-title mt-5">
+              Ugrinovci,
+              <br /> <em className="italic text-thread">po dogovoru.</em>
+            </h2>
+            <p className="mt-5 max-w-md text-[1rem] leading-relaxed text-muted">
+              Atelje se posećuje po zakazanim terminima. Javite se porukom ili
+              telefonom pre dolaska kako bismo vas primili u dogovoreno vreme.
+            </p>
 
-            <dl className="mt-8 border-t border-line sm:mt-10">
-              <div className="flex gap-3.5 border-b border-line py-4">
-                <MapPin
-                  className="mt-0.5 h-4 w-4 shrink-0 text-oxblood"
-                  strokeWidth={1.5}
-                  aria-hidden="true"
-                />
-                <div>
-                  <dt className="label text-muted">Adresa</dt>
-                  <dd className="mt-1 text-base leading-relaxed text-ink">
-                    {siteConfig.postalAddress}
-                  </dd>
-                </div>
+            <dl className="mt-8 grid gap-3 sm:grid-cols-2">
+              <div className="rounded-2xl border border-line bg-surface p-4">
+                <dt className="flex items-center gap-2 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-muted">
+                  <MapPin className="h-3.5 w-3.5 text-thread" strokeWidth={1.6} aria-hidden="true" />
+                  Adresa
+                </dt>
+                <dd className="mt-2 text-[0.98rem] leading-relaxed text-ink">
+                  {siteConfig.postalAddress}
+                </dd>
               </div>
-              <div className="flex gap-3.5 border-b border-line py-4">
-                <Clock
-                  className="mt-0.5 h-4 w-4 shrink-0 text-oxblood"
-                  strokeWidth={1.5}
-                  aria-hidden="true"
-                />
-                <div>
-                  <dt className="label text-muted">Termini</dt>
-                  <dd className="mt-1 text-base leading-relaxed text-ink">
-                    {siteConfig.hours}
-                  </dd>
-                </div>
+              <div className="rounded-2xl border border-line bg-surface p-4">
+                <dt className="flex items-center gap-2 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-muted">
+                  <Clock className="h-3.5 w-3.5 text-thread" strokeWidth={1.6} aria-hidden="true" />
+                  Termini
+                </dt>
+                <dd className="mt-2 text-[0.98rem] leading-relaxed text-ink">
+                  {siteConfig.hours}
+                </dd>
               </div>
             </dl>
 
-            <div className="mt-7">
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <a
                 href={siteConfig.googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-outline w-full sm:w-auto"
+                className="btn btn-dark"
               >
                 Otvori navigaciju
-                <ArrowUpRight
-                  className="h-4 w-4"
-                  strokeWidth={1.6}
-                  aria-hidden="true"
-                />
+                <ArrowUpRight className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
+              </a>
+              <a href={siteConfig.phoneHref} className="btn btn-outline">
+                <Phone className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
+                {siteConfig.phoneDisplay}
               </a>
             </div>
           </div>
 
           <div className="lg:col-span-7" data-reveal>
-            <ContactMap />
+            <div className="overflow-hidden rounded-[2.25rem] border border-line bg-linen shadow-soft">
+              <ContactMap />
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="dark-section relative overflow-hidden bg-oxblood text-bone">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -top-48 hidden h-[32rem] w-[32rem] rounded-full border border-bone/15 lg:block"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-2 -top-10 hidden h-[20rem] w-[20rem] rounded-full border border-dashed border-brass/30 lg:block"
-        />
-
-        <div
-          className="wrap relative grid gap-7 py-12 sm:gap-10 sm:py-20 lg:grid-cols-12 lg:items-end lg:py-24"
-          data-reveal-group
-        >
-          <div className="lg:col-span-8">
-            <span className="block h-px w-12 bg-brass" aria-hidden="true" />
-            <h2 className="mt-5 max-w-3xl font-display text-[clamp(2.3rem,4.8vw,4.4rem)] leading-[0.97] tracking-[-0.03em]">
-              Pre zakazivanja, proverite odgovore na{" "}
-              <em className="font-light italic text-brass">najčešća pitanja.</em>
-            </h2>
-          </div>
-          <div className="flex flex-col gap-3 sm:flex-row lg:col-span-4 lg:flex-col">
-            <Link href="/faq" className="btn btn-light w-full">
+      <section className="border-t border-line bg-linen">
+        <div className="wrap grid gap-8 py-12 sm:py-16 lg:grid-cols-12 lg:gap-16 lg:py-20">
+          <div className="lg:col-span-5" data-reveal>
+            <p className="pill">
+              <span className="pill-dot" aria-hidden="true" />
               Česta pitanja
-              <ArrowUpRight className="h-4 w-4" strokeWidth={1.6} />
-            </Link>
-            <Link href="/proces" className="btn btn-ghost-light w-full">
-              Kako izgleda proces
-            </Link>
+            </p>
+            <h2 className="section-title mt-5">
+              Pre zakazivanja,
+              <br /> proverite <em className="italic text-thread">odgovore.</em>
+            </h2>
+            <p className="mt-5 max-w-md text-[1rem] leading-relaxed text-muted">
+              Termini, rokovi, tkanine i mere — najčešća pitanja na jednom mestu.
+              Ako nešto nedostaje, pišite nam.
+            </p>
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <Link href="/faq" className="btn btn-outline">
+                Sva pitanja
+                <ArrowUpRight className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
+              </Link>
+              <Link href="/proces" className="btn btn-outline">
+                Kako izgleda proces
+              </Link>
+            </div>
+          </div>
+          <div className="lg:col-span-7" data-reveal>
+            <FaqAccordion items={faqTeaser} />
           </div>
         </div>
       </section>

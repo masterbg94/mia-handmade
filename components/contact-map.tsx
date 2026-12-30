@@ -26,7 +26,7 @@ export function ContactMap() {
   }, [])
 
   return (
-    <div className="relative aspect-[4/3] overflow-hidden border border-line bg-sand sm:aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[28rem]">
+    <div className="relative aspect-[4/3] w-full overflow-hidden bg-stone sm:aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[26rem]">
       {available ? (
         <iframe
           title="Lokacija ateljea Mia handmade na Google mapama"
@@ -35,22 +35,21 @@ export function ContactMap() {
           referrerPolicy="no-referrer-when-downgrade"
           onLoad={() => setLoaded(true)}
           aria-hidden={!loaded}
+          style={{ filter: "grayscale(1) contrast(1.05)" }}
           className={`absolute inset-0 h-full w-full border-0 transition-opacity duration-300 lg:pointer-events-auto ${
             loaded ? "opacity-100" : "pointer-events-none opacity-0"
           }`}
         />
       ) : null}
       {!loaded ? (
-        <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2 px-6 text-center">
-          <MapPin
-            className="h-5 w-5 text-oxblood"
-            strokeWidth={1.5}
-            aria-hidden="true"
-          />
-          <span className="font-display text-2xl italic leading-tight text-ink/80">
+        <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-3 bg-stone px-6 text-center">
+          <span className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-line-control bg-porcelain text-baize">
+            <MapPin className="h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
+          </span>
+          <span className="font-display text-2xl leading-tight text-graphite">
             Ugrinovci, po dogovoru.
           </span>
-          <span className="label text-ink/75">Google mapa</span>
+          <span className="label text-muted">Mapa · Ugrinovci</span>
         </div>
       ) : null}
     </div>

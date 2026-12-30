@@ -1,41 +1,47 @@
 ---
 name: "Mia handmade"
-description: "Topao, urednički atelje dizajn za šivenje i krojenje po meri"
+description: "Kreda i sukno — kredeno-bela i grafitna osnova sa dubokom zelenom sukno bojom, oštrim oblicima i tipografskom hijerarhijom"
 colors:
-  bone: "#f4ebe1"
-  cream: "#fbf5ec"
-  blush: "#f1e3d9"
-  ink: "#241b18"
-  oxblood: "#7a2030"
-  oxblood-deep: "#55141f"
-  rosewood: "#a85c52"
-  brass: "#b58b58"
-  sand: "#e4d6c7"
-  line: "#e1d2c2"
-  coal: "#231917"
-  muted: "#74645a"
+  chalk: "#f5f4ef"
+  porcelain: "#fcfbf8"
+  stone: "#e7e5dc"
+  graphite: "#181b19"
+  muted: "#535852"
+  baize: "#1d3b2e"
+  baize-deep: "#13291f"
+  brass: "#c8a469"
+  line: "#d5d2c7"
+  line-control: "#858880"
+  error: "#b42318"
 typography:
   display:
-    fontFamily: "Fraunces, Georgia, Times New Roman, serif"
-    fontSize: "4.4rem"
-    fontWeight: 400
-    lineHeight: 0.98
-    letterSpacing: "-0.03em"
+    fontFamily: "Bricolage Grotesque, Helvetica Neue, Arial, sans-serif"
+    fontSize: "clamp(2.5rem, 6.2vw, 6.25rem)"
+    fontWeight: 560
+    lineHeight: 0.96
+    letterSpacing: "-0.035em"
   body:
-    fontFamily: "DM Sans, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Hanken Grotesk, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
-    lineHeight: 1.65
+    lineHeight: 1.6
   label:
-    fontFamily: "DM Sans, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Hanken Grotesk, ui-sans-serif, system-ui, sans-serif"
     fontSize: "0.75rem"
     fontWeight: 600
     lineHeight: 1.45
-    letterSpacing: "0.12em"
+    letterSpacing: "0.08em"
+  mono:
+    fontFamily: "Spline Sans Mono, ui-monospace, SFMono-Regular, monospace"
+    fontSize: "0.85rem"
+    fontWeight: 400
+    lineHeight: 1.4
+    letterSpacing: "0.02em"
 rounded:
-  none: "0px"
-  focus: "1px"
-  pill: "9999px"
+  control: "2px"
+  input: "2px"
+  card: "2px"
+  media: "0px"
 spacing:
   sm: "16px"
   md: "24px"
@@ -43,162 +49,161 @@ spacing:
   xl: "96px"
 components:
   button-primary:
-    backgroundColor: "{colors.oxblood}"
-    textColor: "{colors.bone}"
-    rounded: "{rounded.none}"
-    padding: "14px 23px"
+    backgroundColor: "{colors.baize}"
+    textColor: "{colors.chalk}"
+    rounded: "{rounded.control}"
+    padding: "0.8rem 1.5rem"
   button-primary-hover:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.bone}"
-    rounded: "{rounded.none}"
-    padding: "14px 23px"
+    backgroundColor: "{colors.graphite}"
+    textColor: "{colors.chalk}"
+    rounded: "{rounded.control}"
+    padding: "0.8rem 1.5rem"
+  button-outline:
+    backgroundColor: "transparent"
+    textColor: "{colors.graphite}"
+    rounded: "{rounded.control}"
+    padding: "0.8rem 1.5rem"
   button-light:
-    backgroundColor: "{colors.bone}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.none}"
-    padding: "14px 23px"
+    backgroundColor: "{colors.chalk}"
+    textColor: "{colors.graphite}"
+    rounded: "{rounded.control}"
+    padding: "0.8rem 1.5rem"
   button-ghost-light:
     backgroundColor: "transparent"
-    textColor: "{colors.bone}"
-    rounded: "{rounded.none}"
-    padding: "14px 23px"
+    textColor: "{colors.chalk}"
+    rounded: "{rounded.control}"
+    padding: "0.8rem 1.5rem"
   input:
-    backgroundColor: "{colors.cream}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.none}"
-    height: "50px"
-    padding: "14px 16px"
+    backgroundColor: "{colors.porcelain}"
+    textColor: "{colors.graphite}"
+    rounded: "{rounded.input}"
+    height: "52px"
+    padding: "0.85rem 1rem"
 ---
 
 # Design System: Mia handmade
 
 ## Overview
 
-**Creative North Star: "The Atelier Archive"**
+**Creative North Star: „Kreda i sukno”**
 
-The interface reads as a warm editorial archive: Fraunces gives each page an authored, tactile voice, while DM Sans keeps services, forms and contact actions direct. Large photography and asymmetric grids provide rhythm, and warm surfaces keep the site closer to a material workshop than a generic fashion template.
+Sajt čita kao miran, precizan portfolio ateljea u kojem se radi na krojačkom stolu. Osnova je čista kredeno-bela, tipografija grafitna i oštra, a duboka zelena sukno (`baize`) boja nosi primarne akcije i zaključak stranice. Toplina i dokaz dolaze iz pravih fotografija tkanine, šava, ruku i alata, ne iz ukrasnih bedževa ili zaobljenih okvira.
 
-The visual character is restrained, tactile and clear. Decorative elements come from sewing marks, fine rules, paper, brass and burgundy rather than effects or badges. Liquid glass, Swiss minimalism, neon accents and a generic SaaS aesthetic are intentionally rejected.
+Krojački motivi su suzdržani: tanka linija reza, isprekidana linija šava, mali trougaoni usjek (notch) i tehnički crteži (flat sketches) za usluge bez fotografije.
 
-**Key Characteristics:**
-- Warm Parchment, Linen, Blush and Cocoa surfaces
-- Editorial Fraunces headlines and practical DM Sans text
-- Fine warm borders, ruled sections and no display indexes
-- Burgundy primary actions and Brass details on dark surfaces
-- Real photography, asymmetric editorial layouts and generous negative space
+**Ključne odlike:**
+- `Chalk`, `Porcelain` i `Stone` površine sa `Graphite` tekstom i jednom `Baize` akcionom bojom
+- Bricolage Grotesque naslovi, Hanken Grotesk telo i Spline Sans Mono samo za prave rokove i mere
+- Oštre ivice (`2px` radius na kontrolama, `0` na slikama), bez senki na karticama
+- Fotografije bez gradijenata i teksta preko slike; naslov i kategorija stoje ispod slike
+- Kretanje je namerno: kredena linija, kroj-rez prelaz slike, ušivanje linije šava skrolom, mekani FAQ, View Transitions i lupa 2×
 
 ## Colors
 
-The palette moves from pale Parchment and Linen surfaces through warm ink and cocoa to deep burgundy accents.
+Paleta je četiri tonaliteta uz namenske uloge. Kontrasti su izmereni za WCAG 2.2 AA.
 
-### Primary
-- **Burgundy** (#7a2030): Primary calls to action and active states.
-- **Deep Wine** (#55141f): Deep burgundy accent and state contrast.
+### Core
+- **Baize** (`#1d3b2e`): primarne akcije, aktivni tabovi/filteri, završni pojas footer-a, akcentni tekst na svetlom. Sa `Chalk` tekstom **11.10:1**; na `Chalk` pozadini **11.10:1**, na `Stone` **9.69:1**.
+- **Baize Deep** (`#13291f`): hover na tamnim površinama i dublji pojas unutar zelenog polja.
+- **Graphite** (`#181b19`): glavni tekst, tamni pasus procesa, hover primarnog dugmeta. Na `Chalk` **15.76:1**.
+- **Chalk** (`#f5f4ef`): osnovna pozadina i tekst na tamnom. **11.10:1** na `Baize`, **15.76:1** na `Graphite`.
+- **Porcelain** (`#fcfbf8`): površine forme i podignuti paneli. `Graphite` **16.78:1**.
+- **Stone** (`#e7e5dc`): naizmenična sekcija, pozadina tehničkih skica i map-panela. `Graphite` **13.76:1**, `Muted` **5.77:1**.
+- **Muted** (`#535852`): sekundarni tekst u punoj boji (bez alpha providnosti). Na `Chalk` **6.61:1**.
+- **Brass** (`#c8a469`): samo labele i mali detalji na tamnom polju. Na `Baize` **5.22:1**, na `Graphite` **7.42:1**. Nikada tekst na svetlom.
+- **Line** (`#d5d2c7`): dekorativne `1px` linije i mreža.
+- **Line Control** (`#858880`): ivica inputa, select-a i sekundarnog dugmeta; **3.27:1** na `Chalk` i **3.48:1** na `Porcelain` (WCAG 1.4.11).
+- **Error** (`#b42318`): isključivo validacione greške u formi; **5.97:1** na `Chalk`, **6.35:1** na `Porcelain`.
 
-### Neutral
-- **Parchment** (#f4ebe1): Main page background.
-- **Linen** (#fbf5ec): Cards and form surfaces.
-- **Blush** (#f1e3d9): Alternating warm section band.
-- **Espresso** (#241b18): Main text and dark interface labels.
-- **Cocoa** (#231917): Dark sections and footer.
-- **Warm Taupe** (#74645a): Secondary text.
-- **Warm Oat Line** (#e1d2c2): Borders and separators.
-
-### Tertiary
-- **Rosewood** (#a85c52): Decorative rules and points, not small body text.
-- **Antique Brass** (#b58b58): Highlights and details on dark surfaces.
-- **Sand** (#e4d6c7): Supporting warm surface tone.
-
-**The Surface Ladder Rule.** Move between Parchment, Linen and Blush for light rhythm, using Cocoa or Burgundy only for deliberate dark or conversion moments.
-
-**The Contrast Rule.** Burgundy and Espresso are the readable text anchors. Rosewood is decorative because its Parchment contrast is below 4.5:1.
+**Pravilo jedne akcije boje.** `Baize` je jedina zasićena brend boja. Crvena (`--color-error`) postoji samo za greške. Nema bordo tokena, gradijenata preko slika, stakla, neona ni starih aliasa (`oxblood`, `bone`, `blush`, `thread`, `coal`).
 
 ## Typography
 
-**Display Font:** Fraunces (Latin and Latin Extended) with Georgia and Times New Roman fallbacks. Its optical softness and italic editorial accent create an authored craft voice.
-
-**Body Font:** DM Sans (Latin and Latin Extended) with system sans-serif fallbacks. It is used for navigation, body copy, forms and buttons.
-
-**Label Font:** DM Sans at 600 weight, 12px minimum, 0.12em tracking and uppercase treatment. It replaces technical monospace labels.
+**Display:** Bricolage Grotesque, varijabilni font sa `opsz` osom (`axes: ["opsz"]` u Next 16), težine `560`/`540`/`430`. **Body/UI:** Hanken Grotesk. **Mono:** Spline Sans Mono, isključivo za stvarne mere, rokove i telefonske blokove. Sifrovan `latin-ext` pokriva `č ć ž š đ`.
 
 ### Hierarchy
-- **Display:** Fraunces 400, responsive 48px to 112px for home heroes, line-height 0.93 to 0.98, tracking -0.035em.
-- **Section Headline:** Fraunces 400, responsive 37px to 70px, line-height 0.98, tracking -0.03em.
-- **Card Title:** Fraunces 400, responsive 25px to 35px, line-height 1.05.
-- **Body:** DM Sans 400, 16px to 17px, line-height 1.65.
-- **Label:** DM Sans 600, 12px, line-height 1.45, uppercase, 0.12em tracking.
+- **H1:** Bricolage `560`, `clamp(2.5rem, 6.2vw, 6.25rem)` (hero), interni H1 `clamp(2.5rem, 5.8vw, 5.5rem)`, line-height `0.96`, tracking `-0.035em`.
+- **H2:** Bricolage `540`, `clamp(2rem, 3.8vw, 3.75rem)`, line-height `1`, tracking `-0.025em`.
+- **H3:** Bricolage `540`, `1.4–1.85rem`.
+- **Body:** Hanken Grotesk `400`, `1rem` mobilno / `1.0625rem` desktop, line-height `1.6`.
+- **Eyebrow:** Hanken Grotesk `600`, `0.75rem`, uppercase, tracking `0.1em`, kratka linija `w-4 h-px` ispred; boja `baize` na svetlom, `brass` na tamnom.
+- **Label:** Hanken Grotesk `600`, `0.75rem`, uppercase, tracking `0.08em`.
+- **Mono:** Spline Sans Mono, `0.8–0.95rem` za rokove u tabelama i mernim oznakama.
 
-**The Italic Accent Rule.** Reserve Fraunces italic for editorial emphasis. Buttons and labels stay upright.
+**Pravilo bez ukrasnog italika.** Italik se koristi samo u jednom ljudskom citatu na `/o-nama`. Naslovi se ne prave crvenom italic frazom; hijerarhija dolazi iz težine i veličine. Minimální UI tekst je `12px`; `font-light` se ne koristi.
 
 ## Layout
 
-Use a wide centered wrapper with 32px to 80px fluid outer gutters and an 88rem maximum. Narrow content uses a 66rem maximum.
+Centrirani `wrap` je `min(100% - clamp(1.25rem, 5vw, 4.5rem), 88rem)`. Sekcije su `clamp(4.25rem, 8vw, 8rem)` bločnog paddinga, sa čestim `wrap`-om za naslove i `border-line` razdvajanjima.
 
-The mobile layout starts with a stacked 32px gutter and large section spacing. Tablet and desktop layouts use systematic breakpoints at 640px, 768px, 1024px and 1440px, with 12-column grids for major editorial compositions.
+Ritam površina na početnoj: Chalk (hero) → Chalk (usluge na linijama) → Stone (izdvojeni radovi) → Graphite (proces) → Chalk (FAQ) → Baize (footer). Interno: PageHero uvek Chalk, sekcije naizmenično Chalk/Stone, tamni proces Graphite, footer Baize.
 
-Section padding scales from 76px to 144px. Major groups receive generous separation, thin section borders and asymmetric photography.
+**Prvi ekran je obećanje.** Na 390×844 početna pokazuje naslov poruke, primarni poziv, direktan telefon i gornju ivicu hero fotografije na `y ≤ 430px`. Na `/kontakt` forma počinje pre `560px`, sa poljem `Ime` u prvom ekranu; direktan WhatsApp link stoji iznad forme, ostali kanali ispod.
 
-**The No Index Rule.** Do not add section indexes or decorative card numbers; thin rules and typographic hierarchy carry the sequence.
+## Shape & Depth
 
-## Elevation & Depth
+Kontrole, inputi i kartice koriste `2px` radius. Slike su oštre (`0px`) i nikada nemaju gradijent ili tekst preko sebe. Senke nema na karticama i sekcijama; jedini lebdeći slojevi su lightbox i fiksni desni WhatsApp taster.
 
-The system is flat or tonal rather than lifted. Surfaces are separated with 1px borders and background changes. There is no general card shadow scale.
+**Flat by default.** Odvajanje dolazi od tonaliteta (`Chalk`/`Stone`/`Graphite`/`Baize`) i `1px` `line` linija. `Line Control` nosi ivice interaktivnih kontrola i mora ostati ≥3:1.
 
-**Shadow Vocabulary:**
-- **Input Focus Ring:** `0 0 0 3px` in burgundy at 14% opacity.
-- **Invalid Input Ring:** `0 0 0 3px rgba(163, 41, 41, 0.12)`.
-- **Keyboard Focus:** `2px` bone outline plus `4px` burgundy outer box shadow.
+## Motifs
+- **Linije reza i šava:** puna `1px` linija i isprekidana `stroke-dasharray: 5 4` u `baize` (na tamnom `brass`/`chalk`).
+- **Krojački usjek (notch):** mali rotirani kvadrat/trougao kao marker procesa koji se pali kako linija šava prolazi.
+- **Kredena linija:** iscrtana SVG putanja uz hero fotografiju (`pathLength=1`, `stroke-dashoffset 1→0`) i merna oznaka `šav 1 cm` u Spline Sans Mono.
+- **Tehničke skice:** SVG flats za prepravke (pantalone sa linijama struka, boka i dužine) i kostime (jakna sa krojom i uzorkom tkanja) na `stone` pozadini.
 
-**The Flat Surface Rule.** Declare separation once through a border or tonal color change, never through both a border and a broad shadow.
+## Motion
+- **Hero kreda:** linija se iscrtava `1.2s cubic-bezier(0.22, 1, 0.36, 1)`; na fino pokazivanje uređajima lagani kreden trag miša na canvas-u koji se gasi 500ms posle poslednjeg pomeraja.
+- **Kroj-rez:** nova slika usluge ulazi `clip-path` paralelogram wipe-om (`480ms`, `cubic-bezier(0.65, 0, 0.35, 1)`) preko prethodne.
+- **Proces:** GSAP ScrollTrigger `scrub: 0.5` upravlja linijom šava; sticky slika na `/proces` menja se `IntersectionObserver` crossfade-om (`260ms`).
+- **FAQ:** kontrolisani `<details>` sa WAAPI animacijom visine panela `240ms cubic-bezier(0.2, 0, 0, 1)`.
+- **Galerija:** View Transitions (`flushSync` + `document.startViewTransition`) za morph slike i filtere; lupa 2× u lightbox-u; `Escape` prvo gasi lupu pa zatvara.
+- **Header:** skriva se pri skrolu nadole posle 120px i vraća pri skrolu nagore (`200ms`); dno nosi stvarni 2px progres bar.
 
-## Shapes
-
-Use sharp, nearly square controls and containers. Buttons, fields and panels have no decorative radius. Small circular elements are reserved for icon controls and FAQ markers.
-
-Fine borders use Warm Oat Line at 1px. Dark areas use low-opacity bone or oxblood lines. Dashed circular geometry appears only as restrained decorative framing in CTA areas.
-
-**The Tailored Edge Rule.** Avoid oversized cards, ornamental blobs and excessive rounding. Geometry should feel cut and fitted, not software-like.
+Sav pokret se gasi pod `prefers-reduced-motion: reduce`: nema canvas-a, CSS animacija, wipe-a, scrub-a, View Transitions ni WAAPI visine; sadržaj je u osnovnom HTML/CSS-u uvek vidljiv.
 
 ## Components
 
 ### Buttons
-Buttons are 49px to 50px tall, with 14px vertical and 23px horizontal padding. They use 12px uppercase DM Sans, 0.1em tracking and Lucide arrow icons.
+`.btn` je `48px` dugme sa `2px` radiusom, `padding: 0.8rem 1.5rem`, Hanken Grotesk `600` `0.925rem`. Varijante: `.btn-primary` (`baize`, hover `graphite`), `.btn-outline` (transparent, `line-control` ivica, hover `graphite`), `.btn-light` (`chalk` na tamnom, hover `porcelain`), `.btn-ghost-light` (transparent sa `chalk` ivicom). Na tamnom polju `.btn-primary`/`.btn-light` se koriste u svetloj varijanti. Fokus je `2px solid baize` na svetlom i `chalk` na tamnom.
 
-The primary button is Burgundy with Parchment text. It turns Espresso on hover. Light buttons use Parchment with Espresso text; ghost-light buttons use transparent backgrounds with Parchment text and borders.
+### Header & Footer
+Header je fiksiran, visina `4.5rem` desktop / `4rem` mobilni, `chalk` pozadina sa `line` donjom linijom, 4 glavne stavke (`Usluge`, `Radovi`, `Proces`, `O ateljeu`) i `Zakaži termin` dugme. Mobilni meni je ceo `chalk` sa 5 linkova (uključuje FAQ), focus trap-om i `Escape` povratkom.
 
-### Inputs
-Fields use Linen or cream-blended backgrounds, Warm Oat-adjacent borders and 50px height. Focus moves to Burgundy and adds a narrow red ring. Inline errors place the message directly below the field and move focus to the first invalid control.
+Footer je `baize-section`: gornji zatvarajući pasus `Vaš komad počinje razgovorom.` sa `Piši na WhatsApp` i telefonom (ne prikazuje se na `/kontakt`), ispod informativni pojas sa logom, 3 kolone linkova i copyright trakom. Kolone nose `brass` naslove i `chalk` linkove.
 
-### Navigation
-The desktop header is fixed and 84px tall, transparent over the home hero, then Parchment after scroll. Mobile switches to a Parchment solid header, 72px tall, with a full-screen dialog and visible keyboard focus.
-
-Active links receive a thin Burgundy line on light surfaces or Brass line over the hero. The mobile menu is an uncluttered vertical list with the contact call to action at the bottom.
-
-### Cards
-Cards rely on open spacing, borders and asymmetry rather than nested panels or shadows. Service and process cards use strong imagery or thin ruled accents, with a Fraunces title and DM Sans description.
+### Booking form
+`card-surface` bez senke, naslov `Pošaljite upit za nekoliko trenutaka`, 4 polja (`Ime *`, native `<select>` `Usluga *`, tekstualni `Datum događaja ili rok`, `Poruka`). Pregled WhatsApp poruke je na `stone` sa levom `baize` linijom. Primary dugme je `type="submit"` (Enter radi); `window.open` otvara WhatsApp, a ako popup bude blokiran prikazuje se `Otvori WhatsApp poruku` link. Greške koriste `--color-error`, fokusiraju error summary i nose `aria-invalid`.
 
 ### FAQ
-FAQ rows use a top and bottom Warm Oat Line. The summary is Fraunces at 20px to 24px. A circular plus marker rotates 45 degrees when open, becoming a cross.
+Kontrolisana `<details>` lista: pitanje u Bricolage `500`, `+` u `36px` kvadratu (`group-open` rotacija `45deg`, `baize` popuna). Na `/faq` postoji pretraga koja normalizuje dijakritiku i otvara sve rezultate; zatvara se bez trzaja WAAPI-jem.
 
-### Signature Component
-The marquee is Burgundy or Deep Wine with Parchment text and Brass accent marks. Its track is continuously moving at 32 seconds, pauses on hover and stops for reduced motion.
+### Gallery
+CSS kolonska mreža bez rupa, filteri samo za kategorije sa najmanje 3 rada (trenutno `Sve`, `Venčanice i svečano`, `Muška odeća`), tab podvlačenje u `baize`. Lightbox ima fokus trap, strelice, `Escape`, povrat fokusa i `Detalj 2×` lupy sa nativnim skrolovanjem.
 
-**The One Action Rule.** Give each screen one primary conversion action. Secondary contact actions remain visually subordinate.
+### Contact map
+Sivi Google Maps embed sa filterom `grayscale(1) contrast(1.05)`, fallback u `stone` bez pilula; okvir `1px line`, `2px` radius.
+
+## Accessibility
+- WCAG 2.2 AA kontrasti za sve tekst/pozadinu parove (vidi Colors).
+- Vidljiv `:focus-visible` outline `2px` sa `3px` offsetom; boja `baize` na svetlom, `chalk` na tamnom/`baize`/footeru. Nema `clip-path` na fokusabilnim kontrolama.
+- Skip link, jedan `h1` po stranici, semantičke sekcije, povezane labele, `aria-pressed` na filterima i lupi, `aria-expanded` na akordeonu, error summary sa fokusom, `44px`+ ciljevi.
+- `prefers-reduced-motion` isključuje canvas, animacije, scrub, View Transitions i tranzicije.
+- Dekorativni motivi su `aria-hidden`; tehničke skice imaju `role="img"` i `aria-label`.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** use Parchment, Linen, Blush and Cocoa in the observed surface order.
-- **Do** keep labels DM Sans 600 at 12px minimum with uppercase tracking.
-- **Do** reserve Fraunces italic for editorial accents.
-- **Do** maintain a 44px minimum height for touch targets.
-- **Do** preserve visible focus and a skip link.
-- **Do** stop marquee and decorative motion for reduced-motion preferences.
+- **Do** use `Chalk`/`Stone`/`Graphite`/`Baize` bands with one `Baize` accent.
+- **Do** use Bricolage Grotesque for headlines and one weight accent at most.
+- **Do** use sharp image edges, `2px` controls, and text below images.
+- **Do** keep copy lean and factual; preserve real business details from `lib/site.ts`.
+- **Do** stop all motion under reduced-motion and keep focus visible.
 
 ### Don't:
-- **Don't** add monospace fonts or technical indexes to interface labels.
-- **Don't** use Rosewood or Brass for small body text.
-- **Don't** introduce blue, neon or glass effects.
-- **Don't** use broad card shadows or nested rounded panels.
-- **Don't** rely on hover alone for navigation or actions.
-- **Don't** invent prices, testimonials, availability or address details.
+- **Don't** reintroduce bordo/burgundy, red CTA buttons, large red surfaces, parchment archive styling, or legacy tokens (`oxblood`, `bone`, `blush`, `thread`, `coal`).
+- **Don't** use `Brass` for small text on light surfaces.
+- **Don't** put text over photographs or use dark gradients over images.
+- **Don't** use pill buttons, rounded image balloons (`2.25rem`), `paper-dots`, `tape-ticks`, marquee, or `font-light`.
+- **Don't** use decorative `01, 02, 03` indexes; numbers are reserved for real timeframes and measurements.
+- **Don't** invent prices, reviews, founder details, availability, or address details.

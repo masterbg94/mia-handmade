@@ -46,3 +46,30 @@ Issues live in GitHub Issues for `masterbg94/mia-handmade`. See `docs/agents/iss
 ### Domain docs
 
 Single-context: `GLOSSARY.md` and `docs/adr/`. See `docs/agents/domain.md`.
+
+## Project rules
+
+Always-on rules for this repo, applied automatically to matching files by `.github/instructions/*.instructions.md`. Read the corresponding file before changing that area — and read the source document it points at.
+
+### Design — „Kreda i sukno"
+
+- `DESIGN.md` is the source of truth (YAML frontmatter tokens are normative). Read it before any UI change.
+- `.github/instructions/design-ui.instructions.md` — token vocabulary, banned patterns (raw hex, Tailwind palette colours, rounded-lg/pill, shadows, gradients, font-light), typography, layout rhythm, components, motion, accessibility, copy.
+- Tools: `impeccable` skill for design work/audit (`document` when `DESIGN.md` drifts); `ui-ux-pro-max` for palette/type/pattern research.
+
+### TypeScript & React
+
+- `.github/instructions/typescript.instructions.md` — no `any`, `as` only at platform boundaries, derived types, unions over optional bags, Next 16 docs check (`node_modules/next/dist/docs/`), framing for `"use client"`, and the review checklist for changed code.
+- Skills: `typescript-best-practices`, `principle-type-system-discipline`.
+- Verify with `npm run verify` — the one command that chains `tsc --noEmit` → `eslint` → `next build` → serve on a free port → route/SEO checks, and cleans up the server. `npm run verify -- --no-build` reuses the existing build. Never `npm run start` on a stale `.next` or while `dev` holds port 3000.
+- For interactive behaviour, use the `verify-mia-handmade` skill (`.agents/skills/verify-mia-handmade/SKILL.md`): it drives the built site in headless Chrome via `scripts/control-mia.mjs` and writes proof to `.verify/evidence/<feature-id>/`. Feature recipes live in its `features/` map.
+
+### SEO
+
+- `docs/seo.md` — facts, URL map, per-route metadata policy, JSON-LD graph, sitemap/robots, open tasks.
+- `.github/instructions/seo.instructions.md` — rules auto-applied to `app/**` files.
+- Skill `.agents/skills/seo/SKILL.md` — use it when adding/renaming a route, changing copy, or when an SEO audit/fix/optimization is asked for.
+
+### Other docs
+
+- `PRODUCT.md` — product context and users; `docs/content-todo.md` — facts still awaiting owner confirmation (never fill them with invented text); `docs/design-plan.md` — design change history.

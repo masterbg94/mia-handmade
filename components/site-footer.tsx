@@ -1,55 +1,33 @@
 import Link from "next/link"
-import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react"
+import { Mail, MapPin, Phone } from "lucide-react"
 import { Logo } from "@/components/logo"
-import { StitchIcon } from "@/components/icons"
-import { navLinks, services, siteConfig, whatsappHref } from "@/lib/site"
+import { FooterClose } from "@/components/footer-close"
+import { services, siteConfig, siteLinks } from "@/lib/site"
 
 export function SiteFooter() {
+  const footerLinks = siteLinks.filter((link) => link.href !== "/usluge")
+
   return (
-    <footer className="dark-section border-t border-oxblood bg-coal text-bone">
-      <div className="wrap pb-8 pt-8 sm:pb-16 sm:pt-16 lg:pb-20">
-        <div className="flex flex-col gap-6 border-b border-bone/12 pb-8 sm:gap-10 sm:pb-12 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
+    <footer className="baize-section bg-baize text-chalk">
+      <FooterClose />
+      <div className="wrap pb-7 pt-12 sm:pb-10 sm:pt-14 lg:pt-16">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-4">
             <Logo light />
-            <p className="mt-4 max-w-md text-[0.98rem] leading-relaxed text-bone/68 sm:mt-6">
-              Atelje za šivenje i krojenje po meri. Venčanice, svečane haljine, muška
-              odeća, prepravke, kostimi i uniforme — rađeni pažljivo, po vašoj meri.
+            <p className="mt-5 max-w-sm text-[0.95rem] leading-relaxed text-chalk">
+              Atelje za šivenje i krojenje po meri — venčanice, svečane haljine,
+              muška odeća, prepravke, kostimi i uniforme.
             </p>
-            <div className="mt-5 flex flex-wrap items-center gap-3 sm:mt-7 sm:gap-4">
-              <Link href="/kontakt" className="btn btn-light">
-                Zakažite termin
-                <ArrowUpRight className="h-4 w-4" strokeWidth={1.6} />
-              </Link>
-              <a
-                href={whatsappHref()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-ghost-light"
-              >
-                Pišite na WhatsApp
-              </a>
-            </div>
           </div>
 
-          <div className="hidden items-center gap-3 text-brass lg:flex">
-            <StitchIcon className="w-24" />
-            <span className="label uppercase tracking-[0.18em]">
-              Od mere do šava
-            </span>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-2 gap-x-5 gap-y-6 border-b border-bone/12 py-6 sm:gap-x-10 sm:gap-y-8 sm:py-10 lg:grid-cols-4 lg:gap-10 lg:py-12">
-          <div>
-            <h2 className="label uppercase tracking-[0.16em] text-brass">
-              Usluge
-            </h2>
-            <ul className="mt-2 text-sm text-bone/72 sm:mt-3">
+          <div className="lg:col-span-3">
+            <h2 className="label uppercase tracking-[0.14em] text-brass">Usluge</h2>
+            <ul className="mt-3 text-sm">
               {services.map((service) => (
                 <li key={service.slug}>
                   <Link
                     href={`/usluge#${service.slug}`}
-                    className="inline-flex min-h-11 items-center no-underline transition-colors hover:text-bone"
+                    className="inline-flex min-h-11 items-center no-underline transition-colors hover:underline"
                   >
                     {service.title}
                   </Link>
@@ -58,16 +36,14 @@ export function SiteFooter() {
             </ul>
           </div>
 
-          <div>
-            <h2 className="label uppercase tracking-[0.16em] text-brass">
-              Sajt
-            </h2>
-            <ul className="mt-2 text-sm text-bone/72 sm:mt-3">
-              {navLinks.map((link) => (
+          <div className="lg:col-span-2">
+            <h2 className="label uppercase tracking-[0.14em] text-brass">Sajt</h2>
+            <ul className="mt-3 text-sm">
+              {footerLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="inline-flex min-h-11 items-center no-underline transition-colors hover:text-bone"
+                    className="inline-flex min-h-11 items-center no-underline transition-colors hover:underline"
                   >
                     {link.label}
                   </Link>
@@ -76,15 +52,13 @@ export function SiteFooter() {
             </ul>
           </div>
 
-          <div>
-            <h2 className="label uppercase tracking-[0.16em] text-brass">
-              Kontakt
-            </h2>
-            <ul className="mt-2 text-sm text-bone/72 sm:mt-3">
+          <div className="lg:col-span-3">
+            <h2 className="label uppercase tracking-[0.14em] text-brass">Kontakt</h2>
+            <ul className="mt-3 text-sm">
               <li>
                 <a
                   href={siteConfig.phoneHref}
-                  className="inline-flex min-h-11 items-center gap-2.5 no-underline transition-colors hover:text-bone"
+                  className="inline-flex min-h-11 items-center gap-2.5 no-underline transition-colors hover:underline"
                 >
                   <Phone className="h-3.5 w-3.5 shrink-0 text-brass" strokeWidth={1.5} aria-hidden="true" />
                   {siteConfig.phoneDisplay}
@@ -93,52 +67,24 @@ export function SiteFooter() {
               <li>
                 <a
                   href={siteConfig.emailHref}
-                  className="inline-flex min-h-11 items-center gap-2.5 break-words no-underline transition-colors hover:text-bone"
+                  className="inline-flex min-h-11 items-center gap-2.5 break-all no-underline transition-colors hover:underline"
                 >
                   <Mail className="h-3.5 w-3.5 shrink-0 text-brass" strokeWidth={1.5} aria-hidden="true" />
                   {siteConfig.email}
                 </a>
               </li>
-              <li className="flex min-h-11 items-center gap-2.5">
-                <MapPin className="h-3.5 w-3.5 shrink-0 text-brass" strokeWidth={1.5} aria-hidden="true" />
-                <span>{siteConfig.address}</span>
+              <li className="flex min-h-11 items-start gap-2.5 pt-2.5">
+                <MapPin className="mt-1 h-3.5 w-3.5 shrink-0 text-brass" strokeWidth={1.5} aria-hidden="true" />
+                <span>{siteConfig.postalAddress}</span>
               </li>
-              {siteConfig.instagramUrl ? (
-                <li>
-                  <a
-                    href={siteConfig.instagramUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center no-underline transition-colors hover:text-bone"
-                  >
-                    Instagram {siteConfig.instagramHandle}
-                  </a>
-                </li>
-              ) : null}
+              <li className="pt-1 text-sm">{siteConfig.hours}</li>
             </ul>
-          </div>
-
-          <div>
-            <h2 className="label uppercase tracking-[0.16em] text-brass">
-              Radno vreme
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-bone/72 sm:mt-5">
-              {siteConfig.hours}
-              <br />
-              Radimo po zakazanim terminima kako bi svaka konsultacija dobila dovoljno
-              vremena.
-            </p>
           </div>
         </div>
 
-        <div className="flex flex-col gap-4 pt-7 text-xs text-bone/60 sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © {siteConfig.name}. Sva prava zadržana.
-          </p>
-          <p className="max-w-xl sm:text-right">
-            Fotografije i pojedini tekstovi su ilustrativni do postavljanja autorskih
-            radova i konačnih informacija.
-          </p>
+        <div className="mt-10 flex flex-col gap-3 border-t border-chalk/15 pt-6 text-xs sm:flex-row sm:items-center sm:justify-between">
+          <p>© {siteConfig.name}. Sva prava zadržana.</p>
+          <p className="sm:text-right">{siteConfig.tagline}</p>
         </div>
       </div>
     </footer>

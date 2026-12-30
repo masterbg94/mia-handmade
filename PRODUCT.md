@@ -45,7 +45,7 @@ Tipovi usluga su venčanice i svečane haljine, prepravke i širenje garderobe, 
 Potrebne zaštite postojećeg sadržaja:
 
 - ne menjati cene, rokove ili dostupnost bez potvrđenih podataka;
-- adresa ateljea još nije potvrđena;
+- adresa `Krnjesevacka 27, 11277 Ugrinovci` prikazana je u kodu i čeka potvrdu vlasnika pre objave;
 - Instagram račun nije postavljen;
 - trenutni telefoni i email moraju ostati u upotrebi dok ih vlasnik ne zameni;
 - kontakt i terminacija moraju ostati jasno uočljivi.
@@ -54,9 +54,7 @@ Potrebne zaštite postojećeg sadržaja:
 
 Naziv proizvoda i ateljea je Mia handmade.
 
-Postojeći nastup je domaći, zanatski i topao: Fraunces nosi urednički karakter, DM Sans nosi telo i kontrolе, a Parchment, Burgundy, Blush i Cocoa čine glavnu paletu.
-
-Postojeći dizajn izriče premium zanat bez tehničkog tona. Brojevi i metričke oznake nisu deo osnovne vizuelne hijerarhije.
+Naziv proizvoda i ateljea je Mia handmade. Vizuelni pravac je „Kreda i sukno” (plan: `docs/design-plan.md`): kredeno-bela i grafitna osnova, duboka zelena sukno (`baize`) boja za primarne akcije i zatvaranje stranice, Bricolage Grotesque naslovi, Hanken Grotesk telo, Spline Sans Mono samo za prave rokove i mere. Bordo/burgundy i velike crvene CTA površine nisu deo brenda.
 
 ## Evidence on Hand
 
@@ -64,12 +62,12 @@ Relevantni sadržaj i konfiguracija nalaze se u:
 
 - `lib/site.ts`
 - `app/`
-- `docs/design-proposal.md`
+- `docs/design-plan.md`
 - `public/images/`
 
-Postoje konkretni nazivi usluga, opis procesa, okvirni rokovi, telefon, WhatsApp, Viber i email. Galerijski i uslužni sadržaji koriste lokalne slike.
+Postoje konkretni nazivi usluga, opis procesa, okvirni rokovi, telefon, WhatsApp i email. Galerijski i uslužni sadržaji koriste lokalne slike.
 
-Stvarna adresa ateljea, Instagram račun i službeni radni sati još nisu potvrđeni.
+Adresa `Krnjesevacka 27, 11277 Ugrinovci` prikazana je u kodu i čeka potvrdu vlasnika. Instagram račun i potvrđeni radni sati još nisu uneti.
 
 ## Product Principles
 

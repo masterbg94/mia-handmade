@@ -18,11 +18,11 @@ const categoryLabels = Object.fromEntries(
 )
 
 const featuredIds = [
-  "vencanica-cvetna",
-  "vencanica-masna",
-  "vencanica-vesalica",
-  "sako-u-izradi",
-  "svecano-perle",
+  "vencanica-kolonada",
+  "svecana-crna",
+  "vencanica-sirena",
+  "muski-smoking",
+  "svecana-zuta",
 ]
 
 const featuredWorks = featuredIds
@@ -95,8 +95,8 @@ export default function HomePage() {
               </span>
               <div className="relative aspect-[4/5] overflow-hidden bg-stone">
                 <Image
-                  src="/images/work-bride-window.jpg"
-                  alt="Mlada u ručno šivenoj venčanici pred prozorom"
+                  src="/images/instagram/vencanica-kolonada.jpg"
+                  alt="Mlada u ručno šivenoj venčanici ispod kolonade"
                   fill
                   preload
                   loading="eager"
@@ -180,10 +180,6 @@ export default function HomePage() {
               </Link>
             ))}
           </div>
-
-          <p className="mt-6 text-xs leading-relaxed text-muted">
-            Fotografije su ilustrativne do objave autorskih radova ateljea.
-          </p>
         </div>
       </section>
 

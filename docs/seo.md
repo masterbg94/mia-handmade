@@ -13,7 +13,7 @@ promeni, promeni i ta dva mesta u istom commit-u.
 | Jezik | `sr-Latn-RS` (latinica, bez dijakritike u URL-ovima) |
 | Brend | `Mia handmade` |
 | Poslovanje | Atelje za šivenje i krojenje po meri, Ugrinovci (11277), Srbija |
-| Kanali | telefon / WhatsApp `064 122 0286`, email `dmilinkovic9@gmail.com` |
+| Kanali | telefon / WhatsApp `064 122 0286`, email `dmilinkovic9@gmail.com`, Instagram `@miaa_handmade` (`https://www.instagram.com/miaa_handmade/`) |
 | Adresa | Krnjesevacka 27, 11277 Ugrinovci |
 | Radno vreme | „Termini po dogovoru” (nije potvrđeno — ne izmišljati sate) |
 
@@ -80,8 +80,9 @@ sa `canonical: "/"`.
 Jedan `@graph` u `app/layout.tsx`, na svakoj stranici:
 
 - `LocalBusiness` (`@id: https://miahandmade.rs/#business`) — naziv, opis, telefon
-  (`phoneIntl`), email, slika (`/images/work-bride-window.jpg`), `priceRange`,
-  adresa (`streetAddress`, `postalCode: 11277`, `addressLocality: Ugrinovci`,
+  (`phoneIntl`), email, slika (`/images/instagram/vencanica-kolonada.jpg`), `sameAs`
+  (Instagram profil iz `siteConfig.instagramUrl`), `priceRange`, adresa
+  (`streetAddress`, `postalCode: 11277`, `addressLocality: Ugrinovci`,
   `addressCountry: RS`), geo koordinate, `areaServed: RS`, `makesOffer` za svaku
   uslugu sa anchor URL-om.
 - `WebSite` (`@id: https://miahandmade.rs/#website`) — `inLanguage: sr-Latn-RS`,
@@ -126,7 +127,9 @@ Pravila:
 - Google Business Profile za lokalni upit (Ugrinovci / okolina) — činjenice
   moraju da se poklapaju sa `siteConfig` i JSON-LD-om.
 - Google Search Console: verifikacija domena + slanje `sitemap.xml`.
-- Instagram/Viber linkovi: kad se dodaju, `instagramUrl` u `siteConfig` i footer.
+- Instagram link: `instagramUrl` i `instagramHandle` u `siteConfig`; prikazan u
+  footeru, na `/kontakt`, u mobilnom meniju i u JSON-LD `sameAs`. Viber dodati na
+  isti način kad se potvrdi.
 
 ## 8. Poznati otvoreni zadaci
 

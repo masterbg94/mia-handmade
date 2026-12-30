@@ -6,16 +6,16 @@ import { navLinks, services, siteConfig, whatsappHref } from "@/lib/site"
 
 export function SiteFooter() {
   return (
-    <footer className="dark-section border-t border-oxblood bg-coal text-bone">
-      <div className="wrap pb-8 pt-8 sm:pb-16 sm:pt-16 lg:pb-20">
-        <div className="flex flex-col gap-6 border-b border-bone/12 pb-8 sm:gap-10 sm:pb-12 lg:flex-row lg:items-end lg:justify-between">
+    <footer className="on-dark dark-section relative overflow-hidden border-t border-thread/70 bg-coal text-bone">
+      <div className="wrap pb-8 pt-12 sm:pb-12 sm:pt-16 lg:pb-16 lg:pt-20">
+        <div className="flex flex-col gap-8 border-b border-bone/12 pb-10 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <Logo light />
-            <p className="mt-4 max-w-md text-[0.98rem] leading-relaxed text-bone/68 sm:mt-6">
+            <p className="mt-5 max-w-md text-[1.02rem] leading-relaxed text-bone/70">
               Atelje za šivenje i krojenje po meri. Venčanice, svečane haljine, muška
               odeća, prepravke, kostimi i uniforme — rađeni pažljivo, po vašoj meri.
             </p>
-            <div className="mt-5 flex flex-wrap items-center gap-3 sm:mt-7 sm:gap-4">
+            <div className="mt-7 flex flex-wrap items-center gap-3">
               <Link href="/kontakt" className="btn btn-light">
                 Zakažite termin
                 <ArrowUpRight className="h-4 w-4" strokeWidth={1.6} />
@@ -31,10 +31,10 @@ export function SiteFooter() {
             </div>
           </div>
 
-          <div className="hidden items-center gap-3 text-brass lg:flex">
-            <StitchIcon className="w-24" />
-            <span className="label uppercase tracking-[0.18em]">
-              Od mere do šava
+          <div className="flex items-center gap-4 text-brass">
+            <StitchIcon className="w-16 shrink-0 text-thread-bright" />
+            <span className="font-display text-[1.5rem] italic leading-none text-bone/85 sm:text-[1.8rem]">
+              Od mere do šava.
             </span>
           </div>
         </div>

@@ -7,6 +7,8 @@ import { ArrowUpRight, Menu, X } from "lucide-react"
 import { Logo } from "@/components/logo"
 import { navLinks, siteConfig } from "@/lib/site"
 
+const headerLinks = navLinks.filter((link) => link.href !== "/kontakt")
+
 export function SiteHeader() {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
@@ -79,58 +81,49 @@ export function SiteHeader() {
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`)
 
-  const overHero = pathname === "/" && !scrolled && !open
-
   return (
     <>
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300 ${
           open
-            ? "border-b border-line bg-bone"
+            ? "border-b border-line bg-paper"
             : scrolled
-              ? "border-b border-line/80 bg-bone/90 backdrop-blur-md"
-              : overHero
-                ? "border-b border-line bg-bone/95 backdrop-blur-md lg:border-transparent lg:bg-transparent lg:backdrop-blur-none"
-                : "border-b border-line bg-bone/95 backdrop-blur-md"
+              ? "border-b border-line/80 bg-paper/90 backdrop-blur-md"
+              : "border-b border-transparent bg-paper/75 backdrop-blur-sm"
         }`}
       >
         <div className="wrap flex h-[var(--header-h)] items-center justify-between gap-6">
-          <Logo className={overHero ? "text-ink lg:text-bone" : ""} />
+          <Logo />
 
-          <nav className="hidden items-center gap-6 lg:flex" aria-label="Glavna navigacija">
-            {navLinks.map((link) => {
+          <nav className="hidden items-center gap-7 lg:flex" aria-label="Glavna navigacija">
+            {headerLinks.map((link) => {
               const active = isActive(link.href)
               return (
                 <Link
                   key={link.href}
                   href={link.href}
                   aria-current={active ? "page" : undefined}
-                  className={`relative py-2 text-[0.8rem] font-medium tracking-[0.02em] no-underline transition-colors duration-200 ${
-                    overHero
-                      ? active
-                        ? "text-bone"
-                        : "text-bone/70 hover:text-bone"
-                      : active
-                        ? "text-oxblood"
-                        : "text-ink/80 hover:text-ink"
+                  className={`group relative py-2 text-[0.875rem] font-medium tracking-[0.01em] no-underline transition-colors duration-200 ${
+                    active ? "text-thread" : "text-ink/70 hover:text-ink"
                   }`}
                 >
                   {link.label}
                   <span
                     aria-hidden="true"
-                    className={`absolute inset-x-0 bottom-0 h-px origin-left transition-transform duration-300 ${
-                      overHero ? "bg-brass" : "bg-oxblood"
-                    } ${active ? "scale-x-100" : "scale-x-0"}`}
+                    className={`absolute inset-x-0 bottom-0 h-[2px] origin-left rounded-full bg-thread transition-transform duration-300 ${
+                      active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-50"
+                    }`}
                   />
                 </Link>
               )
             })}
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
             <Link
               href="/kontakt"
-              className="btn btn-primary hidden !min-h-[2.65rem] !px-4 lg:inline-flex"
+              aria-current={pathname === "/kontakt" ? "page" : undefined}
+              className="btn btn-primary hidden !min-h-[2.75rem] !px-5 lg:inline-flex"
             >
               Zakažite termin
               <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.6} />
@@ -139,7 +132,7 @@ export function SiteHeader() {
             <button
               ref={toggleRef}
               type="button"
-              className="inline-flex h-11 w-11 items-center justify-center border border-ink/25 text-ink transition-colors hover:bg-ink hover:text-bone lg:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-ink/15 text-ink transition-colors hover:border-ink hover:bg-ink hover:text-paper lg:hidden"
               aria-expanded={open}
               aria-controls="mobile-navigation"
               aria-label={open ? "Zatvori meni" : "Otvori meni"}
@@ -162,12 +155,12 @@ export function SiteHeader() {
         aria-modal={open ? true : undefined}
         aria-label={open ? "Meni" : undefined}
         tabIndex={-1}
-        className={`fixed inset-0 z-40 bg-bone transition-[opacity,visibility] duration-300 lg:hidden ${
+        className={`fixed inset-0 z-40 bg-paper transition-[opacity,visibility] duration-300 lg:hidden ${
           open ? "visible opacity-100" : "invisible opacity-0"
         }`}
         aria-hidden={!open}
       >
-        <div className="flex h-full flex-col overflow-y-auto px-6 pb-10 pt-[calc(var(--header-h)+2rem)]">
+        <div className="flex h-full flex-col overflow-y-auto overscroll-contain px-5 pb-10 pt-[calc(var(--header-h)+1.5rem)]">
           <nav className="flex flex-col" aria-label="Mobilna navigacija">
             {navLinks.map((link) => {
               const active = isActive(link.href)
@@ -177,11 +170,17 @@ export function SiteHeader() {
                   href={link.href}
                   tabIndex={open ? 0 : -1}
                   aria-current={active ? "page" : undefined}
-                  className={`flex items-center border-b border-line py-4 font-display text-[2rem] leading-none no-underline transition-colors ${
-                    active ? "text-oxblood" : "text-ink hover:text-oxblood"
+                  className={`flex items-center justify-between border-b border-line py-4 font-display text-[2.1rem] leading-none no-underline transition-colors ${
+                    active ? "text-thread" : "text-ink hover:text-thread"
                   }`}
                 >
                   {link.label}
+                  <span
+                    aria-hidden="true"
+                    className={`h-1.5 w-1.5 rounded-full bg-thread transition-opacity ${
+                      active ? "opacity-100" : "opacity-0"
+                    }`}
+                  />
                 </Link>
               )
             })}
@@ -196,11 +195,19 @@ export function SiteHeader() {
               Zakažite termin
               <ArrowUpRight className="h-4 w-4" strokeWidth={1.6} />
             </Link>
-            <div className="flex flex-wrap gap-x-6 gap-y-2 pt-2 label uppercase tracking-[0.12em] text-muted">
-              <a href={siteConfig.phoneHref} tabIndex={open ? 0 : -1} className="no-underline hover:text-oxblood">
+            <div className="flex flex-wrap gap-x-6 gap-y-2 pt-2 text-sm text-muted">
+              <a
+                href={siteConfig.phoneHref}
+                tabIndex={open ? 0 : -1}
+                className="inline-flex min-h-11 items-center no-underline transition-colors hover:text-thread"
+              >
                 {siteConfig.phoneDisplay}
               </a>
-              <a href={siteConfig.emailHref} tabIndex={open ? 0 : -1} className="no-underline hover:text-oxblood">
+              <a
+                href={siteConfig.emailHref}
+                tabIndex={open ? 0 : -1}
+                className="inline-flex min-h-11 items-center no-underline transition-colors hover:text-thread"
+              >
                 {siteConfig.email}
               </a>
             </div>

@@ -1,41 +1,43 @@
 ---
 name: "Mia handmade"
-description: "Topao, urednički atelje dizajn za šivenje i krojenje po meri"
+description: "Crveni konac — svetao, moderan atelje dizajn sa crvenim koncem kao potpisom"
 colors:
-  bone: "#f4ebe1"
-  cream: "#fbf5ec"
-  blush: "#f1e3d9"
-  ink: "#241b18"
-  oxblood: "#7a2030"
-  oxblood-deep: "#55141f"
-  rosewood: "#a85c52"
-  brass: "#b58b58"
-  sand: "#e4d6c7"
-  line: "#e1d2c2"
-  coal: "#231917"
-  muted: "#74645a"
+  paper: "#f7f2e9"
+  surface: "#fffcf6"
+  linen: "#efe6d7"
+  sand: "#e5d9c6"
+  ink: "#191512"
+  ink-soft: "#24201c"
+  thread: "#bb2e1e"
+  thread-deep: "#9c2517"
+  thread-bright: "#e2533b"
+  gold: "#d9a441"
+  muted: "#6c6157"
+  line: "#e0d4c1"
+  line-strong: "#cbbba4"
 typography:
   display:
-    fontFamily: "Fraunces, Georgia, Times New Roman, serif"
-    fontSize: "4.4rem"
+    fontFamily: "Instrument Serif, Georgia, Times New Roman, serif"
+    fontSize: "clamp(3.1rem, 7.2vw, 7rem)"
     fontWeight: 400
-    lineHeight: 0.98
-    letterSpacing: "-0.03em"
+    lineHeight: 0.92
+    letterSpacing: "-0.02em"
   body:
-    fontFamily: "DM Sans, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Instrument Sans, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.65
   label:
-    fontFamily: "DM Sans, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Instrument Sans, ui-sans-serif, system-ui, sans-serif"
     fontSize: "0.75rem"
     fontWeight: 600
     lineHeight: 1.45
     letterSpacing: "0.12em"
 rounded:
-  none: "0px"
-  focus: "1px"
-  pill: "9999px"
+  control: "9999px"
+  input: "0.9rem"
+  card: "2rem"
+  media: "2.25rem"
 spacing:
   sm: "16px"
   md: "24px"
@@ -43,30 +45,30 @@ spacing:
   xl: "96px"
 components:
   button-primary:
-    backgroundColor: "{colors.oxblood}"
-    textColor: "{colors.bone}"
-    rounded: "{rounded.none}"
-    padding: "14px 23px"
+    backgroundColor: "{colors.thread}"
+    textColor: "#fff8ee"
+    rounded: "{rounded.control}"
+    padding: "0.8rem 1.45rem"
   button-primary-hover:
     backgroundColor: "{colors.ink}"
-    textColor: "{colors.bone}"
-    rounded: "{rounded.none}"
-    padding: "14px 23px"
+    textColor: "#fff8ee"
+    rounded: "{rounded.control}"
+    padding: "0.8rem 1.45rem"
   button-light:
-    backgroundColor: "{colors.bone}"
+    backgroundColor: "#fff8ee"
     textColor: "{colors.ink}"
-    rounded: "{rounded.none}"
-    padding: "14px 23px"
+    rounded: "{rounded.control}"
+    padding: "0.8rem 1.45rem"
   button-ghost-light:
     backgroundColor: "transparent"
-    textColor: "{colors.bone}"
-    rounded: "{rounded.none}"
-    padding: "14px 23px"
+    textColor: "#fff8ee"
+    rounded: "{rounded.control}"
+    padding: "0.8rem 1.45rem"
   input:
-    backgroundColor: "{colors.cream}"
+    backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.none}"
-    height: "50px"
+    rounded: "{rounded.input}"
+    height: "52px"
     padding: "14px 16px"
 ---
 
@@ -74,131 +76,111 @@ components:
 
 ## Overview
 
-**Creative North Star: "The Atelier Archive"**
+**Creative North Star: "Crveni konac" (The Red Thread)**
 
-The interface reads as a warm editorial archive: Fraunces gives each page an authored, tactile voice, while DM Sans keeps services, forms and contact actions direct. Large photography and asymmetric grids provide rhythm, and warm surfaces keep the site closer to a material workshop than a generic fashion template.
+The site reads like a modern atelier's lookbook, not a template. A warm paper surface, sharp ink typography and one vivid thread red carry the whole system; the red thread appears as a stitched mark in the logo, dashed rules, the ink ticker and small dots that tie sections together. Large serif headlines (Instrument Serif, with italic used for the emotional phrase) are paired with a calm grotesque (Instrument Sans) for practical content. Rounded photography, pill controls and generous white space keep the tone optimistic and inviting rather than austere.
 
-The visual character is restrained, tactile and clear. Decorative elements come from sewing marks, fine rules, paper, brass and burgundy rather than effects or badges. Liquid glass, Swiss minimalism, neon accents and a generic SaaS aesthetic are intentionally rejected.
+Decorative elements are drawn from tailoring: stitched lines, measuring-tape ticks, dotted pattern paper and a needle-thread monogram. No gradients, glass, neon or stock SaaS cards.
 
 **Key Characteristics:**
-- Warm Parchment, Linen, Blush and Cocoa surfaces
-- Editorial Fraunces headlines and practical DM Sans text
-- Fine warm borders, ruled sections and no display indexes
-- Burgundy primary actions and Brass details on dark surfaces
-- Real photography, asymmetric editorial layouts and generous negative space
+- Paper, Linen and Porcelain surfaces with Ink text and a single Thread Red accent
+- Instrument Serif display with italic accents in Thread Red; Instrument Sans for body and controls
+- Rounded image frames (up to 2.25rem), pill buttons, soft shadows only on floating elements
+- Tailoring motifs: stitched rules, tape ticks, dotted pattern paper, thread curve
+- Lean page rhythm: every section earns its place; no placeholder testimonials or decorative indexes
 
 ## Colors
 
-The palette moves from pale Parchment and Linen surfaces through warm ink and cocoa to deep burgundy accents.
+The palette is three colours plus warm neutrals: Paper (#f7f2e9) for backgrounds, Porcelain (#fffcf6) for surfaces, Ink (#191512) for text and dark sections, and Thread Red (#bb2e1e) for actions and accents.
 
-### Primary
-- **Burgundy** (#7a2030): Primary calls to action and active states.
-- **Deep Wine** (#55141f): Deep burgundy accent and state contrast.
+### Core
+- **Thread Red** (#bb2e1e): primary actions, active states, italic accents. 5.35:1 on Paper, 4.82:1 on Linen; cream text (#fff8ee) on red is 5.65:1.
+- **Deep Thread** (#9c2517): hover/pressed red.
+- **Thread Bright** (#e2533b): decorative numbers and details on Ink only (4.78:1 on Ink); never small text on light surfaces.
+- **Ink** (#191512): body text, dark process section, footer.
+- **Paper** (#f7f2e9): page background.
+- **Porcelain** (#fffcf6): cards, forms, floating tags.
+- **Linen** (#efe6d7): alternating section band.
+- **Warm Taupe** (#6c6157): secondary text; 5.4:1 on Paper, 4.87:1 on Linen.
+- **Oat Line** (#e0d4c1) and **Strong Oat** (#cbbba4): borders and input outlines.
+- **Brass** (#d9a441): small labels on Ink only (8.07:1).
 
-### Neutral
-- **Parchment** (#f4ebe1): Main page background.
-- **Linen** (#fbf5ec): Cards and form surfaces.
-- **Blush** (#f1e3d9): Alternating warm section band.
-- **Espresso** (#241b18): Main text and dark interface labels.
-- **Cocoa** (#231917): Dark sections and footer.
-- **Warm Taupe** (#74645a): Secondary text.
-- **Warm Oat Line** (#e1d2c2): Borders and separators.
+Legacy token names (bone, cream, blush, oxblood, coal, brass) remain as aliases to the new values so older pages stay consistent.
 
-### Tertiary
-- **Rosewood** (#a85c52): Decorative rules and points, not small body text.
-- **Antique Brass** (#b58b58): Highlights and details on dark surfaces.
-- **Sand** (#e4d6c7): Supporting warm surface tone.
-
-**The Surface Ladder Rule.** Move between Parchment, Linen and Blush for light rhythm, using Cocoa or Burgundy only for deliberate dark or conversion moments.
-
-**The Contrast Rule.** Burgundy and Espresso are the readable text anchors. Rosewood is decorative because its Parchment contrast is below 4.5:1.
+**The One Accent Rule.** Red is the only saturated colour in the interface. Use it for CTAs, active states, italic emphasis and thread motifs — never for large body areas except the closing CTA card.
 
 ## Typography
 
-**Display Font:** Fraunces (Latin and Latin Extended) with Georgia and Times New Roman fallbacks. Its optical softness and italic editorial accent create an authored craft voice.
+**Display Font:** Instrument Serif (latin + latin-ext), weight 400 with italic. Its high-contrast editorial voice carries headlines and pull quotes.
 
-**Body Font:** DM Sans (Latin and Latin Extended) with system sans-serif fallbacks. It is used for navigation, body copy, forms and buttons.
-
-**Label Font:** DM Sans at 600 weight, 12px minimum, 0.12em tracking and uppercase treatment. It replaces technical monospace labels.
+**Body Font:** Instrument Sans (variable, latin + latin-ext) for body, navigation, inputs and buttons.
 
 ### Hierarchy
-- **Display:** Fraunces 400, responsive 48px to 112px for home heroes, line-height 0.93 to 0.98, tracking -0.035em.
-- **Section Headline:** Fraunces 400, responsive 37px to 70px, line-height 0.98, tracking -0.03em.
-- **Card Title:** Fraunces 400, responsive 25px to 35px, line-height 1.05.
-- **Body:** DM Sans 400, 16px to 17px, line-height 1.65.
-- **Label:** DM Sans 600, 12px, line-height 1.45, uppercase, 0.12em tracking.
+- **Display:** Instrument Serif 400, clamp(3.1rem, 7.2vw, 7rem), line-height 0.92, tracking -0.02em.
+- **Section Headline:** Instrument Serif 400, clamp(2.35rem, 4.8vw, 4.6rem), line-height 0.95.
+- **Card Title:** Instrument Serif 400, clamp(1.55rem, 2.2vw, 2.1rem), line-height 1.02.
+- **Body:** Instrument Sans 400, 16–17px, line-height 1.65.
+- **Label / Pill:** Instrument Sans 600, 11–12px uppercase, tracking 0.12–0.14em.
+- **Buttons:** Instrument Sans 600, 14px sentence case, no uppercase.
 
-**The Italic Accent Rule.** Reserve Fraunces italic for editorial emphasis. Buttons and labels stay upright.
+**The Italic Accent Rule.** Only the display serif uses italic, and usually on one phrase rendered in Thread Red. Buttons stay upright and sentence case.
 
 ## Layout
 
-Use a wide centered wrapper with 32px to 80px fluid outer gutters and an 88rem maximum. Narrow content uses a 66rem maximum.
+A centered wrapper uses `min(100% - clamp(1.25rem, 5vw, 4.5rem), 88rem)`. Sections scale padding from 3.25rem (mobile) to 8rem and alternate Paper / Linen / Ink bands. Home is lean: hero, tape ticker, services, dark process, gallery preview, craft values, FAQ, red CTA, footer. Contact: hero, booking (form + channels), location/map, FAQ.
 
-The mobile layout starts with a stacked 32px gutter and large section spacing. Tablet and desktop layouts use systematic breakpoints at 640px, 768px, 1024px and 1440px, with 12-column grids for major editorial compositions.
+Rounded frames (1.5–2.25rem) group photography; the asymmetric gallery grid (5/4/3 on row one, 5/7 on row two) adds editorial rhythm without indexes.
 
-Section padding scales from 76px to 144px. Major groups receive generous separation, thin section borders and asymmetric photography.
+## Shape & Depth
 
-**The No Index Rule.** Do not add section indexes or decorative card numbers; thin rules and typographic hierarchy carry the sequence.
+Controls and buttons are pills. Inputs use 0.9rem radius. Cards use 2rem radius with 1px Oat borders; shadows (`shadow-soft`) appear only on raised elements (form card, map, floating tag, hero image). There are no nested cards on cards.
 
-## Elevation & Depth
+**The Flat by Default Rule.** Separation comes from tonal bands and 1px borders; shadow is reserved for elements that float over the surface.
 
-The system is flat or tonal rather than lifted. Surfaces are separated with 1px borders and background changes. There is no general card shadow scale.
-
-**Shadow Vocabulary:**
-- **Input Focus Ring:** `0 0 0 3px` in burgundy at 14% opacity.
-- **Invalid Input Ring:** `0 0 0 3px rgba(163, 41, 41, 0.12)`.
-- **Keyboard Focus:** `2px` bone outline plus `4px` burgundy outer box shadow.
-
-**The Flat Surface Rule.** Declare separation once through a border or tonal color change, never through both a border and a broad shadow.
-
-## Shapes
-
-Use sharp, nearly square controls and containers. Buttons, fields and panels have no decorative radius. Small circular elements are reserved for icon controls and FAQ markers.
-
-Fine borders use Warm Oat Line at 1px. Dark areas use low-opacity bone or oxblood lines. Dashed circular geometry appears only as restrained decorative framing in CTA areas.
-
-**The Tailored Edge Rule.** Avoid oversized cards, ornamental blobs and excessive rounding. Geometry should feel cut and fitted, not software-like.
+## Motifs
+- **Thread mark:** the logo's stitched M with a red thread trailing out; a dashed red thread curve decorates the home hero.
+- **Tape ticks:** `.tape-ticks` strip above the ink ticker and `.ruler-ticks` / `.ruler-ticks-v` ticks beside imagery.
+- **Pattern paper:** `.paper-dots` radial dot grid, masked to fade, on hero and page headers.
+- **Stitch:** `.stitch-rule` and small red dots used as list markers and separators.
 
 ## Components
 
 ### Buttons
-Buttons are 49px to 50px tall, with 14px vertical and 23px horizontal padding. They use 12px uppercase DM Sans, 0.1em tracking and Lucide arrow icons.
+`.btn` is a 48px pill with 14px sentence-case Instrument Sans 600. Variants: `.btn-primary` (Thread Red, hover Ink), `.btn-dark` (Ink, hover Thread Red), `.btn-outline` (transparent, hover Ink), `.btn-light` (cream on red CTA), `.btn-ghost-light`. Icons are Lucide at 16px with an arrow nudge on hover.
 
-The primary button is Burgundy with Parchment text. It turns Espresso on hover. Light buttons use Parchment with Espresso text; ghost-light buttons use transparent backgrounds with Parchment text and borders.
+### Header & Footer
+Header is fixed, translucent Paper with blur; active nav link is Thread Red with a 2px underline. Desktop omits "Kontakt" from the nav list — the red CTA is the contact action. Mobile opens a full-screen Paper sheet with 2.1rem serif links and a focus trap. Footer is Ink with a thin red top border, logo, CTA pair, gold micro-labels and a four-column sitemap.
 
-### Inputs
-Fields use Linen or cream-blended backgrounds, Warm Oat-adjacent borders and 50px height. Focus moves to Burgundy and adds a narrow red ring. Inline errors place the message directly below the field and move focus to the first invalid control.
-
-### Navigation
-The desktop header is fixed and 84px tall, transparent over the home hero, then Parchment after scroll. Mobile switches to a Parchment solid header, 72px tall, with a full-screen dialog and visible keyboard focus.
-
-Active links receive a thin Burgundy line on light surfaces or Brass line over the hero. The mobile menu is an uncluttered vertical list with the contact call to action at the bottom.
-
-### Cards
-Cards rely on open spacing, borders and asymmetry rather than nested panels or shadows. Service and process cards use strong imagery or thin ruled accents, with a Fraunces title and DM Sans description.
+### Booking form
+Card surface with 2rem radius and soft shadow. Pill eyebrow, serif title, 2-column fields on desktop, rounded inputs with red focus ring. Failed submit shows a focusable error summary above the fields with links to each invalid field and keeps inline errors; values are preserved. Message preview is a linen chat-bubble panel that mirrors the exact WhatsApp text.
 
 ### FAQ
-FAQ rows use a top and bottom Warm Oat Line. The summary is Fraunces at 20px to 24px. A circular plus marker rotates 45 degrees when open, becoming a cross.
+Native details rows with 1px borders, serif questions (1.65rem) and a 36px circular plus button that fills red and rotates when open.
 
-### Signature Component
-The marquee is Burgundy or Deep Wine with Parchment text and Brass accent marks. Its track is continuously moving at 32 seconds, pauses on hover and stops for reduced motion.
+### Floating contact
+The WhatsApp pill appears only after 480px of scroll on non-contact pages, and is hidden entirely on `/kontakt` to avoid covering the form.
 
-**The One Action Rule.** Give each screen one primary conversion action. Secondary contact actions remain visually subordinate.
+## Motion
+GSAP ScrollTrigger reveals (`data-reveal`, `data-reveal-group`) fade and rise 26px with power3.out, once. Buttons lift 1px and arrows nudge on hover (220ms). The ink ticker loops at 38s and pauses on hover. `prefers-reduced-motion` disables ticker animation, reveals and transitions.
+
+## Accessibility
+- WCAG 2.2 AA contrast verified for all text/background pairs; Thread Red chosen for 4.82:1 on Linen.
+- Visible 2px focus outline in Thread Red (cream on dark and red surfaces).
+- Skip link, single h1 per page, semantic section headings, labelled form fields, error summary with focus management, 44px+ touch targets and reduced-motion support.
+- Decorative motifs are `aria-hidden`.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** use Parchment, Linen, Blush and Cocoa in the observed surface order.
-- **Do** keep labels DM Sans 600 at 12px minimum with uppercase tracking.
-- **Do** reserve Fraunces italic for editorial accents.
-- **Do** maintain a 44px minimum height for touch targets.
-- **Do** preserve visible focus and a skip link.
-- **Do** stop marquee and decorative motion for reduced-motion preferences.
+- **Do** use Paper/Porcelain/Linen bands with Ink text and one Thread Red accent.
+- **Do** use Instrument Serif for headlines and one italic phrase per headline at most.
+- **Do** use rounded media frames and pill buttons; keep shadows only on floating card surfaces.
+- **Do** keep copy lean and concrete; preserve real business details from `lib/site.ts`.
+- **Do** stop animations for reduced-motion and keep focus visible.
 
 ### Don't:
-- **Don't** add monospace fonts or technical indexes to interface labels.
-- **Don't** use Rosewood or Brass for small body text.
-- **Don't** introduce blue, neon or glass effects.
-- **Don't** use broad card shadows or nested rounded panels.
-- **Don't** rely on hover alone for navigation or actions.
-- **Don't** invent prices, testimonials, availability or address details.
+- **Don't** reintroduce burgundy/parchment archive styling, monospace labels or square cards.
+- **Don't** use Thread Bright for small text on light surfaces.
+- **Don't** use red for large body areas beyond the closing CTA.
+- **Don't** invent prices, reviews, availability or address details.
+- **Don't** rely on hover alone for actions.

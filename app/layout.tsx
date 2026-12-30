@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next"
-import { DM_Sans, Fraunces } from "next/font/google"
+import { Instrument_Sans, Instrument_Serif } from "next/font/google"
 import "./globals.css"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
@@ -7,16 +7,17 @@ import { SmoothScroll } from "@/components/smooth-scroll"
 import { WhatsAppFloat } from "@/components/whatsapp-float"
 import { services, siteConfig } from "@/lib/site"
 
-const fraunces = Fraunces({
+const instrumentSerif = Instrument_Serif({
   subsets: ["latin", "latin-ext"],
+  weight: "400",
   style: ["normal", "italic"],
-  variable: "--font-fraunces",
+  variable: "--font-instrument-serif",
   display: "swap",
 })
 
-const dmSans = DM_Sans({
+const instrumentSans = Instrument_Sans({
   subsets: ["latin", "latin-ext"],
-  variable: "--font-dm-sans",
+  variable: "--font-instrument-sans",
   display: "swap",
 })
 
@@ -64,7 +65,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#f4ebe1",
+  themeColor: "#f7f2e9",
   width: "device-width",
   initialScale: 1,
 }
@@ -121,9 +122,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="sr-Latn-RS"
       data-scroll-behavior="smooth"
-      className={`${fraunces.variable} ${dmSans.variable}`}
+      className={`${instrumentSerif.variable} ${instrumentSans.variable}`}
     >
-      <body className="min-h-screen bg-bone font-sans text-ink antialiased">
+      <body className="min-h-screen bg-paper font-sans text-ink antialiased">
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[90] focus:bg-ink focus:px-4 focus:py-3 focus:text-bone"

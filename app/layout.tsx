@@ -1,23 +1,31 @@
 import type { Metadata, Viewport } from "next"
-import { Instrument_Sans, Instrument_Serif } from "next/font/google"
+import {
+  Bricolage_Grotesque,
+  Hanken_Grotesk,
+  Spline_Sans_Mono,
+} from "next/font/google"
 import "./globals.css"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
-import { SmoothScroll } from "@/components/smooth-scroll"
 import { WhatsAppFloat } from "@/components/whatsapp-float"
 import { services, siteConfig } from "@/lib/site"
 
-const instrumentSerif = Instrument_Serif({
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin", "latin-ext"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
+  axes: ["opsz"],
+  variable: "--font-bricolage",
   display: "swap",
 })
 
-const instrumentSans = Instrument_Sans({
+const hanken = Hanken_Grotesk({
   subsets: ["latin", "latin-ext"],
-  variable: "--font-instrument-sans",
+  variable: "--font-hanken",
+  display: "swap",
+})
+
+const splineMono = Spline_Sans_Mono({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-spline",
   display: "swap",
 })
 
@@ -65,7 +73,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#f7f2e9",
+  themeColor: "#f5f4ef",
   width: "device-width",
   initialScale: 1,
 }
@@ -85,7 +93,7 @@ const jsonLd = {
       priceRange: "$$",
       address: {
         "@type": "PostalAddress",
-        streetAddress: siteConfig.postalAddress,
+        streetAddress: siteConfig.address,
         postalCode: "11277",
         addressLocality: siteConfig.city,
         addressCountry: "RS",
@@ -122,16 +130,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="sr-Latn-RS"
       data-scroll-behavior="smooth"
-      className={`${instrumentSerif.variable} ${instrumentSans.variable}`}
+      className={`${bricolage.variable} ${hanken.variable} ${splineMono.variable}`}
     >
-      <body className="min-h-screen bg-paper font-sans text-ink antialiased">
+      <body className="min-h-screen bg-chalk font-sans text-graphite antialiased">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[90] focus:bg-ink focus:px-4 focus:py-3 focus:text-bone"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[90] focus:bg-graphite focus:px-4 focus:py-3 focus:text-chalk"
         >
           Preskoči na sadržaj
         </a>
-        <SmoothScroll />
         <SiteHeader />
         <main id="main" className="min-h-screen">
           {children}

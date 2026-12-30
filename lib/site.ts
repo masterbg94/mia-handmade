@@ -35,13 +35,18 @@ export function whatsappHref(message?: string) {
 }
 
 export const navLinks = [
-  { href: "/", label: "Početna" },
   { href: "/usluge", label: "Usluge" },
-  { href: "/galerija", label: "Galerija" },
+  { href: "/galerija", label: "Radovi" },
   { href: "/proces", label: "Proces" },
-  { href: "/o-nama", label: "O nama" },
+  { href: "/o-nama", label: "O ateljeu" },
+] as const
+
+export const siteLinks = [
+  { href: "/usluge", label: "Usluge" },
+  { href: "/galerija", label: "Radovi" },
+  { href: "/proces", label: "Proces" },
+  { href: "/o-nama", label: "O ateljeu" },
   { href: "/faq", label: "FAQ" },
-  { href: "/kontakt", label: "Kontakt" },
 ] as const
 
 export type ServiceSlug =
@@ -50,13 +55,17 @@ export type ServiceSlug =
   | "muska-odeca-po-meri"
   | "kostimi-i-uniforme"
 
+export type ServiceSketch = "prepravke" | "kostimi"
+
 export type Service = {
   slug: ServiceSlug
   title: string
   short: string
   description: string
   includes: string[]
-  image: string
+  timeframe: string
+  image?: string
+  sketch?: ServiceSketch
   imageAlt: string
   ctaLabel: string
 }
@@ -76,8 +85,9 @@ export const services: Service[] = [
       "Probe sa korekcijama do savršenog pada",
       "Ručna završna obrada i finalno peglanje",
     ],
-    image: "/images/service-bridal.jpg",
-    imageAlt: "Bela venčanica na krojačkoj lutki u izlogu ateljea",
+    timeframe: "6–10 nedelja",
+    image: "/images/work-bride-back.jpg",
+    imageAlt: "Detalj leđa venčanice sa čipkom i perlicama",
     ctaLabel: "Zakažite konsultaciju za haljinu",
   },
   {
@@ -94,8 +104,9 @@ export const services: Service[] = [
       "Prilagođavanje po vašim merama",
       "Brze popravke po dogovoru",
     ],
-    image: "/images/service-alterations.jpg",
-    imageAlt: "Krojač uzima mere za prepravku garderobe",
+    timeframe: "3–10 dana",
+    sketch: "prepravke",
+    imageAlt: "Tehnički crtež prepravke: linija struka, dužina i bok pantalona",
     ctaLabel: "Zakažite termin za prepravku",
   },
   {
@@ -112,8 +123,9 @@ export const services: Service[] = [
       "Probe i korekcije",
       "Završna obrada i saveti za održavanje",
     ],
-    image: "/images/service-menswear.jpg",
-    imageAlt: "Muškarac u tamnom odelu po meri",
+    timeframe: "3–6 nedelja",
+    image: "/images/work-men-black.jpg",
+    imageAlt: "Sakoi i odela od tvida na krojačkim lutkama",
     ctaLabel: "Zakažite termin za mušku odeću",
   },
   {
@@ -130,8 +142,9 @@ export const services: Service[] = [
       "Pilot modeli i manje serije",
       "Dogovor o materijalu i roku",
     ],
-    image: "/images/service-costumes.jpg",
-    imageAlt: "Kostimi na lutkama u izložbenom prostoru",
+    timeframe: "Po dogovoru",
+    sketch: "kostimi",
+    imageAlt: "Tehnički crtež scenske jakne sa označenim krojnim linijama",
     ctaLabel: "Zakažite razgovor o kostimu",
   },
 ]
@@ -142,22 +155,22 @@ export function getService(slug: ServiceSlug) {
 
 export type ProcessStep = {
   title: string
-  short: string
   description: string
-  image?: string
-  imageAlt?: string
+  image: string
+  imageAlt: string
+  imageClass?: string
 }
 
 export const processSteps: ProcessStep[] = [
   {
     title: "Konsultacija",
-    short: "Upoznavanje, ideja i prilika.",
     description:
       "Razgovaramo o tome šta vam treba, za koju priliku, kakav stil i rok imate. Donesite fotografije, skice ili komad koji volite — sve što vam pomaže da opišete ideju.",
+    image: "/images/atelier-tools.jpg",
+    imageAlt: "Krojačka traka, makaze, konac i tkanina boje šampanjca na radnom stolu",
   },
   {
     title: "Mere i dizajn",
-    short: "Mere, kroj, tkanina i detalji.",
     description:
       "Uzimamo precizne mere i zajedno definišemo kroj, tkaninu, postavu i detalje. Ništa ne ostavljamo pretpostavci — svaki šav ima svoje mesto.",
     image: "/images/process-pattern.jpg",
@@ -165,7 +178,6 @@ export const processSteps: ProcessStep[] = [
   },
   {
     title: "Krojenje i šivenje",
-    short: "Ručni i mašinski rad.",
     description:
       "Krojimo tkaninu i gradimo komad korak po korak. Gde treba — ručno, gde je bolje — mašinski, ali uvek sa pažnjom prema svakom šavu.",
     image: "/images/process-sewing.jpg",
@@ -173,17 +185,18 @@ export const processSteps: ProcessStep[] = [
   },
   {
     title: "Probe i korekcije",
-    short: "Dok ne legne tačno.",
     description:
       "Na probi proveravamo pad, dužinu, struk, ramena i sve što utiče na osećaj kada obučete komad. Korekcije radimo bez žurbe, dok ne bude kako treba.",
     image: "/images/process-fitting.jpg",
-    imageAlt: "Krojačice prilagođavaju haljinu na lutki",
+    imageAlt: "Prilagođavanje muslina i merenje na krojačkoj lutki",
+    imageClass: "object-[40%_45%]",
   },
   {
     title: "Završna obrada i preuzimanje",
-    short: "Poslednji šav, peglanje, predaja.",
     description:
       "Finalno peglanje, detalji, kontrola i predaja. Dobijate i savet kako da komad održavate da što duže izgleda kao prvog dana.",
+    image: "/images/work-suit-on-machine.jpg",
+    imageAlt: "Završen muški sako na lutki pored šivaće mašine",
   },
 ]
 
@@ -222,15 +235,13 @@ export const timeframes = [
 export type GalleryCategory =
   | "sve"
   | "vencanice"
-  | "svecano"
   | "muska"
   | "prepravke"
   | "kostimi"
 
 export const galleryCategories: { id: GalleryCategory; label: string }[] = [
   { id: "sve", label: "Sve" },
-  { id: "vencanice", label: "Venčanice" },
-  { id: "svecano", label: "Svečano" },
+  { id: "vencanice", label: "Venčanice i svečano" },
   { id: "muska", label: "Muška odeća" },
   { id: "prepravke", label: "Prepravke" },
   { id: "kostimi", label: "Kostimi i uniforme" },
@@ -297,7 +308,7 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "svecano-perle",
     title: "Ručno šiveni detalji",
-    category: "svecano",
+    category: "vencanice",
     image: "/images/work-bride-beads.jpg",
     alt: "Makro detalj perli i čipke na beloj haljini",
     size: "landscape",
@@ -315,7 +326,7 @@ export const galleryItems: GalleryItem[] = [
     title: "Muška kolekcija",
     category: "muska",
     image: "/images/work-men-black.jpg",
-    alt: "Sakoi i odela na krojačkim lutkama",
+    alt: "Sakoi i odela od tvida na krojačkim lutkama",
     size: "landscape",
   },
   {
@@ -334,145 +345,12 @@ export const galleryItems: GalleryItem[] = [
     alt: "Sako na lutki pored šivaće mašine",
     size: "portrait",
   },
-  {
-    id: "prepravka-pantalona",
-    title: "Prepravka pantalona",
-    category: "prepravke",
-    image: "/images/work-alter-pants.jpg",
-    alt: "Krojački metar preko pantalona i tkanine",
-    size: "landscape",
-  },
-  {
-    id: "merenje-za-prepravku",
-    title: "Merenje za prepravku",
-    category: "prepravke",
-    image: "/images/service-alterations.jpg",
-    alt: "Krojač uzima mere na garderobi klijentkinje",
-    size: "landscape",
-  },
-  {
-    id: "kostimi-radionica",
-    title: "Kostimi u radionici",
-    category: "kostimi",
-    image: "/images/service-costumes.jpg",
-    alt: "Kostimi na lutkama u radionici",
-    size: "landscape",
-  },
-]
-
-export type BeforeAfterPair = {
-  id: string
-  title: string
-  category: string
-  before: string
-  after: string
-  altBefore: string
-  altAfter: string
-}
-
-export const beforeAfterPairs: BeforeAfterPair[] = [
-  {
-    id: "vencanica",
-    title: "Venčanica",
-    category: "Prilagođavanje po meri",
-    before: "/images/service-bridal.jpg",
-    after: "/images/work-bride-window.jpg",
-    altBefore: "Venčanica na lutki pre prilagođavanja",
-    altAfter: "Venčanica nakon prilagođavanja, nošena na mladoj",
-  },
-  {
-    id: "odelo",
-    title: "Muško odelo",
-    category: "Krojenje i prepravka",
-    before: "/images/work-suit-on-machine.jpg",
-    after: "/images/work-men-blue.jpg",
-    altBefore: "Sako na lutki u radionici",
-    altAfter: "Muškarac u gotovom odelu",
-  },
-  {
-    id: "svecana",
-    title: "Svečana haljina",
-    category: "Izrada po meri",
-    before: "/images/process-sewing.jpg",
-    after: "/images/work-bride-floral.jpg",
-    altBefore: "Ručno šivenje bele tkanine",
-    altAfter: "Gotova bela haljina sa cvetnim detaljima",
-  },
-]
-
-export type Material = {
-  name: string
-  color: string
-  image: string
-  alt: string
-  description: string
-}
-
-export const materials: Material[] = [
-  {
-    name: "Svila",
-    color: "#7A2632",
-    image: "/images/atelier-tools.jpg",
-    alt: "Makaze na sjajnoj svilenoj tkanini",
-    description:
-      "Lagana, sjajna i zahtevna. Za venčanice, svečane haljine i detalje koji treba da se prelivaju na svetlosti.",
-  },
-  {
-    name: "Čipka",
-    color: "#D9CFC1",
-    image: "/images/fabric-lace.jpg",
-    alt: "Bela čipka sa cvetnim motivima",
-    description:
-      "Bira se po motivu i gustoći. Koristimo je kao glavni materijal ili završni sloj koji daje teksturu i dubinu.",
-  },
-  {
-    name: "Lan",
-    color: "#BBA98E",
-    image: "/images/fabric-linen.jpg",
-    alt: "Prirodna lanena tkanina",
-    description:
-      "Prirodan, prozračan i otporan. Odličan za košulje, pantalone i komade koji se nose često.",
-  },
-  {
-    name: "Vuna",
-    color: "#3E4B46",
-    image: "/images/work-men-detail.jpg",
-    alt: "Detalj vunenog sakoa",
-    description:
-      "Za sakoe, odela i kapute. Biramo granulaciju i težinu prema sezoni i nameni komada.",
-  },
-]
-
-export type Testimonial = {
-  quote: string
-  name: string
-  service: string
-}
-
-export const testimonials: Testimonial[] = [
-  {
-    quote:
-      "Haljina je legla kao da je pravljena na moje telo — jer jeste. Prvi put da se na probi ne osećam kao da nešto treba popravljati.",
-    name: "Marija J.",
-    service: "Venčanica po meri",
-  },
-  {
-    quote:
-      "Odelo je bolje od svega što sam probao u radnjama. Mirna konsultacija, jasni rokovi i detalji kojih se niko ne bi setio.",
-    name: "Nikola P.",
-    service: "Odelo po meri",
-  },
-  {
-    quote:
-      "Prepravka je bila toliko čista da se ne vidi gde je počela. Kaput sada stoji kako treba.",
-    name: "Jelena R.",
-    service: "Prepravka kaputa",
-  },
 ]
 
 export type Faq = {
   question: string
   answer: string
+  link?: { href: string; label: string }
 }
 
 export const faqs: Faq[] = [
@@ -485,6 +363,7 @@ export const faqs: Faq[] = [
     question: "Koliko traje izrada po meri?",
     answer:
       "Zavisi od modela, tkanine i broja proba. Okvirno: venčanice i svečane haljine 6–10 nedelja, muška odeća 3–6 nedelja, jednostavne prepravke 3–10 dana. Tačan rok dobijate na konsultaciji.",
+    link: { href: "/proces#rokovi", label: "Pogledajte tabelu rokova" },
   },
   {
     question: "Da li mogu da donesem svoju tkaninu?",
@@ -519,7 +398,8 @@ export const faqs: Faq[] = [
   {
     question: "Šta da donesem na prvi termin?",
     answer:
-      "Fotografije i inspiraciju ako ih imate, tkaninu ukoliko je već imate, cipele i poddonene za probu, kao i datum događaja ili okvirni rok.",
+      "Najčešće fotografije i inspiraciju, tkaninu ako je imate, cipele za probu i datum događaja. Kompletan spisak je na stranici Proces.",
+    link: { href: "/proces#priprema", label: "Pogledajte spisak za prvi termin" },
   },
   {
     question: "Da li se mere uzimaju uživo?",
@@ -529,62 +409,3 @@ export const faqs: Faq[] = [
 ]
 
 export const faqTeaser = faqs.slice(0, 4)
-
-export const atelierHotspots = [
-  {
-    id: "tkanina",
-    label: "Tkanina",
-    position: [0.46, 0.66, 0.5] as [number, number, number],
-    title: "Tkanina koja se pamti",
-    text: "Svila, čipka, vuna ili lan — materijal biramo prema prilici, godišnjem dobu i načinu na koji želite da se komad ponaša. Uzorke gledamo i dodirujemo uživo, na svetlosti koja je najbliža onoj u kojoj ćete ga nositi.",
-  },
-  {
-    id: "kroj",
-    label: "Kroj",
-    position: [-0.44, -0.12, 0.62] as [number, number, number],
-    title: "Kroj koji prati telo",
-    text: "Mere nisu samo brojevi. Pratimo držanje, ramena, struk i način na koji se krećete. Zato svaki komad dobija svoj kroj — i zato probe nisu formalnost, već deo izrade.",
-  },
-  {
-    id: "ruka",
-    label: "Ručni rad",
-    position: [0.32, -0.72, 0.68] as [number, number, number],
-    title: "Vreme u svakom šavu",
-    text: "Deo posla radi mašina, ali završna obrada, detalji i mesta koja se ne vide rade se rukom. To je razlika između komada koji traje i komada koji samo izgleda dobro na prvi pogled.",
-  },
-] as const
-
-export const quizOptions = {
-  service: [
-    {
-      id: "vencanice-i-svecane-haljine" as ServiceSlug,
-      label: "Venčanica ili svečana haljina",
-      hint: "Za dan koji se pamti",
-    },
-    {
-      id: "prepravke-i-sirenje" as ServiceSlug,
-      label: "Prepravka ili širenje",
-      hint: "Da omiljeni komad legne kako treba",
-    },
-    {
-      id: "muska-odeca-po-meri" as ServiceSlug,
-      label: "Muška odeća po meri",
-      hint: "Odela, sakoi, košulje, pantalone",
-    },
-    {
-      id: "kostimi-i-uniforme" as ServiceSlug,
-      label: "Kostim ili uniforma",
-      hint: "Scena, film, nastup, ugostiteljstvo",
-    },
-  ],
-  deadline: [
-    { id: "vreme", label: "Imam vremena", hint: "Dva meseca ili više" },
-    { id: "mesec", label: "Mesec do dva", hint: "Umeren rok" },
-    { id: "hitno", label: "Hitno mi je", hint: "Do dve nedelje" },
-  ],
-  fabric: [
-    { id: "svoja", label: "Imam svoju tkaninu", hint: "Donesite je na termin" },
-    { id: "savet", label: "Treba mi savet", hint: "Pomažemo pri izboru" },
-    { id: "termin", label: "Odlučiću na terminu", hint: "Razgovaramo uživo" },
-  ],
-} as const

@@ -1,43 +1,47 @@
 ---
 name: "Mia handmade"
-description: "Crveni konac — svetao, moderan atelje dizajn sa crvenim koncem kao potpisom"
+description: "Kreda i sukno — kredeno-bela i grafitna osnova sa dubokom zelenom sukno bojom, oštrim oblicima i tipografskom hijerarhijom"
 colors:
-  paper: "#f7f2e9"
-  surface: "#fffcf6"
-  linen: "#efe6d7"
-  sand: "#e5d9c6"
-  ink: "#191512"
-  ink-soft: "#24201c"
-  thread: "#bb2e1e"
-  thread-deep: "#9c2517"
-  thread-bright: "#e2533b"
-  gold: "#d9a441"
-  muted: "#6c6157"
-  line: "#e0d4c1"
-  line-strong: "#cbbba4"
+  chalk: "#f5f4ef"
+  porcelain: "#fcfbf8"
+  stone: "#e7e5dc"
+  graphite: "#181b19"
+  muted: "#535852"
+  baize: "#1d3b2e"
+  baize-deep: "#13291f"
+  brass: "#c8a469"
+  line: "#d5d2c7"
+  line-control: "#858880"
+  error: "#b42318"
 typography:
   display:
-    fontFamily: "Instrument Serif, Georgia, Times New Roman, serif"
-    fontSize: "clamp(3.1rem, 7.2vw, 7rem)"
-    fontWeight: 400
-    lineHeight: 0.92
-    letterSpacing: "-0.02em"
+    fontFamily: "Bricolage Grotesque, Helvetica Neue, Arial, sans-serif"
+    fontSize: "clamp(2.5rem, 6.2vw, 6.25rem)"
+    fontWeight: 560
+    lineHeight: 0.96
+    letterSpacing: "-0.035em"
   body:
-    fontFamily: "Instrument Sans, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Hanken Grotesk, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
-    lineHeight: 1.65
+    lineHeight: 1.6
   label:
-    fontFamily: "Instrument Sans, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Hanken Grotesk, ui-sans-serif, system-ui, sans-serif"
     fontSize: "0.75rem"
     fontWeight: 600
     lineHeight: 1.45
-    letterSpacing: "0.12em"
+    letterSpacing: "0.08em"
+  mono:
+    fontFamily: "Spline Sans Mono, ui-monospace, SFMono-Regular, monospace"
+    fontSize: "0.85rem"
+    fontWeight: 400
+    lineHeight: 1.4
+    letterSpacing: "0.02em"
 rounded:
-  control: "9999px"
-  input: "0.9rem"
-  card: "2rem"
-  media: "2.25rem"
+  control: "2px"
+  input: "2px"
+  card: "2px"
+  media: "0px"
 spacing:
   sm: "16px"
   md: "24px"
@@ -45,142 +49,161 @@ spacing:
   xl: "96px"
 components:
   button-primary:
-    backgroundColor: "{colors.thread}"
-    textColor: "#fff8ee"
+    backgroundColor: "{colors.baize}"
+    textColor: "{colors.chalk}"
     rounded: "{rounded.control}"
-    padding: "0.8rem 1.45rem"
+    padding: "0.8rem 1.5rem"
   button-primary-hover:
-    backgroundColor: "{colors.ink}"
-    textColor: "#fff8ee"
+    backgroundColor: "{colors.graphite}"
+    textColor: "{colors.chalk}"
     rounded: "{rounded.control}"
-    padding: "0.8rem 1.45rem"
+    padding: "0.8rem 1.5rem"
+  button-outline:
+    backgroundColor: "transparent"
+    textColor: "{colors.graphite}"
+    rounded: "{rounded.control}"
+    padding: "0.8rem 1.5rem"
   button-light:
-    backgroundColor: "#fff8ee"
-    textColor: "{colors.ink}"
+    backgroundColor: "{colors.chalk}"
+    textColor: "{colors.graphite}"
     rounded: "{rounded.control}"
-    padding: "0.8rem 1.45rem"
+    padding: "0.8rem 1.5rem"
   button-ghost-light:
     backgroundColor: "transparent"
-    textColor: "#fff8ee"
+    textColor: "{colors.chalk}"
     rounded: "{rounded.control}"
-    padding: "0.8rem 1.45rem"
+    padding: "0.8rem 1.5rem"
   input:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink}"
+    backgroundColor: "{colors.porcelain}"
+    textColor: "{colors.graphite}"
     rounded: "{rounded.input}"
     height: "52px"
-    padding: "14px 16px"
+    padding: "0.85rem 1rem"
 ---
 
 # Design System: Mia handmade
 
 ## Overview
 
-**Creative North Star: "Crveni konac" (The Red Thread)**
+**Creative North Star: „Kreda i sukno”**
 
-The site reads like a modern atelier's lookbook, not a template. A warm paper surface, sharp ink typography and one vivid thread red carry the whole system; the red thread appears as a stitched mark in the logo, dashed rules, the ink ticker and small dots that tie sections together. Large serif headlines (Instrument Serif, with italic used for the emotional phrase) are paired with a calm grotesque (Instrument Sans) for practical content. Rounded photography, pill controls and generous white space keep the tone optimistic and inviting rather than austere.
+Sajt čita kao miran, precizan portfolio ateljea u kojem se radi na krojačkom stolu. Osnova je čista kredeno-bela, tipografija grafitna i oštra, a duboka zelena sukno (`baize`) boja nosi primarne akcije i zaključak stranice. Toplina i dokaz dolaze iz pravih fotografija tkanine, šava, ruku i alata, ne iz ukrasnih bedževa ili zaobljenih okvira.
 
-Decorative elements are drawn from tailoring: stitched lines, measuring-tape ticks, dotted pattern paper and a needle-thread monogram. No gradients, glass, neon or stock SaaS cards.
+Krojački motivi su suzdržani: tanka linija reza, isprekidana linija šava, mali trougaoni usjek (notch) i tehnički crteži (flat sketches) za usluge bez fotografije.
 
-**Key Characteristics:**
-- Paper, Linen and Porcelain surfaces with Ink text and a single Thread Red accent
-- Instrument Serif display with italic accents in Thread Red; Instrument Sans for body and controls
-- Rounded image frames (up to 2.25rem), pill buttons, soft shadows only on floating elements
-- Tailoring motifs: stitched rules, tape ticks, dotted pattern paper, thread curve
-- Lean page rhythm: every section earns its place; no placeholder testimonials or decorative indexes
+**Ključne odlike:**
+- `Chalk`, `Porcelain` i `Stone` površine sa `Graphite` tekstom i jednom `Baize` akcionom bojom
+- Bricolage Grotesque naslovi, Hanken Grotesk telo i Spline Sans Mono samo za prave rokove i mere
+- Oštre ivice (`2px` radius na kontrolama, `0` na slikama), bez senki na karticama
+- Fotografije bez gradijenata i teksta preko slike; naslov i kategorija stoje ispod slike
+- Kretanje je namerno: kredena linija, kroj-rez prelaz slike, ušivanje linije šava skrolom, mekani FAQ, View Transitions i lupa 2×
 
 ## Colors
 
-The palette is three colours plus warm neutrals: Paper (#f7f2e9) for backgrounds, Porcelain (#fffcf6) for surfaces, Ink (#191512) for text and dark sections, and Thread Red (#bb2e1e) for actions and accents.
+Paleta je četiri tonaliteta uz namenske uloge. Kontrasti su izmereni za WCAG 2.2 AA.
 
 ### Core
-- **Thread Red** (#bb2e1e): primary actions, active states, italic accents. 5.35:1 on Paper, 4.82:1 on Linen; cream text (#fff8ee) on red is 5.65:1.
-- **Deep Thread** (#9c2517): hover/pressed red.
-- **Thread Bright** (#e2533b): decorative numbers and details on Ink only (4.78:1 on Ink); never small text on light surfaces.
-- **Ink** (#191512): body text, dark process section, footer.
-- **Paper** (#f7f2e9): page background.
-- **Porcelain** (#fffcf6): cards, forms, floating tags.
-- **Linen** (#efe6d7): alternating section band.
-- **Warm Taupe** (#6c6157): secondary text; 5.4:1 on Paper, 4.87:1 on Linen.
-- **Oat Line** (#e0d4c1) and **Strong Oat** (#cbbba4): borders and input outlines.
-- **Brass** (#d9a441): small labels on Ink only (8.07:1).
+- **Baize** (`#1d3b2e`): primarne akcije, aktivni tabovi/filteri, završni pojas footer-a, akcentni tekst na svetlom. Sa `Chalk` tekstom **11.10:1**; na `Chalk` pozadini **11.10:1**, na `Stone` **9.69:1**.
+- **Baize Deep** (`#13291f`): hover na tamnim površinama i dublji pojas unutar zelenog polja.
+- **Graphite** (`#181b19`): glavni tekst, tamni pasus procesa, hover primarnog dugmeta. Na `Chalk` **15.76:1**.
+- **Chalk** (`#f5f4ef`): osnovna pozadina i tekst na tamnom. **11.10:1** na `Baize`, **15.76:1** na `Graphite`.
+- **Porcelain** (`#fcfbf8`): površine forme i podignuti paneli. `Graphite` **16.78:1**.
+- **Stone** (`#e7e5dc`): naizmenična sekcija, pozadina tehničkih skica i map-panela. `Graphite` **13.76:1**, `Muted` **5.77:1**.
+- **Muted** (`#535852`): sekundarni tekst u punoj boji (bez alpha providnosti). Na `Chalk` **6.61:1**.
+- **Brass** (`#c8a469`): samo labele i mali detalji na tamnom polju. Na `Baize` **5.22:1**, na `Graphite` **7.42:1**. Nikada tekst na svetlom.
+- **Line** (`#d5d2c7`): dekorativne `1px` linije i mreža.
+- **Line Control** (`#858880`): ivica inputa, select-a i sekundarnog dugmeta; **3.27:1** na `Chalk` i **3.48:1** na `Porcelain` (WCAG 1.4.11).
+- **Error** (`#b42318`): isključivo validacione greške u formi; **5.97:1** na `Chalk`, **6.35:1** na `Porcelain`.
 
-Legacy token names (bone, cream, blush, oxblood, coal, brass) remain as aliases to the new values so older pages stay consistent.
-
-**The One Accent Rule.** Red is the only saturated colour in the interface. Use it for CTAs, active states, italic emphasis and thread motifs — never for large body areas except the closing CTA card.
+**Pravilo jedne akcije boje.** `Baize` je jedina zasićena brend boja. Crvena (`--color-error`) postoji samo za greške. Nema bordo tokena, gradijenata preko slika, stakla, neona ni starih aliasa (`oxblood`, `bone`, `blush`, `thread`, `coal`).
 
 ## Typography
 
-**Display Font:** Instrument Serif (latin + latin-ext), weight 400 with italic. Its high-contrast editorial voice carries headlines and pull quotes.
-
-**Body Font:** Instrument Sans (variable, latin + latin-ext) for body, navigation, inputs and buttons.
+**Display:** Bricolage Grotesque, varijabilni font sa `opsz` osom (`axes: ["opsz"]` u Next 16), težine `560`/`540`/`430`. **Body/UI:** Hanken Grotesk. **Mono:** Spline Sans Mono, isključivo za stvarne mere, rokove i telefonske blokove. Sifrovan `latin-ext` pokriva `č ć ž š đ`.
 
 ### Hierarchy
-- **Display:** Instrument Serif 400, clamp(3.1rem, 7.2vw, 7rem), line-height 0.92, tracking -0.02em.
-- **Section Headline:** Instrument Serif 400, clamp(2.35rem, 4.8vw, 4.6rem), line-height 0.95.
-- **Card Title:** Instrument Serif 400, clamp(1.55rem, 2.2vw, 2.1rem), line-height 1.02.
-- **Body:** Instrument Sans 400, 16–17px, line-height 1.65.
-- **Label / Pill:** Instrument Sans 600, 11–12px uppercase, tracking 0.12–0.14em.
-- **Buttons:** Instrument Sans 600, 14px sentence case, no uppercase.
+- **H1:** Bricolage `560`, `clamp(2.5rem, 6.2vw, 6.25rem)` (hero), interni H1 `clamp(2.5rem, 5.8vw, 5.5rem)`, line-height `0.96`, tracking `-0.035em`.
+- **H2:** Bricolage `540`, `clamp(2rem, 3.8vw, 3.75rem)`, line-height `1`, tracking `-0.025em`.
+- **H3:** Bricolage `540`, `1.4–1.85rem`.
+- **Body:** Hanken Grotesk `400`, `1rem` mobilno / `1.0625rem` desktop, line-height `1.6`.
+- **Eyebrow:** Hanken Grotesk `600`, `0.75rem`, uppercase, tracking `0.1em`, kratka linija `w-4 h-px` ispred; boja `baize` na svetlom, `brass` na tamnom.
+- **Label:** Hanken Grotesk `600`, `0.75rem`, uppercase, tracking `0.08em`.
+- **Mono:** Spline Sans Mono, `0.8–0.95rem` za rokove u tabelama i mernim oznakama.
 
-**The Italic Accent Rule.** Only the display serif uses italic, and usually on one phrase rendered in Thread Red. Buttons stay upright and sentence case.
+**Pravilo bez ukrasnog italika.** Italik se koristi samo u jednom ljudskom citatu na `/o-nama`. Naslovi se ne prave crvenom italic frazom; hijerarhija dolazi iz težine i veličine. Minimální UI tekst je `12px`; `font-light` se ne koristi.
 
 ## Layout
 
-A centered wrapper uses `min(100% - clamp(1.25rem, 5vw, 4.5rem), 88rem)`. Sections scale padding from 3.25rem (mobile) to 8rem and alternate Paper / Linen / Ink bands. Home is lean: hero, tape ticker, services, dark process, gallery preview, craft values, FAQ, red CTA, footer. Contact: hero, booking (form + channels), location/map, FAQ.
+Centrirani `wrap` je `min(100% - clamp(1.25rem, 5vw, 4.5rem), 88rem)`. Sekcije su `clamp(4.25rem, 8vw, 8rem)` bločnog paddinga, sa čestim `wrap`-om za naslove i `border-line` razdvajanjima.
 
-Rounded frames (1.5–2.25rem) group photography; the asymmetric gallery grid (5/4/3 on row one, 5/7 on row two) adds editorial rhythm without indexes.
+Ritam površina na početnoj: Chalk (hero) → Chalk (usluge na linijama) → Stone (izdvojeni radovi) → Graphite (proces) → Chalk (FAQ) → Baize (footer). Interno: PageHero uvek Chalk, sekcije naizmenično Chalk/Stone, tamni proces Graphite, footer Baize.
+
+**Prvi ekran je obećanje.** Na 390×844 početna pokazuje naslov poruke, primarni poziv, direktan telefon i gornju ivicu hero fotografije na `y ≤ 430px`. Na `/kontakt` forma počinje pre `560px`, sa poljem `Ime` u prvom ekranu; direktan WhatsApp link stoji iznad forme, ostali kanali ispod.
 
 ## Shape & Depth
 
-Controls and buttons are pills. Inputs use 0.9rem radius. Cards use 2rem radius with 1px Oat borders; shadows (`shadow-soft`) appear only on raised elements (form card, map, floating tag, hero image). There are no nested cards on cards.
+Kontrole, inputi i kartice koriste `2px` radius. Slike su oštre (`0px`) i nikada nemaju gradijent ili tekst preko sebe. Senke nema na karticama i sekcijama; jedini lebdeći slojevi su lightbox i fiksni desni WhatsApp taster.
 
-**The Flat by Default Rule.** Separation comes from tonal bands and 1px borders; shadow is reserved for elements that float over the surface.
+**Flat by default.** Odvajanje dolazi od tonaliteta (`Chalk`/`Stone`/`Graphite`/`Baize`) i `1px` `line` linija. `Line Control` nosi ivice interaktivnih kontrola i mora ostati ≥3:1.
 
 ## Motifs
-- **Thread mark:** the logo's stitched M with a red thread trailing out; a dashed red thread curve decorates the home hero.
-- **Tape ticks:** `.tape-ticks` strip above the ink ticker and `.ruler-ticks` / `.ruler-ticks-v` ticks beside imagery.
-- **Pattern paper:** `.paper-dots` radial dot grid, masked to fade, on hero and page headers.
-- **Stitch:** `.stitch-rule` and small red dots used as list markers and separators.
+- **Linije reza i šava:** puna `1px` linija i isprekidana `stroke-dasharray: 5 4` u `baize` (na tamnom `brass`/`chalk`).
+- **Krojački usjek (notch):** mali rotirani kvadrat/trougao kao marker procesa koji se pali kako linija šava prolazi.
+- **Kredena linija:** iscrtana SVG putanja uz hero fotografiju (`pathLength=1`, `stroke-dashoffset 1→0`) i merna oznaka `šav 1 cm` u Spline Sans Mono.
+- **Tehničke skice:** SVG flats za prepravke (pantalone sa linijama struka, boka i dužine) i kostime (jakna sa krojom i uzorkom tkanja) na `stone` pozadini.
+
+## Motion
+- **Hero kreda:** linija se iscrtava `1.2s cubic-bezier(0.22, 1, 0.36, 1)`; na fino pokazivanje uređajima lagani kreden trag miša na canvas-u koji se gasi 500ms posle poslednjeg pomeraja.
+- **Kroj-rez:** nova slika usluge ulazi `clip-path` paralelogram wipe-om (`480ms`, `cubic-bezier(0.65, 0, 0.35, 1)`) preko prethodne.
+- **Proces:** GSAP ScrollTrigger `scrub: 0.5` upravlja linijom šava; sticky slika na `/proces` menja se `IntersectionObserver` crossfade-om (`260ms`).
+- **FAQ:** kontrolisani `<details>` sa WAAPI animacijom visine panela `240ms cubic-bezier(0.2, 0, 0, 1)`.
+- **Galerija:** View Transitions (`flushSync` + `document.startViewTransition`) za morph slike i filtere; lupa 2× u lightbox-u; `Escape` prvo gasi lupu pa zatvara.
+- **Header:** skriva se pri skrolu nadole posle 120px i vraća pri skrolu nagore (`200ms`); dno nosi stvarni 2px progres bar.
+
+Sav pokret se gasi pod `prefers-reduced-motion: reduce`: nema canvas-a, CSS animacija, wipe-a, scrub-a, View Transitions ni WAAPI visine; sadržaj je u osnovnom HTML/CSS-u uvek vidljiv.
 
 ## Components
 
 ### Buttons
-`.btn` is a 48px pill with 14px sentence-case Instrument Sans 600. Variants: `.btn-primary` (Thread Red, hover Ink), `.btn-dark` (Ink, hover Thread Red), `.btn-outline` (transparent, hover Ink), `.btn-light` (cream on red CTA), `.btn-ghost-light`. Icons are Lucide at 16px with an arrow nudge on hover.
+`.btn` je `48px` dugme sa `2px` radiusom, `padding: 0.8rem 1.5rem`, Hanken Grotesk `600` `0.925rem`. Varijante: `.btn-primary` (`baize`, hover `graphite`), `.btn-outline` (transparent, `line-control` ivica, hover `graphite`), `.btn-light` (`chalk` na tamnom, hover `porcelain`), `.btn-ghost-light` (transparent sa `chalk` ivicom). Na tamnom polju `.btn-primary`/`.btn-light` se koriste u svetloj varijanti. Fokus je `2px solid baize` na svetlom i `chalk` na tamnom.
 
 ### Header & Footer
-Header is fixed, translucent Paper with blur; active nav link is Thread Red with a 2px underline. Desktop omits "Kontakt" from the nav list — the red CTA is the contact action. Mobile opens a full-screen Paper sheet with 2.1rem serif links and a focus trap. Footer is Ink with a thin red top border, logo, CTA pair, gold micro-labels and a four-column sitemap.
+Header je fiksiran, visina `4.5rem` desktop / `4rem` mobilni, `chalk` pozadina sa `line` donjom linijom, 4 glavne stavke (`Usluge`, `Radovi`, `Proces`, `O ateljeu`) i `Zakaži termin` dugme. Mobilni meni je ceo `chalk` sa 5 linkova (uključuje FAQ), focus trap-om i `Escape` povratkom.
+
+Footer je `baize-section`: gornji zatvarajući pasus `Vaš komad počinje razgovorom.` sa `Piši na WhatsApp` i telefonom (ne prikazuje se na `/kontakt`), ispod informativni pojas sa logom, 3 kolone linkova i copyright trakom. Kolone nose `brass` naslove i `chalk` linkove.
 
 ### Booking form
-Card surface with 2rem radius and soft shadow. Pill eyebrow, serif title, 2-column fields on desktop, rounded inputs with red focus ring. Failed submit shows a focusable error summary above the fields with links to each invalid field and keeps inline errors; values are preserved. Message preview is a linen chat-bubble panel that mirrors the exact WhatsApp text.
+`card-surface` bez senke, naslov `Pošaljite upit za nekoliko trenutaka`, 4 polja (`Ime *`, native `<select>` `Usluga *`, tekstualni `Datum događaja ili rok`, `Poruka`). Pregled WhatsApp poruke je na `stone` sa levom `baize` linijom. Primary dugme je `type="submit"` (Enter radi); `window.open` otvara WhatsApp, a ako popup bude blokiran prikazuje se `Otvori WhatsApp poruku` link. Greške koriste `--color-error`, fokusiraju error summary i nose `aria-invalid`.
 
 ### FAQ
-Native details rows with 1px borders, serif questions (1.65rem) and a 36px circular plus button that fills red and rotates when open.
+Kontrolisana `<details>` lista: pitanje u Bricolage `500`, `+` u `36px` kvadratu (`group-open` rotacija `45deg`, `baize` popuna). Na `/faq` postoji pretraga koja normalizuje dijakritiku i otvara sve rezultate; zatvara se bez trzaja WAAPI-jem.
 
-### Floating contact
-The WhatsApp pill appears only after 480px of scroll on non-contact pages, and is hidden entirely on `/kontakt` to avoid covering the form.
+### Gallery
+CSS kolonska mreža bez rupa, filteri samo za kategorije sa najmanje 3 rada (trenutno `Sve`, `Venčanice i svečano`, `Muška odeća`), tab podvlačenje u `baize`. Lightbox ima fokus trap, strelice, `Escape`, povrat fokusa i `Detalj 2×` lupy sa nativnim skrolovanjem.
 
-## Motion
-GSAP ScrollTrigger reveals (`data-reveal`, `data-reveal-group`) fade and rise 26px with power3.out, once. Buttons lift 1px and arrows nudge on hover (220ms). The ink ticker loops at 38s and pauses on hover. `prefers-reduced-motion` disables ticker animation, reveals and transitions.
+### Contact map
+Sivi Google Maps embed sa filterom `grayscale(1) contrast(1.05)`, fallback u `stone` bez pilula; okvir `1px line`, `2px` radius.
 
 ## Accessibility
-- WCAG 2.2 AA contrast verified for all text/background pairs; Thread Red chosen for 4.82:1 on Linen.
-- Visible 2px focus outline in Thread Red (cream on dark and red surfaces).
-- Skip link, single h1 per page, semantic section headings, labelled form fields, error summary with focus management, 44px+ touch targets and reduced-motion support.
-- Decorative motifs are `aria-hidden`.
+- WCAG 2.2 AA kontrasti za sve tekst/pozadinu parove (vidi Colors).
+- Vidljiv `:focus-visible` outline `2px` sa `3px` offsetom; boja `baize` na svetlom, `chalk` na tamnom/`baize`/footeru. Nema `clip-path` na fokusabilnim kontrolama.
+- Skip link, jedan `h1` po stranici, semantičke sekcije, povezane labele, `aria-pressed` na filterima i lupi, `aria-expanded` na akordeonu, error summary sa fokusom, `44px`+ ciljevi.
+- `prefers-reduced-motion` isključuje canvas, animacije, scrub, View Transitions i tranzicije.
+- Dekorativni motivi su `aria-hidden`; tehničke skice imaju `role="img"` i `aria-label`.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** use Paper/Porcelain/Linen bands with Ink text and one Thread Red accent.
-- **Do** use Instrument Serif for headlines and one italic phrase per headline at most.
-- **Do** use rounded media frames and pill buttons; keep shadows only on floating card surfaces.
-- **Do** keep copy lean and concrete; preserve real business details from `lib/site.ts`.
-- **Do** stop animations for reduced-motion and keep focus visible.
+- **Do** use `Chalk`/`Stone`/`Graphite`/`Baize` bands with one `Baize` accent.
+- **Do** use Bricolage Grotesque for headlines and one weight accent at most.
+- **Do** use sharp image edges, `2px` controls, and text below images.
+- **Do** keep copy lean and factual; preserve real business details from `lib/site.ts`.
+- **Do** stop all motion under reduced-motion and keep focus visible.
 
 ### Don't:
-- **Don't** reintroduce burgundy/parchment archive styling, monospace labels or square cards.
-- **Don't** use Thread Bright for small text on light surfaces.
-- **Don't** use red for large body areas beyond the closing CTA.
-- **Don't** invent prices, reviews, availability or address details.
-- **Don't** rely on hover alone for actions.
+- **Don't** reintroduce bordo/burgundy, red CTA buttons, large red surfaces, parchment archive styling, or legacy tokens (`oxblood`, `bone`, `blush`, `thread`, `coal`).
+- **Don't** use `Brass` for small text on light surfaces.
+- **Don't** put text over photographs or use dark gradients over images.
+- **Don't** use pill buttons, rounded image balloons (`2.25rem`), `paper-dots`, `tape-ticks`, marquee, or `font-light`.
+- **Don't** use decorative `01, 02, 03` indexes; numbers are reserved for real timeframes and measurements.
+- **Don't** invent prices, reviews, founder details, availability, or address details.

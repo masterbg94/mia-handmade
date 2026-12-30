@@ -21,13 +21,6 @@ export function LogoMark({ className = "" }: { className?: string }) {
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <path
-        d="M28.5 27c3.1 1.3 5 3.8 5.3 7.1"
-        stroke="var(--thread)"
-        strokeWidth="1.7"
-        strokeLinecap="round"
-      />
-      <circle cx="34" cy="34.6" r="1.5" fill="var(--thread)" />
     </svg>
   )
 }
@@ -37,13 +30,18 @@ export function Logo({ className = "", light = false }: LogoProps) {
     <Link
       href="/"
       className={`group inline-flex items-center gap-2.5 no-underline ${
-        light ? "text-paper" : "text-ink"
+        light ? "text-chalk" : "text-graphite"
       } ${className}`}
       aria-label="Mia handmade — početna"
     >
-      <LogoMark className="h-9 w-9 shrink-0 transition-transform duration-500 group-hover:rotate-[-8deg]" />
-      <span className="font-display text-[1.55rem] leading-none tracking-[-0.01em]">
-        Mia <em className="italic">handmade</em>
+      <LogoMark
+        className={`h-9 w-9 shrink-0 transition-transform duration-500 group-hover:rotate-[-8deg] ${
+          light ? "text-chalk" : "text-baize"
+        }`}
+      />
+      <span className="font-display text-[1.5rem] leading-none tracking-[-0.01em]">
+        <span className="font-semibold">Mia</span>{" "}
+        <span className="font-normal">handmade</span>
       </span>
     </Link>
   )

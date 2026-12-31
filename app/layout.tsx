@@ -5,10 +5,12 @@ import {
   Spline_Sans_Mono,
 } from "next/font/google"
 import "./globals.css"
+import { JsonLd } from "@/components/json-ld"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { WhatsAppFloat } from "@/components/whatsapp-float"
-import { services, siteConfig } from "@/lib/site"
+import { siteGraph } from "@/lib/schema"
+import { siteConfig } from "@/lib/site"
 
 const bricolage = Bricolage_Grotesque({
   subsets: ["latin", "latin-ext"],
@@ -29,8 +31,13 @@ const splineMono = Spline_Sans_Mono({
   display: "swap",
 })
 
+const googleSiteVerification = process.env.GOOGLE_SITE_VERIFICATION?.trim()
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
+  ...(googleSiteVerification
+    ? { verification: { google: googleSiteVerification } }
+    : {}),
   title: {
     default: "Mia handmade — Atelje za šivenje i krojenje po meri",
     template: "%s | Mia handmade",
@@ -63,67 +70,12 @@ export const metadata: Metadata = {
     title: "Mia handmade — Atelje za šivenje i krojenje po meri",
     description: siteConfig.description,
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
-  alternates: {
-    canonical: "/",
-  },
 }
 
 export const viewport: Viewport = {
   themeColor: "#f5f4ef",
   width: "device-width",
   initialScale: 1,
-}
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "LocalBusiness",
-      "@id": `${siteConfig.url}/#business`,
-      name: siteConfig.name,
-      description: siteConfig.description,
-      url: siteConfig.url,
-      telephone: siteConfig.phoneIntl,
-      email: siteConfig.email,
-      image: `${siteConfig.url}/images/instagram/vencanica-kolonada.jpg`,
-      sameAs: [siteConfig.instagramUrl],
-      priceRange: "$$",
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: siteConfig.address,
-        postalCode: "11277",
-        addressLocality: siteConfig.city,
-        addressCountry: "RS",
-      },
-      geo: {
-        "@type": "GeoCoordinates",
-        latitude: siteConfig.latitude,
-        longitude: siteConfig.longitude,
-      },
-      areaServed: "RS",
-      makesOffer: services.map((service) => ({
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: service.title,
-          description: service.short,
-          url: `${siteConfig.url}/usluge#${service.slug}`,
-        },
-      })),
-    },
-    {
-      "@type": "WebSite",
-      "@id": `${siteConfig.url}/#website`,
-      url: siteConfig.url,
-      name: siteConfig.name,
-      inLanguage: "sr-Latn-RS",
-      publisher: { "@id": `${siteConfig.url}/#business` },
-    },
-  ],
 }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -146,12 +98,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <SiteFooter />
         <WhatsAppFloat />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-          }}
-        />
+        <JsonLd data={siteGraph} />
       </body>
     </html>
   )

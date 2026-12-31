@@ -4,19 +4,26 @@ import { ArrowUpRight, MapPin, Phone } from "lucide-react"
 import { BookingForm } from "@/components/booking-form"
 import { ContactMap } from "@/components/contact-map"
 import { WhatsAppIcon, InstagramIcon } from "@/components/icons"
+import { JsonLd } from "@/components/json-ld"
 import { Eyebrow } from "@/components/shared"
+import { contactGraph } from "@/lib/schema"
+import { pageMetadata } from "@/lib/seo"
 import { siteConfig, whatsappHref } from "@/lib/site"
 
-export const metadata: Metadata = {
-  title: "Kontakt i zakazivanje",
-  description:
-    "Zakažite termin u ateljeu Mia handmade. Popunite formu i pošaljite gotovu poruku na WhatsApp, pozovite telefonom ili pišite na email.",
-  alternates: { canonical: "/kontakt" },
-}
+const title = "Kontakt i zakazivanje"
+const description =
+  "Zakažite termin u ateljeu Mia handmade. Popunite formu i pošaljite gotovu poruku na WhatsApp, pozovite telefonom ili pišite na email."
+
+export const metadata: Metadata = pageMetadata({
+  path: "/kontakt",
+  title,
+  description,
+})
 
 export default function ContactPage() {
   return (
     <>
+      <JsonLd data={contactGraph({ title, description })} />
       <section
         id="zakazivanje"
         className="scroll-mt-[calc(var(--header-h)+1rem)] bg-chalk"

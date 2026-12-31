@@ -1,21 +1,28 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
+import { JsonLd } from "@/components/json-ld"
 import { PageHero, Eyebrow } from "@/components/shared"
 import { PreparationChecklist } from "@/components/preparation-checklist"
 import { ProcessSection } from "@/components/process-section"
+import { processGraph } from "@/lib/schema"
+import { pageMetadata } from "@/lib/seo"
 import { processDeliverables, siteConfig, timeframes } from "@/lib/site"
 
-export const metadata: Metadata = {
-  title: "Proces izrade",
-  description:
-    "Kako radimo u Mia handmade: konsultacija, mere i dizajn, krojenje i šivenje, probe i korekcije, završna obrada. Znate svaki korak unapred.",
-  alternates: { canonical: "/proces" },
-}
+const title = "Proces izrade"
+const description =
+  "Kako radimo u Mia handmade: konsultacija, mere i dizajn, krojenje i šivenje, probe i korekcije, završna obrada. Znate svaki korak unapred."
+
+export const metadata: Metadata = pageMetadata({
+  path: "/proces",
+  title,
+  description,
+})
 
 export default function ProcessPage() {
   return (
     <>
+      <JsonLd data={processGraph({ title, description })} />
       <PageHero
         eyebrow="Proces"
         title={

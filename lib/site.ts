@@ -4,7 +4,7 @@ export const siteConfig = {
   tagline: "Atelje za šivenje i krojenje po meri",
   description:
     "Mia handmade je atelje za šivenje i krojenje po meri: venčanice i svečane haljine, prepravke i širenje garderobe, muška odeća po meri, kostimi i uniforme.",
-  url: "https://miahandmade.rs",
+  url: "https://mia-handmade.rs",
   locale: "sr_RS",
   phoneDisplay: "064 122 0286",
   phoneIntlDisplay: "+381 64 122 0286",
@@ -15,7 +15,9 @@ export const siteConfig = {
   emailHref: "mailto:dmilinkovic9@gmail.com",
   address: "Krnjesevacka 27",
   postalAddress: "Krnjesevacka 27, 11277 Ugrinovci",
+  postalCode: "11277",
   city: "Ugrinovci",
+  countryCode: "RS",
   latitude: 44.87713638014079,
   longitude: 20.18240133029295,
   googleMapsUrl:
@@ -203,6 +205,25 @@ export const processDeliverables = [
   "Datum događaja ili okvirni rok",
   "Spisak detalja koje želite da sačuvate ili promenite",
 ]
+
+export const aboutPrinciples = [
+  {
+    title: "Kroj po građi i držanju",
+    text: "Kroj nastaje prema vašoj građi, držanju i načinu na koji se krećete — ne prema tabeli veličina.",
+  },
+  {
+    title: "Tkanina se bira uživo",
+    text: "Boja i pad se proveravaju na pravoj svetlosti, jer ono što vidite na ekranu ne govori kako tkanina pada.",
+  },
+  {
+    title: "Probe bez žurbe",
+    text: "Korekcije radimo na vreme i bez pritiska da se sve završi brzo. Komad ne predajemo dok svaki detalj nije na mestu.",
+  },
+  {
+    title: "Jasan rok i cena",
+    text: "Pre početka znate šta radimo, okvirni rok i kako se cena formira. Ako nešto ne može da se uradi kako treba, reći ćemo iskreno.",
+  },
+] as const
 
 export const timeframes = [
   {

@@ -85,7 +85,7 @@ export function ProcessSection() {
               >
                 <Image
                   src={step.image}
-                  alt={index === active ? step.imageAlt : ""}
+                  alt={step.imageAlt}
                   fill
                   sizes="(max-width: 1024px) 100vw, 40vw"
                   className={`object-cover ${step.imageClass ?? ""}`}

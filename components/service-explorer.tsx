@@ -18,7 +18,7 @@ function ServiceMedia({
     return (
       <Image
         src={service.image}
-        alt={decorative ? "" : service.imageAlt}
+        alt={service.imageAlt}
         fill
         sizes="(max-width: 1024px) 100vw, 52vw"
         className="object-cover"

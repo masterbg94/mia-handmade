@@ -79,3 +79,4 @@ Always-on rules for this repo, applied automatically to matching files by `.gith
 ### Other docs
 
 - `PRODUCT.md` — product context and users; `docs/content-todo.md` — facts still awaiting owner confirmation (never fill them with invented text); `docs/design-plan.md` — design change history.
+- `docs/build-verify.md` — how `sitemap.xml` is generated, what the build contains, what `npm run verify` checks, and the domain rule (`https://mia-handmade.rs`). Read it before changing routes, sitemap, robots, or verify.

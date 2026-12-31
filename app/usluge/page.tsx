@@ -2,20 +2,27 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowUpRight, Check } from "lucide-react"
+import { JsonLd } from "@/components/json-ld"
 import { Eyebrow, PageHero } from "@/components/shared"
 import { ServiceSketch } from "@/components/service-sketch"
+import { servicesGraph } from "@/lib/schema"
+import { pageMetadata } from "@/lib/seo"
 import { services, whatsappHref } from "@/lib/site"
 
-export const metadata: Metadata = {
-  title: "Usluge — šivenje i krojenje po meri",
-  description:
-    "Venčanice i svečane haljine, prepravke i širenje, muška odeća po meri, kostimi i uniforme. Pogledajte šta sve radimo u ateljeu Mia handmade.",
-  alternates: { canonical: "/usluge" },
-}
+const title = "Usluge — šivenje i krojenje po meri"
+const description =
+  "Venčanice i svečane haljine, prepravke i širenje, muška odeća po meri, kostimi i uniforme. Pogledajte šta sve radimo u ateljeu Mia handmade."
+
+export const metadata: Metadata = pageMetadata({
+  path: "/usluge",
+  title,
+  description,
+})
 
 export default function ServicesPage() {
   return (
     <>
+      <JsonLd data={servicesGraph({ title, description })} />
       <PageHero
         eyebrow="Usluge"
         title={

@@ -2,15 +2,21 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
+import { JsonLd } from "@/components/json-ld"
 import { Eyebrow, PageHero } from "@/components/shared"
-import { siteConfig } from "@/lib/site"
+import { aboutGraph } from "@/lib/schema"
+import { pageMetadata } from "@/lib/seo"
+import { aboutPrinciples, siteConfig } from "@/lib/site"
 
-export const metadata: Metadata = {
-  title: "O nama",
-  description:
-    "Mia handmade je atelje za šivenje i krojenje po meri. Upoznajte naš pristup, vrednosti i detalje koji stoje iza svakog sašivenog komada.",
-  alternates: { canonical: "/o-nama" },
-}
+const title = "O nama"
+const description =
+  "Mia handmade je atelje za šivenje i krojenje po meri. Upoznajte naš pristup, vrednosti i detalje koji stoje iza svakog sašivenog komada."
+
+export const metadata: Metadata = pageMetadata({
+  path: "/o-nama",
+  title,
+  description,
+})
 
 // Vlasnik dostavlja pravi portret i biografiju; do tada prikazujemo neutralan makro detalj.
 const founderMedia = {
@@ -19,28 +25,10 @@ const founderMedia = {
   caption: "Detalj ručne obrade — perle i čipka",
 }
 
-const principles = [
-  {
-    title: "Kroj po građi i držanju",
-    text: "Kroj nastaje prema vašoj građi, držanju i načinu na koji se krećete — ne prema tabeli veličina.",
-  },
-  {
-    title: "Tkanina se bira uživo",
-    text: "Boja i pad se proveravaju na pravoj svetlosti, jer ono što vidite na ekranu ne govori kako tkanina pada.",
-  },
-  {
-    title: "Probe bez žurbe",
-    text: "Korekcije radimo na vreme i bez pritiska da se sve završi brzo. Komad ne predajemo dok svaki detalj nije na mestu.",
-  },
-  {
-    title: "Jasan rok i cena",
-    text: "Pre početka znate šta radimo, okvirni rok i kako se cena formira. Ako nešto ne može da se uradi kako treba, reći ćemo iskreno.",
-  },
-]
-
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={aboutGraph({ title, description })} />
       <PageHero
         eyebrow="O nama"
         title={
@@ -166,7 +154,7 @@ export default function AboutPage() {
           </div>
 
           <div className="mt-10 grid border-t border-line sm:grid-cols-2 lg:grid-cols-4">
-            {principles.map((item) => (
+            {aboutPrinciples.map((item) => (
               <article
                 key={item.title}
                 className="border-b border-line py-6 sm:px-6 lg:border-b-0 lg:border-l lg:first:border-l-0 lg:first:pl-0 lg:last:pr-0"

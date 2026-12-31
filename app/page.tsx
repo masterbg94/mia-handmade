@@ -1,11 +1,15 @@
+import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowUpRight, Phone } from "lucide-react"
 import { ChalkTrail } from "@/components/chalk-trail"
 import { FaqAccordion } from "@/components/faq-accordion"
 import { HomeProcess } from "@/components/home-process"
+import { JsonLd } from "@/components/json-ld"
 import { ServiceExplorer } from "@/components/service-explorer"
 import { Eyebrow } from "@/components/shared"
+import { homeGraph } from "@/lib/schema"
+import { pageMetadata } from "@/lib/seo"
 import {
   faqTeaser,
   galleryCategories,
@@ -37,9 +41,15 @@ const featuredCols = [
   "md:col-span-4",
 ]
 
+const title = "Atelje za šivenje i krojenje po meri"
+const description = siteConfig.description
+
+export const metadata: Metadata = pageMetadata({ path: "/", title, description })
+
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={homeGraph({ title, description })} />
       <section className="relative overflow-hidden bg-chalk">
         <ChalkTrail />
         <div className="wrap relative z-10 grid items-center gap-6 pb-12 pt-[calc(var(--header-h)+1.5rem)] sm:gap-10 sm:pb-16 sm:pt-[calc(var(--header-h)+2.5rem)] lg:grid-cols-12 lg:gap-12 lg:pb-20 lg:pt-[calc(var(--header-h)+3.5rem)]">

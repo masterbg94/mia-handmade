@@ -1,17 +1,24 @@
 import type { Metadata } from "next"
-import { PageHero } from "@/components/shared"
 import { GalleryGrid } from "@/components/gallery-grid"
+import { JsonLd } from "@/components/json-ld"
+import { PageHero } from "@/components/shared"
+import { galleryGraph } from "@/lib/schema"
+import { pageMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = {
-  title: "Galerija radova",
-  description:
-    "Pregled radova ateljea Mia handmade: venčanice, svečane haljine, muška odeća i detalji. Otvorite fotografiju i pregledajte kroj i detalj.",
-  alternates: { canonical: "/galerija" },
-}
+const title = "Galerija radova"
+const description =
+  "Pregled radova ateljea Mia handmade: venčanice, svečane haljine, muška odeća i detalji. Otvorite fotografiju i pregledajte kroj i detalj."
+
+export const metadata: Metadata = pageMetadata({
+  path: "/galerija",
+  title,
+  description,
+})
 
 export default function GalleryPage() {
   return (
     <>
+      <JsonLd data={galleryGraph({ title, description })} />
       <PageHero
         eyebrow="Galerija"
         title={

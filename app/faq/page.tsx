@@ -1,33 +1,27 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
+import { JsonLd } from "@/components/json-ld"
 import { Eyebrow, PageHero } from "@/components/shared"
 import { FaqSearch } from "@/components/faq-search"
+import { faqGraph } from "@/lib/schema"
+import { pageMetadata } from "@/lib/seo"
 import { faqs, siteConfig, whatsappHref } from "@/lib/site"
 
-export const metadata: Metadata = {
-  title: "Česta pitanja",
-  description:
-    "Odgovori na česta pitanja o zakazivanju termina, rokovima izrade, tkaninama, merama, cenama i prepravkama u ateljeu Mia handmade.",
-  alternates: { canonical: "/faq" },
-}
+const title = "Česta pitanja"
+const description =
+  "Odgovori na česta pitanja o zakazivanju termina, rokovima izrade, tkaninama, merama, cenama i prepravkama u ateljeu Mia handmade."
 
-const faqJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqs.map((item) => ({
-    "@type": "Question",
-    name: item.question,
-    acceptedAnswer: {
-      "@type": "Answer",
-      text: item.answer,
-    },
-  })),
-}
+export const metadata: Metadata = pageMetadata({
+  path: "/faq",
+  title,
+  description,
+})
 
 export default function FaqPage() {
   return (
     <>
+      <JsonLd data={faqGraph({ title, description })} />
       <PageHero
         eyebrow="Česta pitanja"
         title={
@@ -87,13 +81,6 @@ export default function FaqPage() {
           </aside>
         </div>
       </section>
-
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
     </>
   )
 }

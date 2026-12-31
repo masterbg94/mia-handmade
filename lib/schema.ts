@@ -70,7 +70,7 @@ export const siteGraph: JsonLdGraph = {
       url: siteConfig.url,
       telephone: siteConfig.phoneIntl,
       email: siteConfig.email,
-      logo: absoluteUrl("/icon.svg"),
+      logo: absoluteUrl("/icon-512.png"),
       image: galleryItems
         .slice(0, 3)
         .map((item) => absoluteUrl(item.image)),

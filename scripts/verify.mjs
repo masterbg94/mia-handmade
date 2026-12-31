@@ -533,6 +533,15 @@ function auditPage(path, html, siteUrl) {
   for (const type of BANNED_LD_TYPES) {
     if (types.has(type)) problems.push(`JSON-LD contains banned @type ${type}`)
   }
+  const businessNode = topNodes.find((node) => node["@type"] === "LocalBusiness")
+  if (businessNode) {
+    const logo = typeof businessNode.logo === "string" ? businessNode.logo : ""
+    if (!logo.startsWith(`${siteUrl}/`)) {
+      problems.push(`LocalBusiness logo is not under ${siteUrl}: ${logo || "missing"}`)
+    } else if (!/\.(png|jpe?g|webp|gif)$/i.test(logo)) {
+      problems.push(`LocalBusiness logo must be a raster image: ${logo}`)
+    }
+  }
   if (path !== "/faq" && types.has("FAQPage")) {
     problems.push("JSON-LD FAQPage is only allowed on /faq")
   }
@@ -808,6 +817,8 @@ async function main() {
       { path: "/opengraph-image", expectStatus: 200, expectType: "image/png" },
       { path: "/twitter-image", expectStatus: 200, expectType: "image/png" },
       { path: "/icon.svg", expectStatus: 200, expectType: "image/svg+xml" },
+      { path: "/icon-192.png", expectStatus: 200, expectType: "image/png" },
+      { path: "/icon-512.png", expectStatus: 200, expectType: "image/png" },
       {
         path: "/manifest.webmanifest",
         expectStatus: 200,
@@ -844,8 +855,24 @@ async function main() {
         if (manifest.lang !== "sr-Latn-RS") problems.push(`lang is ${manifest.lang}, expected sr-Latn-RS`)
         if (!Array.isArray(manifest.icons) || manifest.icons.length === 0) {
           problems.push("missing icons")
-        } else if (!manifest.icons.some((icon) => icon?.src === "/icon.svg")) {
-          problems.push('icons missing "/icon.svg"')
+        } else {
+          for (const expectedIcon of [
+            { src: "/icon.svg", sizes: "any", type: "image/svg+xml" },
+            { src: "/icon-192.png", sizes: "192x192", type: "image/png" },
+            { src: "/icon-512.png", sizes: "512x512", type: "image/png" },
+          ]) {
+            const found = manifest.icons.some(
+              (icon) =>
+                icon?.src === expectedIcon.src &&
+                icon?.sizes === expectedIcon.sizes &&
+                icon?.type === expectedIcon.type,
+            )
+            if (!found) {
+              problems.push(
+                `icons missing ${expectedIcon.src} (${expectedIcon.sizes}, ${expectedIcon.type})`,
+              )
+            }
+          }
         }
         if (!manifest.description) problems.push("missing description")
       } catch (error) {

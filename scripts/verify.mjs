@@ -3,7 +3,7 @@
 // Usage: npm run verify [-- --no-build] [-- --port 4123]
 import { spawn, spawnSync } from "node:child_process"
 import { createServer } from "node:net"
-import { existsSync, readFileSync, readdirSync } from "node:fs"
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs"
 import { join, relative, sep } from "node:path"
 import { fileURLToPath } from "node:url"
 import { once } from "node:events"
@@ -244,6 +244,38 @@ function parseTags(html, tagName) {
 
 const normalizeUrl = (value) => value.replace(/\/+$/, "") || "/"
 
+function sourceImagePath(src) {
+  if (typeof src !== "string" || !src) return null
+  if (src.startsWith("/_next/image?")) {
+    try {
+      return new URLSearchParams(src.slice(src.indexOf("?") + 1)).get("url")
+    } catch {
+      return null
+    }
+  }
+  return src.startsWith("/") ? src : null
+}
+
+function publicAssetProblem(assetPath, label) {
+  if (typeof assetPath !== "string" || !assetPath.startsWith("/")) {
+    return `${label} is not a local path: ${assetPath || "missing"}`
+  }
+  let decoded
+  try {
+    decoded = decodeURIComponent(assetPath)
+  } catch {
+    return `${label} has an invalid URL encoding: ${assetPath}`
+  }
+  const file = join(root, "public", decoded.replace(/^\/+/, ""))
+  if (!existsSync(file)) return `${label} file missing in public/: ${decoded}`
+  try {
+    if (statSync(file).size <= 0) return `${label} file is empty: ${decoded}`
+  } catch {
+    return `${label} file cannot be read: ${decoded}`
+  }
+  return null
+}
+
 function resolveUrl(href, siteUrl) {
   try {
     return new URL(href, `${siteUrl}/`).href
@@ -479,10 +511,23 @@ function auditPage(path, html, siteUrl) {
   }
 
   const images = parseTags(contentHtml, "img")
+  const renderedImagePaths = new Set()
+  const renderedImageAlts = new Set()
   for (const image of images) {
-    if (!(image.alt ?? "").trim()) {
+    const alt = (image.alt ?? "").trim()
+    if (!alt) {
       problems.push(`img missing alt: ${image.src ?? "unknown src"}`)
+    } else {
+      renderedImageAlts.add(alt)
     }
+    const assetPath = sourceImagePath(image.src)
+    if (!assetPath) {
+      problems.push(`img src is not a local asset: ${image.src ?? "missing"}`)
+      continue
+    }
+    renderedImagePaths.add(assetPath)
+    const assetProblem = publicAssetProblem(assetPath, "img")
+    if (assetProblem) problems.push(assetProblem)
   }
 
   const langMatch = html.match(/<html[^>]*\blang="([^"]+)"/i)
@@ -540,6 +585,19 @@ function auditPage(path, html, siteUrl) {
       problems.push(`LocalBusiness logo is not under ${siteUrl}: ${logo || "missing"}`)
     } else if (!/\.(png|jpe?g|webp|gif)$/i.test(logo)) {
       problems.push(`LocalBusiness logo must be a raster image: ${logo}`)
+    } else {
+      const logoProblem = publicAssetProblem(new URL(logo).pathname, "LocalBusiness logo")
+      if (logoProblem) problems.push(logoProblem)
+    }
+    const businessImages = Array.isArray(businessNode.image) ? businessNode.image : []
+    if (businessImages.length === 0) problems.push("LocalBusiness image missing")
+    for (const imageUrl of businessImages) {
+      if (typeof imageUrl !== "string" || !imageUrl.startsWith(`${siteUrl}/`)) {
+        problems.push(`LocalBusiness image is not under ${siteUrl}: ${imageUrl || "missing"}`)
+        continue
+      }
+      const imageProblem = publicAssetProblem(new URL(imageUrl).pathname, "LocalBusiness image")
+      if (imageProblem) problems.push(imageProblem)
     }
   }
   if (path !== "/faq" && types.has("FAQPage")) {
@@ -547,7 +605,6 @@ function auditPage(path, html, siteUrl) {
   }
 
   const visibleText = visibleTextOf(html)
-  const decodedHtml = decodeEntities(html)
 
   if (path === "/usluge") {
     const serviceNodes = topNodes.filter((node) => node["@type"] === "Service")
@@ -648,13 +705,16 @@ function auditPage(path, html, siteUrl) {
           problems.push("ImageGallery image missing contentUrl")
         } else if (!contentUrl.startsWith(`${siteUrl}/`)) {
           problems.push(`ImageGallery contentUrl not under ${siteUrl}: ${contentUrl}`)
-        } else if (!decodedHtml.includes(contentUrl.slice(siteUrl.length))) {
-          problems.push(`ImageGallery image ${contentUrl} not found in page HTML`)
+        } else {
+          const contentPath = new URL(contentUrl).pathname
+          if (!renderedImagePaths.has(contentPath)) {
+            problems.push(`ImageGallery image ${contentUrl} not rendered in page <img>`)
+          }
         }
         if (!description) {
           problems.push("ImageGallery image missing description")
-        } else if (!decodedHtml.includes(description)) {
-          problems.push(`ImageGallery description "${description}" not found in page HTML`)
+        } else if (!renderedImageAlts.has(description)) {
+          problems.push(`ImageGallery description "${description}" not an <img> alt on the page`)
         }
       }
     }

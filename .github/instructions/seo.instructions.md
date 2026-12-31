@@ -9,7 +9,7 @@ Facts and the policy live in `docs/seo.md`; AEO/GEO rules live in `docs/aeo.md`.
 
 ## Non-negotiables
 
-- **One source for the domain and business facts:** `siteConfig` in `lib/site.ts`. Never hardcode `miahandmade.rs`, the phone number, the email, or the address in a page.
+- **One source for the domain and business facts:** `siteConfig` in `lib/site.ts`. Never hardcode `mia-handmade.rs`, the phone number, the email, or the address in a page.
 - **Every indexable page exports `metadata: Metadata`** built with `pageMetadata({ path, title, description })` from `lib/seo.ts`:
   - `title` — unique, Serbian, ≤60 chars as the helper input, **without** the brand suffix; `fullPageTitle` adds ` | Mia handmade` and emits `title.absolute` (the root layout `title.template` does not apply to the root page, and JSON-LD uses the same title constant);
   - `robots` — `index, follow` on every indexable page;

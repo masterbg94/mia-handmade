@@ -4,7 +4,7 @@ export const siteConfig = {
   tagline: "Atelje za šivenje i krojenje po meri",
   description:
     "Mia handmade je atelje za šivenje i krojenje po meri: venčanice i svečane haljine, prepravke i širenje garderobe, muška odeća po meri, kostimi i uniforme.",
-  url: "https://miahandmade.rs",
+  url: "https://mia-handmade.rs",
   locale: "sr_RS",
   phoneDisplay: "064 122 0286",
   phoneIntlDisplay: "+381 64 122 0286",

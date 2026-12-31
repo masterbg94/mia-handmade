@@ -27,13 +27,13 @@ dodaje dok se ne potvrdi radno vreme („Termini po dogovoru”).
 
 `app/layout.tsx` na svakoj stranici dodaje jedan `@graph`:
 
-- `LocalBusiness` (`@id: https://miahandmade.rs/#business`) — naziv, pravni naziv,
+- `LocalBusiness` (`@id: https://mia-handmade.rs/#business`) — naziv, pravni naziv,
   opis, URL, telefon, email, `logo` (`/icon-512.png`, raster PNG), `image` (prve
   tri stavke iz `galleryItems`; trenutno placeholderi, zamenom fajlova ili
   redosleda se ažurira automatski), `sameAs` (Instagram), adresa, geo koordinate,
   `areaServed`, `hasMap`, `contactPoint`, `makesOffer` za četiri usluge sa
   stabilnim anchor URL-ovima.
-- `WebSite` (`@id: https://miahandmade.rs/#website`) — URL, naziv, opis, jezik,
+- `WebSite` (`@id: https://mia-handmade.rs/#website`) — URL, naziv, opis, jezik,
   `publisher` na `#business`.
 
 Svaka stranica dodaje svoj čvor preko `components/json-ld.tsx` i
@@ -104,7 +104,9 @@ to `npm run verify` proverava.
   oglašava kroz `<link rel="alternate" type="text/markdown">`.
 - Sadržaj generiše `lib/markdown.ts` iz `lib/site.ts`; route handleri
   (`app/llms.txt/route.ts`, `app/llms-full.txt/route.ts`, `app/*.md/route.ts`)
-  samo vraćaju odgovor sa `Content-Type: text/markdown; charset=utf-8`.
+  samo vraćaju odgovor sa `Content-Type: text/markdown; charset=utf-8` i
+  `X-Robots-Tag: noindex`. Google tako indeksira samo HTML stranice, bez
+  duplikata u Markdown obliku; AI crawleri ne poštuju `X-Robots-Tag` za pristup.
 - Ovi fajlovi nisu stranice i ne idu u `sitemap.xml`; ne dodaju se u `siteLinks`.
 
 ## 5. Pristup AI crawlerima
@@ -149,12 +151,12 @@ treniranja, menja se lista u `app/robots.ts`, ovaj odeljak i provera u
   JSON-LD parse + tačne top-level tipove/brojeve + usklađenost sa HTML-om (za
   `/galerija` `ImageGallery` se poklapa sa renderovanim `<img>` `src`/`alt`), i
   da svaka slika deljenja vraća `image/png`;
-- `sitemap.xml`: XML content-type, parnost sa rutama, prioritete i `changefreq`
-  iz `docs/seo.md`;
+- `sitemap.xml`: XML content-type, parnost sa rutama, prioritete, `changefreq`
+  i `lastmod` iz `docs/seo.md`;
 - `robots.txt`: `Sitemap`, `Host`, `*` grupa i `Allow: /` za dokumentovane AI
   agente bez `Disallow: /`;
 - `/llms.txt`, `/llms-full.txt` i sve `.md` rute: status, `text/markdown`,
-  sadržaj, H1/blockquote/Base URL/linkove;
+  `X-Robots-Tag: noindex`, sadržaj, H1/blockquote/Base URL/linkove;
 - `<link rel="alternate" type="text/markdown">` na svakoj stranici;
 - `/opengraph-image`, `/twitter-image`, `/icon.svg`, `/icon-192.png`,
   `/icon-512.png`, `/manifest.webmanifest` (JSON polja + ikonice) i 404
@@ -180,7 +182,7 @@ vraćaju 200.
 ## 8. Otvoreni zadaci
 
 - [ ] Validirati objavljeni JSON-LD na Schema Markup Validator-u i Rich Results
-      Test-u posle deploya na `https://miahandmade.rs`.
+      Test-u posle deploya na `https://mia-handmade.rs`.
 - [ ] Potvrditi činjenice iz `docs/content-todo.md`; svaka promena u `siteConfig`
       automatski menja metadata, JSON-LD i Markdown.
 - [ ] Kada vlasnik potvrdi cene, radno vreme ili recenzije, prvo dopuniti

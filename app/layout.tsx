@@ -31,8 +31,13 @@ const splineMono = Spline_Sans_Mono({
   display: "swap",
 })
 
+const googleSiteVerification = process.env.GOOGLE_SITE_VERIFICATION?.trim()
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
+  ...(googleSiteVerification
+    ? { verification: { google: googleSiteVerification } }
+    : {}),
   title: {
     default: "Mia handmade — Atelje za šivenje i krojenje po meri",
     template: "%s | Mia handmade",

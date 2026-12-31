@@ -32,7 +32,8 @@ the `aeo` skill (`.agents/skills/aeo/SKILL.md`) and the `seo` skill
 - **Markdown endpoints are generated, not handwritten.** `lib/markdown.ts` builds
   `/index.md`, `/usluge.md`, `/galerija.md`, `/proces.md`, `/o-nama.md`, `/faq.md`,
   `/kontakt.md`, `/llms.txt`, and `/llms-full.txt` from `lib/site.ts` and the same
-  builders. Route handlers only return `text/markdown; charset=utf-8`.
+  builders. Route handlers return `text/markdown; charset=utf-8` with
+  `X-Robots-Tag: noindex` so Google indexes only the HTML pages.
 - **AI crawlers stay allowed.** `app/robots.ts` keeps `*` allowed and lists the
   documented agents from `docs/aeo.md`; keep `Sitemap:` and `Host:`.
 - **Answer-ready HTML.** Primary content must be in the server-rendered HTML.

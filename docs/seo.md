@@ -11,7 +11,7 @@ odluka ovde promeni, promeni i ta mesta u istom commit-u.
 
 | Stavka | Vrednost |
 | --- | --- |
-| Domen | `https://miahandmade.rs` (`siteConfig.url`) |
+| Domen | `https://mia-handmade.rs` (`siteConfig.url`) |
 | Jezik | `sr-Latn-RS` (latinica, bez dijakritike u URL-ovima) |
 | Brend | `Mia handmade` |
 | Poslovanje | Atelje za šivenje i krojenje po meri, Ugrinovci (11277), Srbija |
@@ -68,7 +68,9 @@ menjaj `slug` vrednosti u `lib/site.ts` bez SEO odluke.
   `lib/seo.ts`) jer page-level `openGraph`/`twitter` zamenjuju layout objekat.
   Zasebne slike deljenja samo za stranicu koja ima stvarnu namensku karticu.
 - **Markdown alternate:** `alternates.types["text/markdown"]` vodi na čist `.md`
-  fajl stranice (`/index.md`, `/usluge.md`, …), opisan u `docs/aeo.md`.
+  fajl stranice (`/index.md`, `/usluge.md`, …), opisan u `docs/aeo.md`. `.md` i
+  `llms` odgovori nose `X-Robots-Tag: noindex` da Google indeksira samo HTML
+  stranice, bez duplikata.
 - **Robots:** `pageMetadata` postavlja `robots: index, follow` na svakoj
   indeksabilnoj stranici. `app/layout.tsx` namerno nema globalni `robots`, jer
   Next automatski dodaje `noindex` na 404 — dva meta `robots` bi se sudarala.
@@ -99,7 +101,7 @@ Next sam dodaje `noindex` i nema canonical.
 Detaljna mapa čvorova i pravila je u `docs/aeo.md` §2. Ukratko:
 
 - `app/layout.tsx` renderuje jedan `@graph` na svakoj stranici:
-  - `LocalBusiness` (`@id: https://miahandmade.rs/#business`) — naziv, pravni
+  - `LocalBusiness` (`@id: https://mia-handmade.rs/#business`) — naziv, pravni
     naziv, slogan, opis, URL, telefon (`phoneIntl`), email, `logo`
     (`/icon-512.png`, raster PNG), `image` (prve tri stavke iz `galleryItems`,
     trenutno placeholderi — zamenom fajlova/redosleda se ažurira automatski),
@@ -108,7 +110,7 @@ Detaljna mapa čvorova i pravila je u `docs/aeo.md` §2. Ukratko:
     geo koordinate, `areaServed: RS`, `hasMap`, `contactPoint`, `makesOffer` za
     svaku uslugu sa stabilnim anchor URL-om. Nema `priceRange` (cena nije
     potvrđena).
-  - `WebSite` (`@id: https://miahandmade.rs/#website`) — naziv, opis, jezik,
+  - `WebSite` (`@id: https://mia-handmade.rs/#website`) — naziv, opis, jezik,
     `publisher` na `#business`.
 - Svaka stranica dodaje svoj čvor preko `components/json-ld.tsx` i `lib/schema.ts`:
   - `/` `WebPage`; `/usluge` `CollectionPage` + `ItemList` + 4 `Service`;
@@ -127,8 +129,11 @@ Detaljna mapa čvorova i pravila je u `docs/aeo.md` §2. Ukratko:
 
 ## 5. Sitemap, robots i AEO fajlovi
 
-- `app/sitemap.ts` — lista ruta sa `priority`/`changeFrequency` iz tabele u §2.
-  Nova ruta = nova stavka. Obrisana ruta = brisanje stavke.
+- `app/sitemap.ts` — lista ruta sa `priority`/`changeFrequency` iz tabele u §2 i
+  `<lastmod>` datim iz poslednjeg git commita za `app/<ruta>/page.tsx` i
+  `lib/site.ts` (datum se izostavlja ako git istorija nije dostupna u buildu).
+  Nova ruta = nova stavka. Obrisana ruta = brisanje stavke. Kako `sitemap.xml`
+  nastaje u buildu i kako se proverava: `docs/build-verify.md`.
 - `app/robots.ts` — `allow: "/"` za `*` i eksplicitno za dokumentovane AI crawlere
   (lista i odluka u `docs/aeo.md` §5), plus `sitemap` i `host` iz `siteConfig.url`.
 - `app/llms.txt/route.ts`, `app/llms-full.txt/route.ts` i `app/*.md/route.ts` —
@@ -160,7 +165,10 @@ Detaljna mapa čvorova i pravila je u `docs/aeo.md` §2. Ukratko:
 
 - Google Business Profile za lokalni upit (Ugrinovci / okolina) — činjenice
   moraju da se poklapaju sa `siteConfig` i JSON-LD-om.
-- Google Search Console: verifikacija domena + slanje `sitemap.xml`.
+- Google Search Console: verifikacija domena (DNS TXT) + slanje `sitemap.xml`.
+  Ako DNS nije opcija, verifikacija ide meta tagom: postaviti
+  `GOOGLE_SITE_VERIFICATION` env promenljivu na buildu, a `app/layout.tsx` je
+  emituje kao `google-site-verification` meta tag.
 - Bing Webmaster Tools: slanje `sitemap.xml` i provera AI crawlera.
 - Instagram link: `instagramUrl` i `instagramHandle` u `siteConfig`; prikazan u
   footeru, na `/kontakt`, u mobilnom meniju i u JSON-LD `sameAs`. Viber dodati na

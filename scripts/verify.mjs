@@ -9,6 +9,7 @@ import { fileURLToPath } from "node:url"
 import { once } from "node:events"
 
 const root = fileURLToPath(new URL("..", import.meta.url))
+const hasGitHistory = existsSync(join(root, ".git"))
 const argv = process.argv.slice(2)
 const skipBuild = argv.includes("--no-build")
 const portIndex = argv.indexOf("--port")
@@ -335,11 +336,13 @@ function parseSitemapEntries(xml) {
   while ((urlMatch = urlRe.exec(xml))) {
     const block = urlMatch[1]
     const loc = block.match(/<loc>([\s\S]*?)<\/loc>/i)
+    const lastmod = block.match(/<lastmod>([\s\S]*?)<\/lastmod>/i)
     const priority = block.match(/<priority>([\s\S]*?)<\/priority>/i)
     const changefreq = block.match(/<changefreq>([\s\S]*?)<\/changefreq>/i)
     if (!loc) continue
     entries.push({
       loc: decodeEntities(loc[1].trim()),
+      lastmod: lastmod ? decodeEntities(lastmod[1].trim()) : null,
       priority: priority ? decodeEntities(priority[1].trim()) : null,
       changefreq: changefreq ? decodeEntities(changefreq[1].trim()) : null,
     })
@@ -810,12 +813,22 @@ async function main() {
             `changefreq for ${path} is ${entry.changefreq ?? "missing"}, expected ${expected.changeFrequency}`,
           )
         }
+        if (!entry.lastmod) {
+          if (hasGitHistory) sitemapDetailProblems.push(`missing <lastmod> for ${path}`)
+        } else {
+          const lastmodTime = Date.parse(entry.lastmod)
+          if (Number.isNaN(lastmodTime)) {
+            sitemapDetailProblems.push(`lastmod for ${path} is not a valid date: ${entry.lastmod}`)
+          } else if (lastmodTime > Date.now() + 24 * 60 * 60 * 1000) {
+            sitemapDetailProblems.push(`lastmod for ${path} is in the future: ${entry.lastmod}`)
+          }
+        }
       }
       if (sitemapDetailProblems.length) {
         failed = true
         for (const problem of sitemapDetailProblems) console.log(`  ✗ ${problem}`)
       } else {
-        console.log("  ✓ sitemap priorities and changefreq match")
+        console.log("  ✓ sitemap priorities, changefreq, lastmod match")
       }
     }
 
@@ -1006,6 +1019,10 @@ async function main() {
       if (!contentType.startsWith("text/markdown")) {
         problems.push(`content-type ${contentType}, expected text/markdown`)
       }
+      const robotsTag = (response.headers.get("x-robots-tag") ?? "").toLowerCase()
+      if (!robotsTag.includes("noindex")) {
+        problems.push(`x-robots-tag is "${robotsTag || "missing"}", expected noindex`)
+      }
       if (!body.trim()) problems.push("body is empty")
       if (!body.startsWith("# ")) problems.push("body does not start with \"# \"")
       const expectedHtml = `${siteUrl}${canonicalPath === "/" ? "" : canonicalPath}`
@@ -1030,6 +1047,9 @@ async function main() {
       if (response.status !== 200) problems.push(`status ${response.status}, expected 200`)
       if (!contentType.startsWith("text/markdown")) {
         problems.push(`content-type ${contentType}, expected text/markdown`)
+      }
+      if (!(response.headers.get("x-robots-tag") ?? "").toLowerCase().includes("noindex")) {
+        problems.push("x-robots-tag missing noindex")
       }
       if (!body.trim()) problems.push("body is empty")
       if (!body.includes("# Mia handmade")) problems.push('missing "# Mia handmade"')
@@ -1066,6 +1086,9 @@ async function main() {
       if (response.status !== 200) problems.push(`status ${response.status}, expected 200`)
       if (!contentType.startsWith("text/markdown")) {
         problems.push(`content-type ${contentType}, expected text/markdown`)
+      }
+      if (!(response.headers.get("x-robots-tag") ?? "").toLowerCase().includes("noindex")) {
+        problems.push("x-robots-tag missing noindex")
       }
       if (!body.trim()) problems.push("body is empty")
       for (const title of SERVICE_TITLES) {

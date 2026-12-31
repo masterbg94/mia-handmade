@@ -15,7 +15,7 @@ Sve centralne informacije nalaze se u `lib/site.ts` (`siteConfig`).
 | Radno vreme | „Termini po dogovoru” | Potvrditi da se radi isključivo po zakazivanju ili uneti dan i sate. |
 | Instagram | `@miaa_handmade` (`siteConfig.instagramUrl`) | Link je u footeru, na `/kontakt`, u mobilnom meniju i JSON-LD `sameAs`. Potvrditi da je profil pravi vlasnik. |
 | Društvene mreže | Samo Instagram je predviđen | Facebook, TikTok, Pinterest — po potrebi dodati u `siteConfig` i footer/kontakt. |
-| Domena | `https://miahandmade.rs` (`siteConfig.url`) | Prava domena. Zatim proveriti canonical linkove, sitemap, robots, JSON-LD i OG slike. |
+| Domena | `https://mia-handmade.rs` (`siteConfig.url`) | Potvrđeno. Posle deploya proveriti da canonical linkovi, sitemap, robots, JSON-LD i OG slike koriste ovaj domen. |
 | Naziv / pravni naziv | „Mia handmade” | Potvrda naziva i punog pravnog naziva ako se razlikuje. |
 | Mapa / lokacija | Google Maps embed na `/kontakt` | Potvrditi koordinate i da embed radi na produkciji. |
 
@@ -91,7 +91,7 @@ Posle zamene proveri i da nijedna fotografija nije iskorišćena dva puta na ist
 ## 6. Brza checklista pre objave
 
 - [ ] Adresa, grad, radno vreme, telefon/WhatsApp i eventualno Viber potvrđeni
-- [ ] Prava domena uneta u `siteConfig.url`
+- [x] Domena potvrđena: `https://mia-handmade.rs` u `siteConfig.url`
 - [x] Instagram link dodat (footer, `/kontakt`, mobilni meni, JSON-LD)
 - [ ] Prave autorske fotografije zamenile sve placeholder fotografije (galerija, usluge, proces, `/o-nama`, hero)
 - [ ] `alt`, `title` i `caption` tekstovi ažurirani za prave fotografije

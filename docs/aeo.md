@@ -14,8 +14,9 @@ za agente i server-renderovan sadržaj bez skrivenih odgovora.
 ## 1. Činjenice
 
 Sve poslovne činjenice dolaze iz `lib/site.ts`: `siteConfig`, `services`,
-`processSteps`, `processDeliverables`, `timeframes`, `faqs`, `galleryItems`.
-Stranice, JSON-LD, `llms.txt` i Markdown endpointi ih čitaju odatle.
+`processSteps`, `processDeliverables`, `aboutPrinciples`, `timeframes`, `faqs`,
+`galleryItems`. Stranice, JSON-LD, `llms.txt` i Markdown endpointi ih čitaju
+odatle.
 
 Ne izmišljati cene, radno vreme, recenzije, ocene, osnivačicu, godine iskustva ni
 nove usluge. Neuložene činjenice su u `docs/content-todo.md`. `priceRange` je
@@ -48,7 +49,7 @@ Svaka stranica dodaje svoj čvor preko `components/json-ld.tsx` i
 
 Pravila:
 
-- JSON-LD opisuje samo ono što je vidljivo na stranici; svaki pitanje, usluga i
+- JSON-LD opisuje samo ono što je vidljivo na stranici; svako pitanje, usluga i
   korak dolaze iz istog niza koji se renderuje.
 - `LocalBusiness` se ne duplira po stranicama. Stranica ga referencira kroz `@id`.
 - Serijalizacija ide kroz `components/json-ld.tsx`, sa `<` → `\u003c`.
@@ -66,17 +67,28 @@ Pravila:
 
 `lib/seo.ts` (`pageMetadata`) je jedini graditelj metadata za stranice:
 
-- `title` bez brenda (template dodaje ` | Mia handmade`), ≤60 karaktera;
+- `title` bez brenda na ulazu (`title` const), ≤60 karaktera; helper je čuva u
+  punom naslovu kroz `fullPageTitle` (`<title> | Mia handmade`) i emituje ga kao
+  `title.absolute`, pa i početna dobija brend iako `title.template` iz layout-a
+  ne važi za root stranicu;
+- `robots` je `index, follow` na svakoj indeksabilnoj stranici; layout ne
+  postavlja globalni `robots` jer bi se sudario sa automatskim `noindex` na 404;
 - `description` 120–160 karaktera iz činjenica stranice;
 - `alternates.canonical` tačno putanja rute;
 - `alternates.types["text/markdown"]` vodi na čist `.md` fajl stranice;
 - `openGraph` i `twitter` nose naslov i opis te stranice, `openGraph.url`
   odgovara canonical-u, `og:type` je `website`, `og:locale` je `sr_RS`;
-- slika deljenja ostaje generisana kartica `app/opengraph-image.tsx` /
-  `app/twitter-image.tsx`; stranice ne postavljaju `openGraph.images`.
+- `openGraph.images` i `twitter.images` eksplicitno pokazuju na zajedničku
+  karticu `/opengraph-image` i `/twitter-image` (`app/opengraph-image.tsx` /
+  `app/twitter-image.tsx`, 1200×630, alt iz `lib/seo.ts`). Eksplicitno je
+  potrebno jer page-level `openGraph`/`twitter` zamenjuju nasleđeni layout
+  objekat; bez toga bi stranice ostale bez `og:image`. Stranice ne dobijaju
+  zasebne slike deljenja bez pravog razloga.
 
 Početna ima sopstveni `metadata` export (više nema nasleđeni canonical `/` iz
-layout-a). Layout zadržava default naslov/opis za 404 i fallback.
+layout-a). Layout zadržava default naslov/opis i template za 404 i fallback.
+Next automatski dodaje `noindex` na 404, pa 404 nema canonical ni `index, follow`;
+to `npm run verify` proverava.
 
 ## 4. Mašinski čitljiv tekst
 
@@ -97,11 +109,12 @@ layout-a). Layout zadržava default naslov/opis za 404 i fallback.
 
 `app/robots.ts` dozvoljava `*` i eksplicitno navodi dokumentovane AI crawlere:
 `GPTBot`, `OAI-SearchBot`, `ChatGPT-User`, `OAI-AdsBot`, `ClaudeBot`,
-`Claude-SearchBot`, `Claude-User`, `PerplexityBot`, `Perplexity-User`,
-`Google-Extended`, `Applebot`, `Applebot-Extended`, `meta-externalagent`,
-`meta-webindexer`, `meta-externalfetcher`, `Amazonbot`, `Amzn-SearchBot`,
-`Amzn-User`, `CCBot`, `DuckAssistBot`, `MistralAI-User`, `MistralAI-Training`,
-`cohere-ai`, `Bytespider`.
+`Claude-SearchBot`, `Claude-User`, `Claude-Agent`, `PerplexityBot`,
+`Perplexity-User`, `Google-Extended`, `Google-Agent`, `Applebot`,
+`Applebot-Extended`, `meta-externalagent`, `meta-webindexer`,
+`meta-externalfetcher`, `Amazonbot`, `Amzn-SearchBot`, `Amzn-User`, `CCBot`,
+`DuckAssistBot`, `MistralAI-User`, `MistralAI-Training`, `cohere-ai`,
+`Bytespider`.
 
 Odluka: sajt je javna poslovna prezentacija i želimo da ga AI pretrage citiraju,
 pa su i treniranje i pretraga dozvoljeni. Ako vlasnik kasnije traži opt-out iz
@@ -127,14 +140,24 @@ treniranja, menja se lista u `app/robots.ts`, ovaj odeljak i provera u
 
 `npm run verify` podiže produkcijski build i proverava:
 
-- svaku rutu: naslov, opis, canonical, jedan `h1`, `lang`, page-specific
-  `og:*`/`twitter:*`, JSON-LD parse + obavezne tipove + usklađenost sa HTML-om;
-- `sitemap.xml`: parnost sa rutama, prioritete i `changefreq` iz `docs/seo.md`;
-- `robots.txt`: `Sitemap`, `Host` i `Allow: /` za dokumentovane AI agente;
+- svaku rutu: naslov, opis, `robots` (`index, follow`), canonical, jedan `h1`,
+  `lang`, page-specific `og:*`/`twitter:*` sa dimenzijama i alt tekstom,
+  manifest link, `alt` na svakoj `<img>`, JSON-LD parse + tačne top-level
+  tipove/brojeve + usklađenost sa HTML-om, i da svaka slika deljenja vraća
+  `image/png`;
+- `sitemap.xml`: XML content-type, parnost sa rutama, prioritete i `changefreq`
+  iz `docs/seo.md`;
+- `robots.txt`: `Sitemap`, `Host`, `*` grupa i `Allow: /` za dokumentovane AI
+  agente bez `Disallow: /`;
 - `/llms.txt`, `/llms-full.txt` i sve `.md` rute: status, `text/markdown`,
-  sadržaj i linkove;
+  sadržaj, H1/blockquote/Base URL/linkove;
 - `<link rel="alternate" type="text/markdown">` na svakoj stranici;
-- `/opengraph-image`, `/twitter-image`, `/icon.svg`, `/manifest.webmanifest` i 404.
+- `/opengraph-image`, `/twitter-image`, `/icon.svg`, `/manifest.webmanifest`
+  (JSON polja) i 404 (`noindex`, bez canonical-a).
+
+`aboutPrinciples` u `lib/site.ts` je izvor za „Kako radimo” sekciju na `/o-nama`
+i u `/o-nama.md`; `galleryItems`, `faqs`, `services` i `processSteps` pune i
+JSON-LD i Markdown iz istih nizova.
 
 Ručno posle izmene rute ili teksta:
 
@@ -159,5 +182,6 @@ vraćaju 200.
       `docs/aeo.md` i `docs/seo.md`, pa dodati polja u JSON-LD.
 - [ ] Ako hosting uvede logove, pratiti posete AI crawlera i po potrebi ažurirati
       listu u `app/robots.ts`.
-- [ ] Link rel `describedby` ka `/llms.txt` (HTTP `Link` header ili `<link>`) nije
-      dodat; `llms.txt` je dostupan na standardnoj putanji.
+- [x] `/llms.txt`, `/llms-full.txt` i `.md` rute su javno dostupni preko
+      `text/markdown` odgovora; `Link: rel="describedby"` nije dodat jer je
+      `/llms.txt` standardna putanja.

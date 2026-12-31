@@ -12,11 +12,15 @@ the `aeo` skill (`.agents/skills/aeo/SKILL.md`) and the `seo` skill
 ## Non-negotiables
 
 - **Facts come from `lib/site.ts`.** `siteConfig`, `services`, `processSteps`,
-  `timeframes`, `faqs`, and `galleryItems` are the only sources. Do not invent
-  prices, hours, reviews, ratings, founder facts, or extra FAQs.
-- **Page metadata uses `pageMetadata`** from `lib/seo.ts`: canonical, page-specific
-  `openGraph`/`twitter` title, description, url, and `rel="alternate" type="text/markdown"`.
-  The share image stays the file-based `app/opengraph-image.tsx` / `app/twitter-image.tsx`.
+  `processDeliverables`, `aboutPrinciples`, `timeframes`, `faqs`, and
+  `galleryItems` are the only sources. Do not invent prices, hours, reviews,
+  ratings, founder facts, or extra FAQs.
+- **Page metadata uses `pageMetadata`** from `lib/seo.ts`: `robots: index, follow`,
+  canonical, page-specific `openGraph`/`twitter` title, description, url, shared
+  card images (`/opengraph-image`, `/twitter-image` with 1200×630 and alt),
+  and `rel="alternate" type="text/markdown"`. Keep the share card files
+  `app/opengraph-image.tsx` / `app/twitter-image.tsx`. Do not set global `robots`
+  in `app/layout.tsx` (Next injects 404 `noindex`).
 - **JSON-LD is page-visible.** `app/layout.tsx` renders one `@graph` with
   `LocalBusiness` (`#business`) and `WebSite` (`#website`). Each page adds its own
   node from `lib/schema.ts` via `components/json-ld.tsx`: `WebPage`, `CollectionPage`
@@ -41,9 +45,10 @@ the `aeo` skill (`.agents/skills/aeo/SKILL.md`) and the `seo` skill
 
 ## Verify before declaring done
 
-- `npm run verify` passes. The gate checks page-specific OG/Twitter tags, canonical,
-  JSON-LD required types and consistency, `llms.txt`, `llms-full.txt`, `.md`
-  endpoints, markdown alternate links, robots AI rules, sitemap priorities, share
-  images, and 404.
+- `npm run verify` passes. The gate checks page-specific OG/Twitter tags and share
+  image fetch, `robots` meta, alt text, canonical, JSON-LD required top-level
+  types/counts and page consistency, markdown alternate links, `llms.txt`,
+  `llms-full.txt`, `.md` endpoints, robots AI rules, sitemap, manifest fields,
+  and 404 (`noindex`, no canonical).
 - For changed routes, read the rendered `<head>` and one markdown endpoint by hand
   (commands in the `aeo` skill). The gate proves presence, not wording quality.

@@ -6,8 +6,11 @@ description: "SEO for Mia handmade (Next.js App Router): audit or implement meta
 # SEO — Mia handmade
 
 Policy and facts are in `docs/seo.md`; the always-on rules for these files are in
-`.github/instructions/seo.instructions.md`. Read `docs/seo.md` first — it names every
-route, its target queries, canonical path, and the JSON-LD graph.
+`.github/instructions/seo.instructions.md`. AEO/GEO layer (page JSON-LD, `llms.txt`,
+Markdown endpoints, AI crawler rules) is in `docs/aeo.md`, the `aeo` skill, and
+`.github/instructions/aeo.instructions.md`. Read `docs/seo.md` and `docs/aeo.md`
+first — they name every route, its target queries, canonical path, JSON-LD graph,
+and machine-readable endpoints.
 
 ## When to use
 
@@ -19,8 +22,8 @@ route, its target queries, canonical path, and the JSON-LD graph.
 ## Workflow
 
 1. **Ground yourself.** Read `docs/seo.md` §2 (URL map) and §3 (metadata policy),
-   then `lib/site.ts` (`siteConfig`, `services`, `faqs`). Facts never come from
-   the page text if they exist in `siteConfig`.
+   `docs/aeo.md` §2–§4, then `lib/site.ts` (`siteConfig`, `services`, `faqs`).
+   Facts never come from the page text if they exist in `siteConfig`.
 2. **Inventory the routes.** `find app -name page.tsx` must match the table in
    `docs/seo.md` §2 exactly and `app/sitemap.ts` exactly. Report any mismatch
    before editing.
@@ -28,20 +31,26 @@ route, its target queries, canonical path, and the JSON-LD graph.
 
    | Check | Pass condition |
    | --- | --- |
-   | `title` | unique, ≤60 chars, Serbian, no brand suffix |
+   | `title` | unique, ≤60 chars as helper input, Serbian, no brand suffix; helper adds ` | Mia handmade` via `fullPageTitle` and absolute title |
    | `description` | 120–160 chars, concrete, mentions the offer |
+   | robots | page `robots: index, follow`; no global `robots` in layout (Next 404 adds `noindex`) |
    | canonical | `alternates.canonical` equals the route path; never inherits `/` |
+   | OG/Twitter | page-specific `og:title`/`og:description`/`og:url`, `twitter:title`/`twitter:description`, shared `/opengraph-image` + `/twitter-image` card with 1200×630 and alt |
    | one `h1` | from `PageHero` (or the home hero); `h2`/`h3` in order, no skipped level |
-   | `alt` | every `next/image` has a factual Serbian `alt`; decorative SVGs are `aria-hidden` |
+   | `alt` | every `next/image` has a factual Serbian `alt`, even if hidden/decorative; decorative SVGs are `aria-hidden` |
    | internal links | at least one link toward `/kontakt`; descriptive anchor text; `next/link` |
-   | JSON-LD | only data that is on the page; escaped `<` |
+   | JSON-LD | global `LocalBusiness`/`WebSite` plus the route node from `docs/aeo.md` §2; only data on the page; escaped `<` |
+   | markdown | page has a `.md` endpoint and `rel="alternate" type="text/markdown"` |
    | sitemap | route listed with the priority from `docs/seo.md` |
-   | robots | indexable unless `docs/seo.md` §5 lists it as excluded |
+   | robots.txt | `*` and documented AI crawlers allowed per `docs/aeo.md` §5; sitemap and host |
 
-4. **Fix in one pass.** Metadata goes in the page's `metadata` export; shared
-   facts in `lib/site.ts`; route list in `app/sitemap.ts`. Don't add a second
-   source of truth, and don't invent prices, hours, reviews, or founder facts
-   (`docs/content-todo.md` lists what is still unconfirmed).
+4. **Fix in one pass.** Each page exports
+   `metadata = pageMetadata({ path, title, description })` from `lib/seo.ts` and
+   renders its graph from `lib/schema.ts`; shared facts live in `lib/site.ts`;
+   route list lives in `app/sitemap.ts`; Markdown builders live in
+   `lib/markdown.ts`. Don't add a second source of truth, and don't invent prices,
+   hours, reviews, or founder facts (`docs/content-todo.md` lists what is still
+   unconfirmed).
 5. **Verify live** (see below) and re-run the route inventory check.
 6. **Update `docs/seo.md`** if a route, target query, canonical path, or JSON-LD
    shape changed.
@@ -49,8 +58,10 @@ route, its target queries, canonical path, and the JSON-LD graph.
 ## Verification commands
 
 Run the gate first — it builds, serves on a free port, and checks every static
-route's title/description/canonical/h1/lang/OG/JSON-LD plus sitemap parity,
-robots, share images, and 404:
+route's title/description/robots/canonical/h1/headings/alt/lang/OG/Twitter/share
+image fetch/JSON-LD/markdown alternate, sitemap parity and priorities, AI crawler
+rules, `llms.txt`, Markdown endpoints, manifest fields, share images, and 404
+(`noindex`, no canonical):
 
 ```bash
 npm run verify
@@ -84,17 +95,15 @@ file.
 
 ## Rules of thumb
 
-- Canonical is per-route and path-relative. A page without `alternates` inherits
-  `canonical: "/"` from `layout.tsx` — treat that as a bug.
-- The home page intentionally has no `metadata` export: it inherits the layout
-  title/description. Give it its own only when its message needs to differ.
+- Canonical is per-route. Every page, including home, exports its own metadata
+  through `pageMetadata`; a missing canonical is a bug.
 - `sitemap.ts` order is by priority, not by filesystem; keep the table in
   `docs/seo.md` as the reference.
 - Target queries live in `docs/seo.md` §2. Write copy for people facing the
   business (termin, rok, mere, tkanina, cena), not for crawlers; a keyword only
   appears in a heading if it reads like a real sentence.
-- Don't add `hreflang`, extra locales, breadcrumb JSON-LD, or `FAQPage` on pages
-  that don't render the FAQ.
+- Don't add `hreflang`, extra locales, breadcrumb JSON-LD, `SearchAction`, or
+  `FAQPage` on pages that don't render the full FAQ.
 - Route slugs are ASCII, hyphenated, and diacritic-free; changing a slug is a
   breaking SEO change — flag it and update `sitemap.ts`, internal links, JSON-LD
   `makesOffer` anchors, and `docs/seo.md` together.

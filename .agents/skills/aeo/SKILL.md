@@ -22,7 +22,8 @@ Policy and facts are in `docs/aeo.md` and `docs/seo.md`; the always-on rules are
 
 1. **Ground yourself.** Read `docs/aeo.md`, `docs/seo.md` §2–§5, and the relevant
    data in `lib/site.ts`. Facts come from `siteConfig`, `services`, `processSteps`,
-   `timeframes`, `faqs`, and `galleryItems`; never hardcode or invent them.
+   `processDeliverables`, `aboutPrinciples`, `timeframes`, `faqs`, and
+   `galleryItems`; never hardcode or invent them.
 2. **Inventory the routes.** `find app -name page.tsx` must match `docs/seo.md` §2
    and `app/sitemap.ts`. Every static route needs metadata, a matching markdown
    endpoint, and a page-level JSON-LD node.
@@ -30,22 +31,23 @@ Policy and facts are in `docs/aeo.md` and `docs/seo.md`; the always-on rules are
 
    | Check | Pass condition |
    | --- | --- |
-   | metadata | built with `pageMetadata` from `lib/seo.ts`: canonical, page-specific OG/Twitter title, description, url, markdown alternate |
-   | JSON-LD | global `#business` + `#website` plus the route's expected page type; facts match visible content; no invented fields |
-   | markdown | `/llms.txt`, `/llms-full.txt`, and the page's `.md` include the same facts as the page |
+   | metadata | built with `pageMetadata` from `lib/seo.ts`: `robots: index, follow`, canonical, page-specific OG/Twitter title, description, url, shared card image, markdown alternate |
+   | JSON-LD | global `#business` + `#website` plus the route's expected page type/count; facts match visible content; no invented fields |
+   | markdown | `/llms.txt`, `/llms-full.txt`, and the page's `.md` include the same facts as the page (`aboutPrinciples` for `/o-nama`) |
    | SSR content | primary copy, FAQ answers, services, process steps, and gallery items are in the server HTML, not fetched client-side |
-   | headings & alt | one `h1`, ordered `h2`/`h3`, factual Serbian `alt` and image descriptions |
-   | robots | `app/robots.ts` allows `*` and the documented AI crawlers, with sitemap and host |
-   | verify gate | `scripts/verify.mjs` checks the route, markdown endpoint, JSON-LD type, OG/Twitter page tags, and robots rules |
+   | headings & alt | one `h1`, ordered `h2`/`h3`, factual Serbian `alt` on every `<img>` and image descriptions |
+   | robots | `app/robots.ts` allows `*` and the documented AI crawlers, with sitemap and host; 404 is `noindex` with no canonical |
+   | verify gate | `scripts/verify.mjs` checks the route, markdown endpoint, JSON-LD type/count, OG/Twitter page tags and share image, alt text, manifest, and robots rules |
 
 4. **Update the source, not the copies.** Business facts live in `lib/site.ts`.
    Page metadata calls `pageMetadata`. JSON-LD builders live in `lib/schema.ts`.
    Markdown builders live in `lib/markdown.ts`; route handlers only call them.
    `llms.txt` is built from the route list and the same builders.
 5. **Verify live.** Run `npm run verify`. It builds, serves on a free port, and
-   checks every route's head, canonical, OG/Twitter tags, JSON-LD types, markdown
-   alternates, `llms.txt`, `llms-full.txt`, `.md` endpoints, robots agents,
-   sitemap priorities, share images, and 404.
+   checks every route's head, robots, canonical, OG/Twitter tags and share image,
+   image alt, JSON-LD types/counts and page consistency, markdown alternates,
+   `llms.txt`, `llms-full.txt`, `.md` endpoints, manifest fields, robots agents,
+   sitemap priorities, and 404 (`noindex`, no canonical).
 6. **Read the rendered head once by hand** for changed routes (the gate proves
    presence, not wording):
    ```bash

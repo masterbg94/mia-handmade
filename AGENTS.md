@@ -70,6 +70,12 @@ Always-on rules for this repo, applied automatically to matching files by `.gith
 - `.github/instructions/seo.instructions.md` — rules auto-applied to `app/**` files.
 - Skill `.agents/skills/seo/SKILL.md` — use it when adding/renaming a route, changing copy, or when an SEO audit/fix/optimization is asked for.
 
+### AEO / GEO
+
+- `docs/aeo.md` — per-route JSON-LD graph, `llms.txt` / Markdown endpoints, AI crawler policy, answer-ready content rules.
+- `.github/instructions/aeo.instructions.md` — rules auto-applied to `app/**`, `components/**`, `lib/**`, `scripts/verify.mjs`, and `docs/aeo.md`.
+- Skill `.agents/skills/aeo/SKILL.md` — use it when adding/changing a route, copy, JSON-LD, or when an AEO/GEO or AI-search visibility audit is asked for.
+
 ### Other docs
 
 - `PRODUCT.md` — product context and users; `docs/content-todo.md` — facts still awaiting owner confirmation (never fill them with invented text); `docs/design-plan.md` — design change history.

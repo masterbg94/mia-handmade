@@ -26,6 +26,8 @@ the `aeo` skill (`.agents/skills/aeo/SKILL.md`) and the `seo` skill
   node from `lib/schema.ts` via `components/json-ld.tsx`: `WebPage`, `CollectionPage`
   + `Service`, `CollectionPage` + `ImageGallery`, `WebPage` + `HowTo`, `AboutPage`,
   `FAQPage`, or `ContactPage`. Never duplicate `LocalBusiness` or the page node.
+  `LocalBusiness.logo` is the raster `/icon-512.png`, and `image` uses existing
+  `galleryItems` photos (placeholders until replaced per `docs/content-todo.md`).
   Keep the `<` → `\u003c` serialization escape.
 - **Markdown endpoints are generated, not handwritten.** `lib/markdown.ts` builds
   `/index.md`, `/usluge.md`, `/galerija.md`, `/proces.md`, `/o-nama.md`, `/faq.md`,
@@ -46,9 +48,10 @@ the `aeo` skill (`.agents/skills/aeo/SKILL.md`) and the `seo` skill
 ## Verify before declaring done
 
 - `npm run verify` passes. The gate checks page-specific OG/Twitter tags and share
-  image fetch, `robots` meta, alt text, canonical, JSON-LD required top-level
-  types/counts and page consistency, markdown alternate links, `llms.txt`,
-  `llms-full.txt`, `.md` endpoints, robots AI rules, sitemap, manifest fields,
-  and 404 (`noindex`, no canonical).
+  image fetch, `robots` meta, alt text, local image files, canonical, JSON-LD
+  required top-level types/counts and page consistency (including rendered
+  gallery `<img>` paths/alts), markdown alternate links, `llms.txt`,
+  `llms-full.txt`, `.md` endpoints, robots AI rules, sitemap, manifest fields
+  and PNG icons, and 404 (`noindex`, no canonical).
 - For changed routes, read the rendered `<head>` and one markdown endpoint by hand
   (commands in the `aeo` skill). The gate proves presence, not wording quality.

@@ -100,8 +100,10 @@ Detaljna mapa čvorova i pravila je u `docs/aeo.md` §2. Ukratko:
 
 - `app/layout.tsx` renderuje jedan `@graph` na svakoj stranici:
   - `LocalBusiness` (`@id: https://miahandmade.rs/#business`) — naziv, pravni
-    naziv, slogan, opis, URL, telefon (`phoneIntl`), email, `logo` (`/icon.svg`),
-    `image` (prve tri stvarne fotografije iz `galleryItems`), `sameAs` (Instagram),
+    naziv, slogan, opis, URL, telefon (`phoneIntl`), email, `logo`
+    (`/icon-512.png`, raster PNG), `image` (prve tri stavke iz `galleryItems`,
+    trenutno placeholderi — zamenom fajlova/redosleda se ažurira automatski),
+    `sameAs` (Instagram),
     adresa (`streetAddress`, `postalCode`, `addressLocality`, `addressCountry`),
     geo koordinate, `areaServed: RS`, `hasMap`, `contactPoint`, `makesOffer` za
     svaku uslugu sa stabilnim anchor URL-om. Nema `priceRange` (cena nije
@@ -131,7 +133,8 @@ Detaljna mapa čvorova i pravila je u `docs/aeo.md` §2. Ukratko:
   (lista i odluka u `docs/aeo.md` §5), plus `sitemap` i `host` iz `siteConfig.url`.
 - `app/llms.txt/route.ts`, `app/llms-full.txt/route.ts` i `app/*.md/route.ts` —
   Markdown sadržaj iz `lib/markdown.ts`; nisu stranice i ne idu u sitemap.
-- `app/manifest.ts` — Web App Manifest sa nazivom, opisom, jezikom i `icon.svg`.
+- `app/manifest.ts` — Web App Manifest sa nazivom, opisom, jezikom i ikonicama
+  `/icon.svg`, `/icon-192.png`, `/icon-512.png`.
 - Nema `noindex` stranica u produkciji. Ako neka ruta mora biti van indeksa,
   upisuje se ovde sa razlogom i datumom.
 
@@ -141,7 +144,9 @@ Detaljna mapa čvorova i pravila je u `docs/aeo.md` §2. Ukratko:
   njih `h3`. Nivo se ne preskače zbog stila — stil dolazi iz klasa.
 - `alt` tekstovi su činjenični opisi fotografije na srpskom („Detalj leđa
   venčanice sa čipkom i perlicama”), ne lista ključnih reči. Isti opis ulazi u
-  JSON-LD `ImageObject.description` i Markdown.
+  JSON-LD `ImageObject.description` i Markdown. Sve trenutne fotografije su
+  placeholderi; kada ih vlasnik zameni, `title`/`alt`/`imageAlt` moraju opisivati
+  nove kadrove (`docs/content-todo.md`).
 - Interni linkovi su opisni (`next/link`), povezuju `/usluge ↔ /kontakt ↔ /faq` i
   sa `/galerija` ka `/kontakt`. Ne ostavljati „klikni ovde”.
 - Primarni sadržaj je u server-renderovanom HTML-u; klijentske komponente
@@ -169,7 +174,9 @@ Detaljna mapa čvorova i pravila je u `docs/aeo.md` §2. Ukratko:
 - [x] Početna ima sopstveni `metadata` export (naslov i opis iz `siteConfig`).
 - [x] `Service` JSON-LD je dodat na `/usluge`; `LocalBusiness.makesOffer` ostaje
       na svakoj stranici kao pregled ponude.
-- [ ] Slike: proveriti dimenzije i `sizes` da CLS ostane 0 na `/galerija` i
-      početnoj.
+- [x] Slike: svi `next/image` prikazi koriste `fill` u okviru sa fiksnim
+      `aspect-*` odnosom i `sizes`; dimenzije 35 galerijskih fajlova odgovaraju
+      `size` vrednostima. Ponoviti proveru dimenzija i kropova posle zamene
+      placeholder fotografija (`docs/content-todo.md`).
 - [ ] Ako se `/galerija` deli kao zasebna landing stranica, dodati OG karticu po
       kategoriji (nije prioritet).

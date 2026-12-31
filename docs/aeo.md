@@ -28,9 +28,11 @@ dodaje dok se ne potvrdi radno vreme („Termini po dogovoru”).
 `app/layout.tsx` na svakoj stranici dodaje jedan `@graph`:
 
 - `LocalBusiness` (`@id: https://miahandmade.rs/#business`) — naziv, pravni naziv,
-  opis, URL, telefon, email, `logo`, `image` (stvarne fotografije radova),
-  `sameAs` (Instagram), adresa, geo koordinate, `areaServed`, `hasMap`,
-  `contactPoint`, `makesOffer` za četiri usluge sa stabilnim anchor URL-ovima.
+  opis, URL, telefon, email, `logo` (`/icon-512.png`, raster PNG), `image` (prve
+  tri stavke iz `galleryItems`; trenutno placeholderi, zamenom fajlova ili
+  redosleda se ažurira automatski), `sameAs` (Instagram), adresa, geo koordinate,
+  `areaServed`, `hasMap`, `contactPoint`, `makesOffer` za četiri usluge sa
+  stabilnim anchor URL-ovima.
 - `WebSite` (`@id: https://miahandmade.rs/#website`) — URL, naziv, opis, jezik,
   `publisher` na `#business`.
 
@@ -41,7 +43,7 @@ Svaka stranica dodaje svoj čvor preko `components/json-ld.tsx` i
 | --- | --- | --- |
 | `/` | `WebPage` | `mainEntity` na `#business` |
 | `/usluge` | `CollectionPage` | `ItemList` usluga + četiri `Service` (`/usluge#<slug>`) |
-| `/galerija` | `CollectionPage` | `ImageGallery` sa 35 `ImageObject` iz `galleryItems` |
+| `/galerija` | `CollectionPage` | `ImageGallery` sa 35 `ImageObject` iz `galleryItems` (trenutno placeholder fotografije) |
 | `/proces` | `WebPage` | `HowTo` (`#howto`) sa pet `HowToStep` iz `processSteps` |
 | `/o-nama` | `AboutPage` | `mainEntity` na `#business` |
 | `/faq` | `FAQPage` | svih 10 `Question`/`Answer` iz `faqs` |
@@ -142,9 +144,11 @@ treniranja, menja se lista u `app/robots.ts`, ovaj odeljak i provera u
 
 - svaku rutu: naslov, opis, `robots` (`index, follow`), canonical, jedan `h1`,
   `lang`, page-specific `og:*`/`twitter:*` sa dimenzijama i alt tekstom,
-  manifest link, `alt` na svakoj `<img>`, JSON-LD parse + tačne top-level
-  tipove/brojeve + usklađenost sa HTML-om, i da svaka slika deljenja vraća
-  `image/png`;
+  manifest link, `alt` na svakoj `<img>`, postojanje i veličinu svakog
+  referenciranog lokalnog fajla, `LocalBusiness` logo (raster) i `image`,
+  JSON-LD parse + tačne top-level tipove/brojeve + usklađenost sa HTML-om (za
+  `/galerija` `ImageGallery` se poklapa sa renderovanim `<img>` `src`/`alt`), i
+  da svaka slika deljenja vraća `image/png`;
 - `sitemap.xml`: XML content-type, parnost sa rutama, prioritete i `changefreq`
   iz `docs/seo.md`;
 - `robots.txt`: `Sitemap`, `Host`, `*` grupa i `Allow: /` za dokumentovane AI
@@ -152,8 +156,9 @@ treniranja, menja se lista u `app/robots.ts`, ovaj odeljak i provera u
 - `/llms.txt`, `/llms-full.txt` i sve `.md` rute: status, `text/markdown`,
   sadržaj, H1/blockquote/Base URL/linkove;
 - `<link rel="alternate" type="text/markdown">` na svakoj stranici;
-- `/opengraph-image`, `/twitter-image`, `/icon.svg`, `/manifest.webmanifest`
-  (JSON polja) i 404 (`noindex`, bez canonical-a).
+- `/opengraph-image`, `/twitter-image`, `/icon.svg`, `/icon-192.png`,
+  `/icon-512.png`, `/manifest.webmanifest` (JSON polja + ikonice) i 404
+  (`noindex`, bez canonical-a).
 
 `aboutPrinciples` u `lib/site.ts` je izvor za „Kako radimo” sekciju na `/o-nama`
 i u `/o-nama.md`; `galleryItems`, `faqs`, `services` i `processSteps` pune i
@@ -180,6 +185,10 @@ vraćaju 200.
       automatski menja metadata, JSON-LD i Markdown.
 - [ ] Kada vlasnik potvrdi cene, radno vreme ili recenzije, prvo dopuniti
       `docs/aeo.md` i `docs/seo.md`, pa dodati polja u JSON-LD.
+- [ ] Zameniti placeholder fotografije pravim (`docs/content-todo.md`); tada
+      `alt`/`title`/`imageAlt` u `lib/site.ts` i `app/o-nama/page.tsx` moraju
+      opisivati nove kadrove. JSON-LD, Markdown i `llms.txt` se ažuriraju
+      automatski kada putanje ostanu iste.
 - [ ] Ako hosting uvede logove, pratiti posete AI crawlera i po potrebi ažurirati
       listu u `app/robots.ts`.
 - [x] `/llms.txt`, `/llms-full.txt` i `.md` rute su javno dostupni preko

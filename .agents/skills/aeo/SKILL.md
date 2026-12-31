@@ -74,3 +74,8 @@ Policy and facts are in `docs/aeo.md` and `docs/seo.md`; the always-on rules are
   in `docs/aeo.md`. Do not add `noindex` to indexable routes.
 - Markdown pages mirror facts, not layout; if page copy changes a fact, change
   `lib/site.ts` and the markdown builder follows.
+- `LocalBusiness.logo` stays a raster PNG (`/icon-512.png`); manifest carries
+  `/icon.svg`, `/icon-192.png`, `/icon-512.png`. Photos are placeholders until
+  replaced (`docs/content-todo.md`); swap files or update `lib/site.ts` and
+  `founderMedia`, then run `npm run verify` — it checks files exist, alt text,
+  and that `ImageGallery` JSON-LD matches rendered `<img>` elements.

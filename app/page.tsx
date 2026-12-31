@@ -41,6 +41,8 @@ const featuredCols = [
   "md:col-span-4",
 ]
 
+const heroWork = featuredWorks[0] ?? galleryItems[0]
+
 const title = "Atelje za šivenje i krojenje po meri"
 const description = siteConfig.description
 
@@ -105,8 +107,8 @@ export default function HomePage() {
               </span>
               <div className="relative aspect-[4/5] overflow-hidden bg-stone">
                 <Image
-                  src="/images/instagram/vencanica-kolonada.jpg"
-                  alt="Mlada u ručno šivenoj venčanici ispod kolonade"
+                  src={heroWork.image}
+                  alt={heroWork.alt}
                   fill
                   preload
                   loading="eager"

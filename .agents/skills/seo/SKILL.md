@@ -37,7 +37,7 @@ and machine-readable endpoints.
    | canonical | `alternates.canonical` equals the route path; never inherits `/` |
    | OG/Twitter | page-specific `og:title`/`og:description`/`og:url`, `twitter:title`/`twitter:description`, shared `/opengraph-image` + `/twitter-image` card with 1200×630 and alt |
    | one `h1` | from `PageHero` (or the home hero); `h2`/`h3` in order, no skipped level |
-   | `alt` | every `next/image` has a factual Serbian `alt`, even if hidden/decorative; decorative SVGs are `aria-hidden` |
+   | `alt` | every `next/image` has a factual Serbian `alt`, even if hidden/decorative; decorative SVGs are `aria-hidden`; current photos are placeholders until replaced (`docs/content-todo.md`) |
    | internal links | at least one link toward `/kontakt`; descriptive anchor text; `next/link` |
    | JSON-LD | global `LocalBusiness`/`WebSite` plus the route node from `docs/aeo.md` §2; only data on the page; escaped `<` |
    | markdown | page has a `.md` endpoint and `rel="alternate" type="text/markdown"` |
@@ -58,10 +58,11 @@ and machine-readable endpoints.
 ## Verification commands
 
 Run the gate first — it builds, serves on a free port, and checks every static
-route's title/description/robots/canonical/h1/headings/alt/lang/OG/Twitter/share
-image fetch/JSON-LD/markdown alternate, sitemap parity and priorities, AI crawler
-rules, `llms.txt`, Markdown endpoints, manifest fields, share images, and 404
-(`noindex`, no canonical):
+route's title/description/robots/canonical/h1/headings/alt/local asset files/lang/
+OG/Twitter/share image fetch/JSON-LD/markdown alternate, sitemap parity and
+priorities, AI crawler rules, `llms.txt`, Markdown endpoints, manifest fields and
+PNG icons, `LocalBusiness` logo/image, share images, and 404 (`noindex`, no
+canonical):
 
 ```bash
 npm run verify
@@ -107,3 +108,9 @@ file.
 - Route slugs are ASCII, hyphenated, and diacritic-free; changing a slug is a
   breaking SEO change — flag it and update `sitemap.ts`, internal links, JSON-LD
   `makesOffer` anchors, and `docs/seo.md` together.
+- Photos and `alt` are placeholders until the owner replaces them. Replacement
+  checklist is in `docs/content-todo.md`: keep paths/formats or update
+  `galleryItems`/`services`/`processSteps` in `lib/site.ts`, `founderMedia` in
+  `app/o-nama/page.tsx`, and `featuredIds` in `app/page.tsx`; JSON-LD, Markdown
+  and `llms.txt` follow automatically. Keep the hero on `preload` +
+  `fetchPriority` (Next 16 deprecates `priority`).

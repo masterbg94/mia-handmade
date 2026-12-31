@@ -11,7 +11,7 @@ Sve centralne informacije nalaze se u `lib/site.ts` (`siteConfig`).
 | Telefon / WhatsApp | `064 122 0286` / `+381 64 122 0286` | Potvrditi da je broj tačan i da je na njega vezan WhatsApp. |
 | Viber | Nije prikazan na sajtu | Ako isti broj prima Viber poruke, potvrditi i dodati `viberHref` u `siteConfig` i Viber red u kontakt listu. |
 | Email | `dmilinkovic9@gmail.com` | Potvrditi email adresu. |
-| Adresa i grad | `Krnjesevacka 27, 11277 Ugrinovci` | Potvrditi ulicu, broj, grad i poštanski broj. Proveriti i JSON-LD (`app/layout.tsx`). |
+| Adresa i grad | `Krnjesevacka 27, 11277 Ugrinovci` | Potvrditi ulicu, broj, grad i poštanski broj. Proveriti i JSON-LD (`lib/schema.ts`). |
 | Radno vreme | „Termini po dogovoru” | Potvrditi da se radi isključivo po zakazivanju ili uneti dan i sate. |
 | Instagram | `@miaa_handmade` (`siteConfig.instagramUrl`) | Link je u footeru, na `/kontakt`, u mobilnom meniju i JSON-LD `sameAs`. Potvrditi da je profil pravi vlasnik. |
 | Društvene mreže | Samo Instagram je predviđen | Facebook, TikTok, Pinterest — po potrebi dodati u `siteConfig` i footer/kontakt. |
@@ -23,9 +23,10 @@ Sve centralne informacije nalaze se u `lib/site.ts` (`siteConfig`).
 
 ### Fotografije
 
-Trideset pet fotografija radova je preuzeto sa Instagram profila `@miaa_handmade` (originali, optimizovani na max 1440px) i nalazi se u `public/images/instagram/`: devet osnovnih (`vencanica-kolonada.jpg`, `vencanica-sirena.jpg`, `svecana-zuta.jpg`, `svecana-crna.jpg`, `svecana-roze.jpg`, `svecana-ljubicasta.jpg`, `svecana-zelena.jpg`, `svecana-sekven.jpg`, `muski-smoking.jpg`) i 26 dodatih za galeriju. Koriste se na hero-u, u uslugama, izdvojenim radovima i galeriji. Stare stock slike radova su uklonjene.
+Sve trenutne fotografije su uzorci / placeholderi za raspored i nisu konačne autorske fotografije ateljea. Ukupno ih je 41 fajl:
 
-Još su ilustrativne i treba ih zameniti autorskim fotografijama ateljea:
+- 35 u `public/images/instagram/` — sve stavke `galleryItems` (`lib/site.ts`): galerija, hero i izdvojeni radovi na `/`, prve tri ulaze i u `LocalBusiness.image`, sve ulaze u `ImageGallery` JSON-LD i Markdown. Neke od njih koriste i `services` (venčanica i smoking).
+- 6 u `public/images/` — četiri koraka procesa i dve pomoćne fotografije:
 
 | Fajl | Gde se koristi | Predlog prave fotografije |
 | --- | --- | --- |
@@ -43,10 +44,15 @@ Još su ilustrativne i treba ih zameniti autorskim fotografijama ateljea:
 4. Pravi „pre i posle” samo kao isti komad na istoj osobi/lutki, iz istog ugla, iste visine (stativ) i istog svetla.
 5. Jedan isti minimalni ton obrade za svih 10–12 objavljenih fotografija.
 
-Posle zamene preostalih fotografija:
-- ažurirati `alt` tekstove u `lib/site.ts` i `app/o-nama/page.tsx`;
-- ponovo proveriti da nijedna slika nije iskorišćena dva puta na istoj stranici;
-- `app/opengraph-image.tsx` i `app/twitter-image.tsx` generišu karticu bez fotografije; po želji dodati autorsku fotografiju.
+**Kada dodaš prave fotografije:**
+1. Zameni fajlove u `public/` (JPEG/WebP, najviše ~1600px, bez EXIF/GPS podataka). Zadrži odnos strana koji odgovara `size`: `portrait` 3:4, `square` 1:1, `landscape` 4:3; ako se odnos menja, promeni `size` u `galleryItems` i proveri krop (`object-position`).
+2. Ako menjaš naziv fajla, `id`, kategoriju ili broj radova, ažuriraj `galleryItems`, `services` i `processSteps` u `lib/site.ts`, `founderMedia` u `app/o-nama/page.tsx` i `featuredIds` u `app/page.tsx`. Hero čita prvu stavku `featuredWorks`. Ako broj radova više nije 35, uskladi `docs/seo.md`, `docs/aeo.md` i prag u `scripts/verify.mjs`.
+3. Ažuriraj `title`, `alt`, `imageAlt` i `caption` da opisuju novu fotografiju — bez izmišljenih detalja i bez nabacivanja ključnih reči. Prve tri stavke `galleryItems` idu u `LocalBusiness.image`, pa redosled biraj namerno.
+4. Za usluge koje sada koriste skicu (`prepravke-i-sirenje`, `kostimi-i-uniforme`), dodaj `image` i `imageAlt` u `services`; slika tada zamenjuje skicu.
+5. `app/opengraph-image.tsx` i `app/twitter-image.tsx` generišu tekstualnu karticu bez fotografije; po želji dodaj autorsku fotografiju u `app/og-card.tsx`.
+6. Pokreni `npm run verify`: pada ako neki referencirani lokalni fajl ne postoji ili je prazan, ako `<img>` nema `alt` i ako se `ImageGallery` JSON-LD ne poklapa sa renderovanim `<img>` elementima.
+
+Posle zamene proveri i da nijedna fotografija nije iskorišćena dva puta na istoj stranici (vizuelno; responsive prikazi procesa su namerno duplirani u DOM-u).
 
 ### Osnivačica i priča (`/o-nama`)
 - Potvrditi citat „Dobra odeća se ne primećuje prvo. Prvo se primeti kako se u njoj osećate.”
@@ -64,7 +70,7 @@ Posle zamene preostalih fotografija:
 ## 3. Brend i vizuelni identitet
 
 - **Pravac:** „Kreda i sukno” je primenjen kroz `app/globals.css`, `DESIGN.md` i `.impeccable/design.json`.
-- **Logo:** trenutno je monogram `M` u krugu (`components/logo.tsx`, `app/icon.svg`). Zameniti pravim logom u svetloj (`chalk`) i tamnoj/zelena varijanti ako postoji.
+- **Logo:** trenutno je monogram `M` u krugu (`components/logo.tsx`, `app/icon.svg`). `public/icon-192.png` i `public/icon-512.png` su generisani iz `app/icon.svg` za manifest i JSON-LD `logo`; ako se menja logo, zameni SVG i regeneriši PNG ikonice (razmera 1:1). Zameniti pravim logom u svetloj (`chalk`) i tamnoj/zelena varijanti ako postoji.
 - **Tipografija:** Bricolage Grotesque (naslovi), Hanken Grotesk (telo), Spline Sans Mono (samo pravi brojevi/rokovi). Sve ima `latin-ext`.
 - **Boje:** `chalk`, `porcelain`, `stone`, `graphite`, `muted`, `baize`, `baize-deep`, `brass`, `line`, `line-control`, `error`. Bordo/burgundy i velike crvene površine više nisu deo brenda.
 
@@ -87,8 +93,9 @@ Posle zamene preostalih fotografija:
 - [ ] Adresa, grad, radno vreme, telefon/WhatsApp i eventualno Viber potvrđeni
 - [ ] Prava domena uneta u `siteConfig.url`
 - [x] Instagram link dodat (footer, `/kontakt`, mobilni meni, JSON-LD)
-- [ ] Autorske fotografije zamenile preostale ilustrativne slike (proces, `/o-nama`)
-- [x] Alt tekstovi ažurirani za nove fotografije
+- [ ] Prave autorske fotografije zamenile sve placeholder fotografije (galerija, usluge, proces, `/o-nama`, hero)
+- [ ] `alt`, `title` i `caption` tekstovi ažurirani za prave fotografije
+- [ ] PNG ikonice (`icon-192.png`, `icon-512.png`) regenerisane ako se menja logo
 - [x] Napomene o ilustrativnim fotografijama uklonjene sa `/` i `/galerija`
 - [ ] Ime, biografija i portret osnivačice dodati na `/o-nama`
 - [ ] Cene, rokovi i FAQ potvrđeni

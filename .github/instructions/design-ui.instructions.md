@@ -35,7 +35,7 @@ Tokens live in `@theme inline` in `app/globals.css`, so use the generated Tailwi
 - `rounded-lg`, `rounded-xl`, `rounded-2xl`, `rounded-3xl`, `rounded-md`, `rounded-[2.25rem]` or pill buttons. Radius comes from `.btn`, `.input`, `.card-surface` (2px). `rounded-full` is allowed only for circular icon-only controls (WhatsApp float, icon disc) — never on text buttons, cards, or images.
 - `shadow-*` on cards or sections. Flat by default: separation comes from the Chalk/Stone/Graphite/Baize bands plus 1px `line`. Shadows are allowed only on layers that float above the page (lightbox, fixed WhatsApp button).
 - Gradients, glass, backdrop blur, neon glows, decorative italics, `font-light`/`font-thin` (300 is not loaded — the declaration is dead).
-- Text over photographs, gradient scrims on images, decorative `01 / 02 / 03` numbering (numbers are reserved for real timeframes and measurements).
+- Text over photographs or gradient scrims on images, except the home hero's full-height photograph with the flat 78% `baize` veil and `chalk` text. Never use a gradient scrim. Decorative `01 / 02 / 03` numbering (numbers are reserved for real timeframes and measurements).
 - Inventing prices, reviews, founder details, opening hours, availability, or address details. Facts come from `lib/site.ts` (`siteConfig`).
 
 ## Typography
@@ -49,9 +49,9 @@ Tokens live in `@theme inline` in `app/globals.css`, so use the generated Tailwi
 ## Layout & shape
 
 - Page shell: `.wrap` (max 88rem) or `.wrap-narrow` (max 68rem); sections use `.section` (vertical rhythm `clamp(4.25rem, 8vw, 8rem)`), separated by `border-line` where needed.
-- Surface rhythm: home Chalk → Chalk (services) → Stone (featured work) → Graphite (process) → Chalk (FAQ) → Baize (footer). Inner pages: `PageHero` is always Chalk, then alternate Chalk/Stone, Graphite for the process band, Baize for the footer.
-- Images are sharp (`0px` radius), full-bleed inside their column, with the title/category **below** the image. Use `next/image` with `alt` text describing the actual photo in Serbian.
-- First screen is a promise: at 390×844 the home hero must show the headline, primary CTA, phone, and the top edge of the hero photo by `y ≤ 430px`; `/kontakt` must start the form above `560px` with the name field visible.
+- Surface rhythm: home full-height photo hero with `baize` veil → Chalk (services) → Stone (featured work) → Graphite (process) → Chalk (FAQ) → Baize (footer). Inner pages: `PageHero` is always Chalk, then alternate Chalk/Stone, Graphite for the process band, Baize for the footer.
+- Images are sharp (`0px` radius), full-bleed inside their column, with the title/category **below** the image. The only exception is the home hero (`.hero-cover`): `min-h-svh` cover photo, flat `.hero-cover-veil` (`baize` 78%, no gradient), and `chalk` text. Use `next/image` with `alt` text describing the actual photo in Serbian.
+- First screen is a promise: at 390×844 the home hero shows the full-height cover image with the headline, primary CTA, phone and `Termini po dogovoru` visible without scrolling; `/kontakt` must start the form above `560px` with the name field visible.
 - Dark bands: `.dark-section` (graphite) and `.baize-section` (baize) — inside them borders use `border-chalk/15`–`/35`, links switch to `chalk`, eyebrows switch to `brass`.
 
 ## Components — reuse, don't reinvent
@@ -62,7 +62,7 @@ Use the existing `@layer components` classes and shared components before adding
 - Inputs: `.input`, `.field-label`, error summary with `.error-summary` and `aria-invalid`.
 - Surfaces: `.card-surface` (porcelain, 1px `line`, 2px radius, no shadow).
 - Links: `.text-link` (animated underline), `<Link>` from `next/link`.
-- Headings/heroes: `PageHero`, `Eyebrow`, `CtaBand` from `components/shared.tsx`.
+- Headings/heroes: `PageHero`, `Eyebrow`, `CtaBand` from `components/shared.tsx`. Home hero photo, veil and content live in `app/page.tsx` with `.hero-cover`, `.hero-cover-veil` and `.hero-cover .eyebrow` in `app/globals.css`.
 - Motifs: chalk line, dashed seam (`stroke-dasharray: 5 4`), the small rotated square notch, and `ServiceSketch` technical flats. They are `aria-hidden` unless they carry meaning (`role="img"` + `aria-label` for sketches).
 
 Adding a new shared class belongs in `app/globals.css` inside `@layer components`, using the CSS variables — not inline in JSX.

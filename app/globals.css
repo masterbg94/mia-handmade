@@ -74,6 +74,10 @@ body {
   outline-offset: 3px;
 }
 
+.hero-cover :focus-visible {
+  outline-color: var(--color-chalk);
+}
+
 .dark-section :focus-visible,
 .baize-section :focus-visible,
 footer :focus-visible {
@@ -357,6 +361,14 @@ h4,
     color: var(--color-chalk);
   }
 
+  .hero-cover-veil {
+    background: color-mix(in srgb, var(--color-baize) 78%, transparent);
+  }
+
+  .hero-cover .eyebrow {
+    color: var(--color-chalk);
+  }
+
   .header-progress {
     position: absolute;
     left: 0;
@@ -371,14 +383,6 @@ h4,
 
   .faq-panel {
     overflow: hidden;
-  }
-
-  .chalk-draw {
-    animation: chalk-draw 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-
-  .chalk-measure {
-    animation: chalk-measure 400ms ease-out 700ms both;
   }
 
   .service-wipe-layer {
@@ -457,26 +461,6 @@ h4,
   }
 }
 
-@keyframes chalk-draw {
-  from {
-    stroke-dashoffset: 1;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes chalk-measure {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 @keyframes service-wipe {
   from {
     clip-path: polygon(0 0, 0 0, -12% 100%, -12% 100%);
@@ -521,8 +505,6 @@ h4,
     scroll-behavior: auto;
   }
 
-  .chalk-draw,
-  .chalk-measure,
   .service-wipe-layer,
   .gallery-lightbox,
   .gallery-lightbox-media {

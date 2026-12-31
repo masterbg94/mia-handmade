@@ -41,8 +41,6 @@ const featuredCols = [
   "md:col-span-4",
 ]
 
-const heroWork = featuredWorks[0] ?? galleryItems[0]
-
 const title = "Atelje za šivenje i krojenje po meri"
 const description = siteConfig.description
 
@@ -52,72 +50,44 @@ export default function HomePage() {
   return (
     <>
       <JsonLd data={homeGraph({ title, description })} />
-      <section className="relative overflow-hidden bg-chalk">
+      <section className="hero-cover relative isolate flex min-h-svh items-end overflow-hidden bg-baize text-chalk">
+        <Image
+          src="/images/atelier-tools.jpg"
+          alt="Krojačka traka, makaze, konac i tkanina boje šampanjca na radnom stolu"
+          fill
+          preload
+          loading="eager"
+          fetchPriority="high"
+          sizes="100vw"
+          className="z-0 object-cover object-[50%_38%]"
+        />
+        <div aria-hidden="true" className="hero-cover-veil absolute inset-0 z-0" />
         <ChalkTrail />
-        <div className="wrap relative z-10 grid items-center gap-6 pb-12 pt-[calc(var(--header-h)+1.5rem)] sm:gap-10 sm:pb-16 sm:pt-[calc(var(--header-h)+2.5rem)] lg:grid-cols-12 lg:gap-12 lg:pb-20 lg:pt-[calc(var(--header-h)+3.5rem)]">
-          <div className="lg:col-span-6">
+        <div className="wrap relative z-10 pb-10 pt-[calc(var(--header-h)+2rem)] sm:pb-14 lg:pb-16">
+          <div className="max-w-3xl">
             <Eyebrow>Atelje za šivenje i krojenje — Ugrinovci</Eyebrow>
             <h1 className="mt-4 font-display text-[clamp(2.5rem,10.8vw,3.1rem)] leading-[0.96] tracking-[-0.035em] sm:text-[clamp(2.75rem,7vw,4.5rem)] lg:text-[clamp(3.5rem,6.2vw,6.25rem)]">
               <span className="block [font-weight:560]">Odeća koja</span>
               <span className="block [font-weight:430]">pristaje vama.</span>
             </h1>
-            <p className="mt-4 max-w-xl text-[0.95rem] leading-[1.55] text-muted sm:mt-5 sm:text-[1.0625rem]">
+            <p className="mt-4 max-w-xl text-[0.95rem] leading-[1.55] text-chalk sm:mt-5 sm:text-[1.0625rem]">
               Venčanice, muška odeća po meri, prepravke i kostimi. Svaki komad
               nastaje kroz razgovor, mere i probe.
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-2 sm:mt-7 sm:gap-3">
-              <Link href="/kontakt" className="btn btn-primary !px-4 sm:!px-6">
+              <Link href="/kontakt" className="btn btn-light !px-4 sm:!px-6">
                 Zakažite termin
                 <ArrowUpRight className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
               </Link>
-              <a href={siteConfig.phoneHref} className="btn btn-outline !px-4 sm:!px-6">
+              <a
+                href={siteConfig.phoneHref}
+                className="btn btn-ghost-light !border-chalk/70 !px-4 sm:!px-6"
+              >
                 <Phone className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
                 {siteConfig.phoneDisplay}
               </a>
             </div>
-            <p className="mt-4 text-sm text-muted sm:mt-5">Termini po dogovoru</p>
-          </div>
-
-          <div className="relative lg:col-span-6">
-            <div className="relative pl-6 sm:pl-8">
-              <svg
-                aria-hidden="true"
-                className="pointer-events-none absolute bottom-0 left-0 top-0 h-full w-4 overflow-visible sm:w-5"
-                viewBox="0 0 24 600"
-                preserveAspectRatio="none"
-                fill="none"
-              >
-                <path
-                  d="M18 4 C4 120 16 240 8 360 C3 450 14 520 8 596"
-                  stroke="var(--color-baize)"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  pathLength={1}
-                  strokeDasharray="1"
-                  strokeDashoffset={0}
-                  vectorEffect="non-scaling-stroke"
-                  className="chalk-draw"
-                />
-              </svg>
-              <span
-                aria-hidden="true"
-                className="chalk-measure absolute left-0 top-10 z-10 hidden bg-chalk px-1.5 py-3 font-mono text-xs tracking-[0.06em] text-baize [writing-mode:vertical-rl] sm:inline-block"
-              >
-                šav 1 cm
-              </span>
-              <div className="relative aspect-[4/5] overflow-hidden bg-stone">
-                <Image
-                  src={heroWork.image}
-                  alt={heroWork.alt}
-                  fill
-                  preload
-                  loading="eager"
-                  fetchPriority="high"
-                  sizes="(max-width: 1024px) 95vw, 48vw"
-                  className="object-cover object-[50%_30%]"
-                />
-              </div>
-            </div>
+            <p className="mt-4 text-sm text-chalk sm:mt-5">Termini po dogovoru</p>
           </div>
         </div>
       </section>

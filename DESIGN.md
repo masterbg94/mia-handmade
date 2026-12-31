@@ -95,8 +95,8 @@ Krojački motivi su suzdržani: tanka linija reza, isprekidana linija šava, mal
 - `Chalk`, `Porcelain` i `Stone` površine sa `Graphite` tekstom i jednom `Baize` akcionom bojom
 - Bricolage Grotesque naslovi, Hanken Grotesk telo i Spline Sans Mono samo za prave rokove i mere
 - Oštre ivice (`2px` radius na kontrolama, `0` na slikama), bez senki na karticama
-- Fotografije bez gradijenata i teksta preko slike; naslov i kategorija stoje ispod slike
-- Kretanje je namerno: kredena linija, kroj-rez prelaz slike, ušivanje linije šava skrolom, mekani FAQ i View Transitions za filtere galerije
+- Fotografije bez gradijenata; naslov i kategorija stoje ispod slike, osim početne hero fotografije preko cele visine sa ravnim `baize` veom i `chalk` tekstom
+- Kretanje je namerno: kreda za mišem preko hero fotografije, kroj-rez prelaz slike, ušivanje linije šava skrolom, mekani FAQ i View Transitions za filtere galerije
 
 ## Colors
 
@@ -117,6 +117,8 @@ Paleta je četiri tonaliteta uz namenske uloge. Kontrasti su izmereni za WCAG 2.
 
 **Pravilo jedne akcije boje.** `Baize` je jedina zasićena brend boja. Crvena (`--color-error`) postoji samo za greške. Nema bordo tokena, gradijenata preko slika, stakla, neona ni starih aliasa (`oxblood`, `bone`, `blush`, `thread`, `coal`).
 
+**Foto-hero veo.** Početni hero koristi ravan `baize` veo od **78%** preko fotografije (`.hero-cover-veil`, bez gradijenta). U najgorem slučaju, kada je pik ispod vea čist beli, `Chalk` tekst zadržava **5.63:1**, a `Graphite` na `Chalk` dugmetu **16.78:1**. Zato su eyebrow i sav tekst u hero-u `chalk`; `Brass` se ne koristi preko fotografije jer ne dostiže 4.5:1 na promenljivoj podlozi.
+
 ## Typography
 
 **Display:** Bricolage Grotesque, varijabilni font sa `opsz` osom (`axes: ["opsz"]` u Next 16), težine `560`/`540`/`430`. **Body/UI:** Hanken Grotesk. **Mono:** Spline Sans Mono, isključivo za stvarne mere, rokove i telefonske blokove. Sifrovan `latin-ext` pokriva `č ć ž š đ`.
@@ -126,7 +128,7 @@ Paleta je četiri tonaliteta uz namenske uloge. Kontrasti su izmereni za WCAG 2.
 - **H2:** Bricolage `540`, `clamp(2rem, 3.8vw, 3.75rem)`, line-height `1`, tracking `-0.025em`.
 - **H3:** Bricolage `540`, `1.4–1.85rem`.
 - **Body:** Hanken Grotesk `400`, `1rem` mobilno / `1.0625rem` desktop, line-height `1.6`.
-- **Eyebrow:** Hanken Grotesk `600`, `0.75rem`, uppercase, tracking `0.1em`, kratka linija `w-4 h-px` ispred; boja `baize` na svetlom, `brass` na tamnom.
+- **Eyebrow:** Hanken Grotesk `600`, `0.75rem`, uppercase, tracking `0.1em`, kratka linija `w-4 h-px` ispred; boja `baize` na svetlom, `brass` na tamnom, `chalk` na foto-hero veu.
 - **Label:** Hanken Grotesk `600`, `0.75rem`, uppercase, tracking `0.08em`.
 - **Mono:** Spline Sans Mono, `0.8–0.95rem` za rokove u tabelama i mernim oznakama.
 
@@ -136,24 +138,24 @@ Paleta je četiri tonaliteta uz namenske uloge. Kontrasti su izmereni za WCAG 2.
 
 Centrirani `wrap` je `min(100% - clamp(1.25rem, 5vw, 4.5rem), 88rem)`. Sekcije su `clamp(4.25rem, 8vw, 8rem)` bločnog paddinga, sa čestim `wrap`-om za naslove i `border-line` razdvajanjima.
 
-Ritam površina na početnoj: Chalk (hero) → Chalk (usluge na linijama) → Stone (izdvojeni radovi) → Graphite (proces) → Chalk (FAQ) → Baize (footer). Interno: PageHero uvek Chalk, sekcije naizmenično Chalk/Stone, tamni proces Graphite, footer Baize.
+Ritam površina na početnoj: foto-hero sa `baize` veom (prvi ekran) → Chalk (usluge na linijama) → Stone (izdvojeni radovi) → Graphite (proces) → Chalk (FAQ) → Baize (footer). Interno: PageHero uvek Chalk, sekcije naizmenično Chalk/Stone, tamni proces Graphite, footer Baize.
 
-**Prvi ekran je obećanje.** Na 390×844 početna pokazuje naslov poruke, primarni poziv, direktan telefon i gornju ivicu hero fotografije na `y ≤ 430px`. Na `/kontakt` forma počinje pre `560px`, sa poljem `Ime` u prvom ekranu; direktan WhatsApp link stoji iznad forme, ostali kanali ispod.
+**Prvi ekran je obećanje.** Početni hero je visok `100svh`: fotografija preko cele širine i visine, sa `baize` veom, naslovom poruke, primarnim pozivom, direktnim telefonom i napomenom o terminima u donjem levom uglu. Na 390×844 sve to staje u prvi ekran bez skrola. Na `/kontakt` forma počinje pre `560px`, sa poljem `Ime` u prvom ekranu; direktan WhatsApp link stoji iznad forme, ostali kanali ispod.
 
 ## Shape & Depth
 
-Kontrole, inputi i kartice koriste `2px` radius. Slike su oštre (`0px`) i nikada nemaju gradijent ili tekst preko sebe. Senke nema na karticama i sekcijama; jedini lebdeći slojevi su lightbox i fiksni desni WhatsApp taster.
+Kontrole, inputi i kartice koriste `2px` radius. Slike su oštre (`0px`) i nemaju gradijent. Tekst preko slike dozvoljen je samo na početnom hero-u: ravna fotografija preko cele visine, ravan `baize` veo od 78% i `chalk` sadržaj. Ostale fotografije drže naslov i kategoriju ispod sebe. Senke nema na karticama i sekcijama; jedini lebdeći slojevi su lightbox i fiksni desni WhatsApp taster.
 
 **Flat by default.** Odvajanje dolazi od tonaliteta (`Chalk`/`Stone`/`Graphite`/`Baize`) i `1px` `line` linija. `Line Control` nosi ivice interaktivnih kontrola i mora ostati ≥3:1.
 
 ## Motifs
 - **Linije reza i šava:** puna `1px` linija i isprekidana `stroke-dasharray: 5 4` u `baize` (na tamnom `brass`/`chalk`).
 - **Krojački usjek (notch):** mali rotirani kvadrat/trougao kao marker procesa koji se pali kako linija šava prolazi.
-- **Kredena linija:** iscrtana SVG putanja uz hero fotografiju (`pathLength=1`, `stroke-dashoffset 1→0`) i merna oznaka `šav 1 cm` u Spline Sans Mono.
+- **Kreda za mišem:** tanak `chalk` trag na canvas-u preko hero fotografije, samo na uređajima sa finim pokazivačem i bez `prefers-reduced-motion`.
 - **Tehničke skice:** SVG flats za prepravke (pantalone sa linijama struka, boka i dužine) i kostime (jakna sa krojom i uzorkom tkanja) na `stone` pozadini.
 
 ## Motion
-- **Hero kreda:** linija se iscrtava `1.2s cubic-bezier(0.22, 1, 0.36, 1)`; na fino pokazivanje uređajima lagani kreden trag miša na canvas-u koji se gasi 500ms posle poslednjeg pomeraja.
+- **Hero kreda:** na fino pokazivanje uređajima lagani `chalk` trag miša na canvas-u preko hero fotografije koji se gasi 500ms posle poslednjeg pomeraja; nema ga na touch uređajima ni uz `prefers-reduced-motion`.
 - **Kroj-rez:** nova slika usluge ulazi `clip-path` paralelogram wipe-om (`480ms`, `cubic-bezier(0.65, 0, 0.35, 1)`) preko prethodne.
 - **Proces:** GSAP ScrollTrigger `scrub: 0.5` upravlja linijom šava; sticky slika na `/proces` menja se `IntersectionObserver` crossfade-om (`260ms`).
 - **FAQ:** kontrolisani `<details>` sa WAAPI animacijom visine panela `240ms cubic-bezier(0.2, 0, 0, 1)`.
@@ -166,6 +168,9 @@ Sav pokret se gasi pod `prefers-reduced-motion: reduce`: nema canvas-a, CSS anim
 
 ### Buttons
 `.btn` je `48px` dugme sa `2px` radiusom, `padding: 0.8rem 1.5rem`, Hanken Grotesk `600` `0.925rem`. Varijante: `.btn-primary` (`baize`, hover `graphite`), `.btn-outline` (transparent, `line-control` ivica, hover `graphite`), `.btn-light` (`chalk` na tamnom, hover `porcelain`), `.btn-ghost-light` (transparent sa `chalk` ivicom). Na tamnom polju `.btn-primary`/`.btn-light` se koriste u svetloj varijanti. Fokus je `2px solid baize` na svetlom i `chalk` na tamnom.
+
+### Home hero
+Početna počinje foto-hero sekcijom `.hero-cover`: `min-h-svh`, fotografija `atelier-tools.jpg` preko cele širine i visine (`object-cover`, fokus na makazama i traci), ravan `.hero-cover-veil` u `baize` 78% i sadržaj u donjem levom uglu unutar `.wrap`. Naslov, uvod, dva dugmeta (`btn-light` za termin, `btn-ghost-light` sa `chalk/70` ivicom za telefon) i napomena `Termini po dogovoru` su `chalk`. Fokus prsten u hero-u je `chalk`. Ispod `sm` pregiba sadržaj ostaje u prvom ekranu; na užim i nižim ekranima sekcija raste sa sadržajem umesto da ga odseče.
 
 ### Header & Footer
 Header je fiksiran, visina `4.5rem` desktop / `4rem` mobilni, `chalk` pozadina sa `line` donjom linijom, 7 glavnih stavki (`Početna`, `Usluge`, `Radovi`, `Proces`, `O ateljeu`, `FAQ`, `Kontakt`) i `Zakaži termin` dugme. Mobilni meni je ceo `chalk` sa svim stranicama, focus trap-om i `Escape` povratkom.
@@ -196,14 +201,15 @@ Sivi Google Maps embed sa filterom `grayscale(1) contrast(1.05)`, centriran na k
 ### Do:
 - **Do** use `Chalk`/`Stone`/`Graphite`/`Baize` bands with one `Baize` accent.
 - **Do** use Bricolage Grotesque for headlines and one weight accent at most.
-- **Do** use sharp image edges, `2px` controls, and text below images.
+- **Do** use sharp image edges, `2px` controls, and text below images outside the home hero.
+- **Do** keep the home hero's flat `baize` veil at 78% and all hero text in `chalk`.
 - **Do** keep copy lean and factual; preserve real business details from `lib/site.ts`.
 - **Do** stop all motion under reduced-motion and keep focus visible.
 
 ### Don't:
 - **Don't** reintroduce bordo/burgundy, red CTA buttons, large red surfaces, parchment archive styling, or legacy tokens (`oxblood`, `bone`, `blush`, `thread`, `coal`).
 - **Don't** use `Brass` for small text on light surfaces.
-- **Don't** put text over photographs or use dark gradients over images.
+- **Don't** put text over photographs or use dark gradients over images, except the home hero's full-height photograph with the flat `baize` veil. Never use a gradient scrim.
 - **Don't** use pill buttons, rounded image balloons (`2.25rem`), `paper-dots`, `tape-ticks`, marquee, or `font-light`.
 - **Don't** use decorative `01, 02, 03` indexes; numbers are reserved for real timeframes and measurements.
 - **Don't** invent prices, reviews, founder details, availability, or address details.

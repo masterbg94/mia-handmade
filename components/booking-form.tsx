@@ -1,8 +1,8 @@
 "use client"
 
-import { useMemo, useRef, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import { useSearchParams } from "next/navigation"
-import { AlertCircle, ArrowUpRight, Check, Copy, Phone } from "lucide-react"
+import { AlertCircle, ArrowUpRight, Check, ChevronDown, Copy, Phone } from "lucide-react"
 import { WhatsAppIcon } from "@/components/icons"
 import { services, siteConfig, whatsappHref, type ServiceSlug } from "@/lib/site"
 
@@ -10,6 +10,11 @@ type Errors = {
   name?: string
   service?: string
 }
+
+const serviceOptions = [
+  ...services.map((item) => ({ value: item.slug as string, label: item.title })),
+  { value: "konsultacija", label: "Nisam siguran — treba mi savet" },
+]
 
 export function BookingForm() {
   const searchParams = useSearchParams()
@@ -34,8 +39,13 @@ export function BookingForm() {
   const [failedMessage, setFailedMessage] = useState<string | null>(null)
   const [lastServiceParam, setLastServiceParam] = useState(serviceParam)
   const [lastMessageParam, setLastMessageParam] = useState(messageParam)
+  const [serviceOpen, setServiceOpen] = useState(false)
+  const [activeOption, setActiveOption] = useState(0)
   const nameRef = useRef<HTMLInputElement>(null)
-  const serviceRef = useRef<HTMLSelectElement>(null)
+  const serviceRef = useRef<HTMLButtonElement>(null)
+  const serviceWrapperRef = useRef<HTMLDivElement>(null)
+  const listboxRef = useRef<HTMLUListElement>(null)
+  const typeaheadRef = useRef({ query: "", timer: 0 })
   const summaryRef = useRef<HTMLDivElement>(null)
 
   if (lastServiceParam !== serviceParam) {
@@ -62,6 +72,131 @@ export function BookingForm() {
     }
     return ""
   }, [service])
+
+  const selectedOptionIndex = serviceOptions.findIndex(
+    (option) => option.value === service,
+  )
+
+  useEffect(() => {
+    if (!serviceOpen) return
+    const onPointerDown = (event: PointerEvent) => {
+      if (!serviceWrapperRef.current?.contains(event.target as Node)) {
+        setServiceOpen(false)
+      }
+    }
+    document.addEventListener("pointerdown", onPointerDown)
+    return () => document.removeEventListener("pointerdown", onPointerDown)
+  }, [serviceOpen])
+
+  useEffect(() => {
+    if (!serviceOpen) return
+    const list = listboxRef.current
+    const option = list?.children[activeOption] as HTMLElement | undefined
+    if (!list || !option) return
+    const optionRect = option.getBoundingClientRect()
+    const listRect = list.getBoundingClientRect()
+    if (optionRect.top < listRect.top) {
+      list.scrollTop -= listRect.top - optionRect.top
+    } else if (optionRect.bottom > listRect.bottom) {
+      list.scrollTop += optionRect.bottom - listRect.bottom
+    }
+  }, [serviceOpen, activeOption])
+
+  useEffect(() => {
+    const typeahead = typeaheadRef.current
+    return () => window.clearTimeout(typeahead.timer)
+  }, [])
+
+  const selectService = (value: string) => {
+    setService(value)
+    setServiceOpen(false)
+    typeaheadRef.current.query = ""
+    if (errors.service) setErrors((current) => ({ ...current, service: undefined }))
+    serviceRef.current?.focus()
+  }
+
+  const handleServiceKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>) => {
+    const key = event.key
+    if (key === "Tab") {
+      if (serviceOpen) setServiceOpen(false)
+      return
+    }
+    if (!serviceOpen) {
+      if (key === "ArrowDown" || key === "Enter" || key === " ") {
+        event.preventDefault()
+        setActiveOption(selectedOptionIndex >= 0 ? selectedOptionIndex : 0)
+        setServiceOpen(true)
+      } else if (key === "ArrowUp") {
+        event.preventDefault()
+        setActiveOption(
+          selectedOptionIndex >= 0 ? selectedOptionIndex : serviceOptions.length - 1,
+        )
+        setServiceOpen(true)
+      }
+      return
+    }
+    if (key === "Escape") {
+      event.preventDefault()
+      setServiceOpen(false)
+      return
+    }
+    if (key === "ArrowDown") {
+      event.preventDefault()
+      setActiveOption((index) =>
+        index >= serviceOptions.length - 1 ? 0 : index + 1,
+      )
+      return
+    }
+    if (key === "ArrowUp") {
+      event.preventDefault()
+      setActiveOption((index) =>
+        index <= 0 ? serviceOptions.length - 1 : index - 1,
+      )
+      return
+    }
+    if (key === "Home") {
+      event.preventDefault()
+      setActiveOption(0)
+      return
+    }
+    if (key === "End") {
+      event.preventDefault()
+      setActiveOption(serviceOptions.length - 1)
+      return
+    }
+    if (key === "Enter" || key === " ") {
+      event.preventDefault()
+      const option = serviceOptions[activeOption]
+      if (option) selectService(option.value)
+      return
+    }
+    if (key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
+      const query = (typeaheadRef.current.query + key).toLowerCase()
+      typeaheadRef.current.query = query
+      window.clearTimeout(typeaheadRef.current.timer)
+      typeaheadRef.current.timer = window.setTimeout(() => {
+        typeaheadRef.current.query = ""
+      }, 700)
+      const start = (activeOption + 1) % serviceOptions.length
+      let match = -1
+      for (let offset = 0; offset < serviceOptions.length; offset += 1) {
+        const index = (start + offset) % serviceOptions.length
+        if (serviceOptions[index].label.toLowerCase().startsWith(query)) {
+          match = index
+          break
+        }
+      }
+      if (match === -1) {
+        for (let index = 0; index < serviceOptions.length; index += 1) {
+          if (serviceOptions[index].label.toLowerCase().startsWith(key.toLowerCase())) {
+            match = index
+            break
+          }
+        }
+      }
+      if (match >= 0) setActiveOption(match)
+    }
+  }
 
   const composedMessage = useMemo(() => {
     const lines = [
@@ -209,35 +344,89 @@ export function BookingForm() {
         </div>
 
         <div>
-          <label htmlFor="booking-service" className="field-label">
+          <label htmlFor="booking-service" id="booking-service-label" className="field-label">
             Usluga *
           </label>
-          <select
-            ref={serviceRef}
-            id="booking-service"
-            name="service"
-            className="input appearance-none bg-[length:14px] bg-[right_1rem_center] bg-no-repeat pr-10"
-            style={{
-              backgroundImage:
-                "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none'%3E%3Cpath d='m3 5 4 4 4-4' stroke='%23181B19' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\")",
-            }}
-            value={service}
-            onChange={(event) => {
-              setService(event.target.value)
-              if (errors.service) setErrors((current) => ({ ...current, service: undefined }))
-            }}
-            aria-required="true"
-            aria-invalid={Boolean(errors.service)}
-            aria-describedby={errors.service ? "error-service" : undefined}
-          >
-            <option value="">Izaberite uslugu</option>
-            {services.map((item) => (
-              <option key={item.slug} value={item.slug}>
-                {item.title}
-              </option>
-            ))}
-            <option value="konsultacija">Nisam siguran — treba mi savet</option>
-          </select>
+          <div ref={serviceWrapperRef} className="relative">
+            <button
+              ref={serviceRef}
+              type="button"
+              id="booking-service"
+              role="combobox"
+              aria-haspopup="listbox"
+              aria-expanded={serviceOpen}
+              aria-controls="booking-service-listbox"
+              aria-labelledby="booking-service-label booking-service-value"
+              aria-required="true"
+              aria-invalid={Boolean(errors.service)}
+              aria-describedby={errors.service ? "error-service" : undefined}
+              aria-activedescendant={
+                serviceOpen ? `booking-service-option-${activeOption}` : undefined
+              }
+              className="input flex cursor-pointer items-center justify-between gap-3 text-left"
+              onClick={() => {
+                if (serviceOpen) {
+                  setServiceOpen(false)
+                  return
+                }
+                setActiveOption(selectedOptionIndex >= 0 ? selectedOptionIndex : 0)
+                setServiceOpen(true)
+              }}
+              onKeyDown={handleServiceKeyDown}
+            >
+              <span
+                id="booking-service-value"
+                className={`truncate ${serviceLabel ? "" : "text-muted"}`}
+              >
+                {serviceLabel || "Izaberite uslugu"}
+              </span>
+              <ChevronDown
+                className={`h-4 w-4 shrink-0 text-graphite transition-transform duration-200 ${
+                  serviceOpen ? "rotate-180" : ""
+                }`}
+                strokeWidth={1.6}
+                aria-hidden="true"
+              />
+            </button>
+
+            {serviceOpen ? (
+              <ul
+                ref={listboxRef}
+                id="booking-service-listbox"
+                role="listbox"
+                aria-labelledby="booking-service-label"
+                tabIndex={-1}
+                className="card-surface absolute left-0 right-0 top-[calc(100%+0.375rem)] z-30 max-h-72 overflow-y-auto border-line-control py-1"
+              >
+                {serviceOptions.map((option, index) => {
+                  const isSelected = option.value === service
+                  const isActive = index === activeOption
+                  return (
+                    <li
+                      key={option.value}
+                      id={`booking-service-option-${index}`}
+                      role="option"
+                      aria-selected={isSelected}
+                      onClick={() => selectService(option.value)}
+                      onMouseEnter={() => setActiveOption(index)}
+                      className={`flex min-h-11 cursor-pointer items-center justify-between gap-3 px-4 py-1.5 text-[0.95rem] leading-snug transition-colors ${
+                        isActive ? "bg-stone text-graphite" : "text-graphite"
+                      } ${isSelected ? "font-semibold" : ""}`}
+                    >
+                      <span>{option.label}</span>
+                      {isSelected ? (
+                        <Check
+                          className="h-4 w-4 shrink-0 text-baize"
+                          strokeWidth={1.6}
+                          aria-hidden="true"
+                        />
+                      ) : null}
+                    </li>
+                  )
+                })}
+              </ul>
+            ) : null}
+          </div>
           {errors.service ? (
             <p id="error-service" className="mt-2 text-xs font-medium text-error" role="alert">
               {errors.service}

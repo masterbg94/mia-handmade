@@ -1,9 +1,9 @@
 import type { Metadata } from "next"
 import { Suspense } from "react"
-import { ArrowUpRight, Phone } from "lucide-react"
+import { ArrowUpRight, MapPin, Phone } from "lucide-react"
 import { BookingForm } from "@/components/booking-form"
 import { ContactMap } from "@/components/contact-map"
-import { WhatsAppIcon } from "@/components/icons"
+import { WhatsAppIcon, InstagramIcon } from "@/components/icons"
 import { Eyebrow } from "@/components/shared"
 import { siteConfig, whatsappHref } from "@/lib/site"
 
@@ -123,6 +123,32 @@ export default function ContactPage() {
                   </a>
                 </div>
               </li>
+              {siteConfig.instagramUrl ? (
+                <li className="border-b border-line">
+                  <a
+                    href={siteConfig.instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex min-h-16 items-start justify-between gap-4 py-4 no-underline"
+                  >
+                    <span className="min-w-0">
+                      <span className="label block text-muted">Instagram</span>
+                      <span className="mt-0.5 flex items-center gap-2 text-[1.02rem] font-semibold text-graphite transition-colors group-hover:text-baize">
+                        <InstagramIcon className="h-4 w-4 text-baize" />
+                        @{siteConfig.instagramHandle}
+                      </span>
+                      <span className="mt-0.5 block text-xs leading-relaxed text-muted">
+                        Novi radovi i proces u ateljeu
+                      </span>
+                    </span>
+                    <ArrowUpRight
+                      className="mt-1 h-4 w-4 shrink-0 text-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-baize"
+                      strokeWidth={1.6}
+                      aria-hidden="true"
+                    />
+                  </a>
+                </li>
+              ) : null}
             </ul>
           </div>
 
@@ -158,6 +184,14 @@ export default function ContactPage() {
               Atelje se posećuje po zakazanim terminima. Javite se porukom ili
               telefonom pre dolaska kako bismo vas primili u dogovoreno vreme.
             </p>
+            <p className="mt-4 flex items-start gap-2.5 text-[1rem] leading-relaxed text-graphite">
+              <MapPin
+                className="mt-1 h-4 w-4 shrink-0 text-baize"
+                strokeWidth={1.6}
+                aria-hidden="true"
+              />
+              <span>{siteConfig.postalAddress}</span>
+            </p>
             <a
               href={siteConfig.googleMapsUrl}
               target="_blank"
@@ -169,8 +203,8 @@ export default function ContactPage() {
             </a>
           </div>
 
-          <div className="lg:col-span-7">
-            <div className="overflow-hidden border border-line bg-stone">
+          <div className="mobile-bleed lg:col-span-7">
+            <div className="card-surface overflow-hidden bg-stone max-lg:rounded-none max-lg:border-x-0">
               <ContactMap />
             </div>
           </div>

@@ -13,7 +13,7 @@ Sve centralne informacije nalaze se u `lib/site.ts` (`siteConfig`).
 | Email | `dmilinkovic9@gmail.com` | Potvrditi email adresu. |
 | Adresa i grad | `Krnjesevacka 27, 11277 Ugrinovci` | Potvrditi ulicu, broj, grad i poštanski broj. Proveriti i JSON-LD (`app/layout.tsx`). |
 | Radno vreme | „Termini po dogovoru” | Potvrditi da se radi isključivo po zakazivanju ili uneti dan i sate. |
-| Instagram | Polje prazno — ne prikazuje se | Link profila i „handle”. |
+| Instagram | `@miaa_handmade` (`siteConfig.instagramUrl`) | Link je u footeru, na `/kontakt`, u mobilnom meniju i JSON-LD `sameAs`. Potvrditi da je profil pravi vlasnik. |
 | Društvene mreže | Samo Instagram je predviđen | Facebook, TikTok, Pinterest — po potrebi dodati u `siteConfig` i footer/kontakt. |
 | Domena | `https://miahandmade.rs` (`siteConfig.url`) | Prava domena. Zatim proveriti canonical linkove, sitemap, robots, JSON-LD i OG slike. |
 | Naziv / pravni naziv | „Mia handmade” | Potvrda naziva i punog pravnog naziva ako se razlikuje. |
@@ -23,38 +23,30 @@ Sve centralne informacije nalaze se u `lib/site.ts` (`siteConfig`).
 
 ### Fotografije
 
-U `public/images/` je sada **15 fotografija**; 12 starih stock slika je uklonjeno iz koda i sa diska. Sve preostale su još ilustrativne i treba ih zameniti autorskim fotografijama ateljea.
+Trideset pet fotografija radova je preuzeto sa Instagram profila `@miaa_handmade` (originali, optimizovani na max 1440px) i nalazi se u `public/images/instagram/`: devet osnovnih (`vencanica-kolonada.jpg`, `vencanica-sirena.jpg`, `svecana-zuta.jpg`, `svecana-crna.jpg`, `svecana-roze.jpg`, `svecana-ljubicasta.jpg`, `svecana-zelena.jpg`, `svecana-sekven.jpg`, `muski-smoking.jpg`) i 26 dodatih za galeriju. Koriste se na hero-u, u uslugama, izdvojenim radovima i galeriji. Stare stock slike radova su uklonjene.
+
+Još su ilustrativne i treba ih zameniti autorskim fotografijama ateljea:
 
 | Fajl | Gde se koristi | Predlog prave fotografije |
 | --- | --- | --- |
-| `work-bride-window.jpg` | Hero na početnoj, galerija | Glavni rad: venčanica na klijentkinji ili u ateljeu (svetlo sa prozora, portretno 4:5). |
-| `work-bride-back.jpg` | Usluge: venčanice; početna indeks; galerija | Venčanica na lutki ili klijentkinji, detalj leđa i kroja. |
-| `work-men-black.jpg` | Usluge: muška odeća; početna indeks; galerija | Muško odelo ili sakoi po meri na lutkama (topao zanatski ton). |
-| `work-suit-on-machine.jpg` | Početna izdvojeni radovi; `/proces` korak 5; galerija | Sako u ateljeu pored šivaće mašine. |
-| `work-bride-floral.jpg` | Početna izdvojeni radovi; galerija | Venčanica dugih rukava, celi kadar. |
-| `work-bride-bow.jpg` | Početna izdvojeni radovi; galerija | Detalj mašne na leđima. |
-| `work-bride-hanger.jpg` | Početna izdvojeni radovi; galerija | Venčanica na vešalici u ateljeu. |
-| `work-bride-beads.jpg` | Početna izdvojeni radovi; `/o-nama` blok „Iza imena”; galerija | Makro ručne obrade (perle/čipka) ili zameniti pravim portretom osnivačice na `/o-nama`. |
-| `work-bride-lace.jpg` | Galerija | Makro čipke na ramenu. |
-| `work-men-blue.jpg` | Galerija | Odelo po meri ili detalj dugmadi. |
-| `work-men-detail.jpg` | Galerija | Detalj zakopčavanja sakoa. |
+| `work-suit-on-machine.jpg` | `/proces` korak 5 | Sako u ateljeu pored šivaće mašine. |
+| `work-bride-beads.jpg` | `/o-nama` blok „Iza imena” | Makro ručne obrade (perle/čipka) ili pravi portret osnivačice na `/o-nama`. |
 | `atelier-tools.jpg` | `/proces` korak 1 | Krojačka traka, makaze, konac i tkanina na radnom stolu. |
 | `process-pattern.jpg` | `/proces` korak 2; `/o-nama` blok 1 | Ruke pri krojenju papirnog šablona. |
 | `process-sewing.jpg` | `/proces` korak 3 | Makro ručnog šivenja iglom i koncem. |
-| `process-fitting.jpg` | `/proces` korak 4 (uži krop) | Prilagođavanje muslina na krojačkoj lutki; prva u redu za zamenu. |
+| `process-fitting.jpg` | `/proces` korak 4 (uži krop) | Prilagođavanje muslina na krojačkoj lutki. |
 
 **Preporuka za snimanje:**
 1. Svetlo sa prozora sa strane, bez žutog plafonskog svetla.
 2. Čista, mirna pozadina bez kutija, kablova i šarenih torbi u kadru.
-3. Za svaki rad: portretni kadar 4:5 + makro detalj 1:1/4:3 šava, čipke ili dugmeta (za lupu 2×).
+3. Za svaki rad: portretni kadar 4:5 + makro detalj 1:1/4:3 šava, čipke ili dugmeta.
 4. Pravi „pre i posle” samo kao isti komad na istoj osobi/lutki, iz istog ugla, iste visine (stativ) i istog svetla.
 5. Jedan isti minimalni ton obrade za svih 10–12 objavljenih fotografija.
 
-Posle zamene fotografija:
+Posle zamene preostalih fotografija:
 - ažurirati `alt` tekstove u `lib/site.ts` i `app/o-nama/page.tsx`;
-- ukloniti napomene o ilustrativnim fotografijama iz `app/page.tsx` (izdvojeni radovi) i `app/galerija/page.tsx`;
 - ponovo proveriti da nijedna slika nije iskorišćena dva puta na istoj stranici;
-- nove `app/opengraph-image.tsx` i `app/twitter-image.tsx` generišu karticu bez fotografije; po želji dodati autorsku fotografiju.
+- `app/opengraph-image.tsx` i `app/twitter-image.tsx` generišu karticu bez fotografije; po želji dodati autorsku fotografiju.
 
 ### Osnivačica i priča (`/o-nama`)
 - Potvrditi citat „Dobra odeća se ne primećuje prvo. Prvo se primeti kako se u njoj osećate.”
@@ -93,11 +85,11 @@ Posle zamene fotografija:
 ## 6. Brza checklista pre objave
 
 - [ ] Adresa, grad, radno vreme, telefon/WhatsApp i eventualno Viber potvrđeni
-- [ ] Instagram i ostali linkovi uneti (ako postoje)
 - [ ] Prava domena uneta u `siteConfig.url`
-- [ ] Autorske fotografije zamenile svih 15 ilustrativnih slika
-- [ ] Alt tekstovi ažurirani za nove fotografije
-- [ ] Napomene o ilustrativnim fotografijama uklonjene sa `/` i `/galerija`
+- [x] Instagram link dodat (footer, `/kontakt`, mobilni meni, JSON-LD)
+- [ ] Autorske fotografije zamenile preostale ilustrativne slike (proces, `/o-nama`)
+- [x] Alt tekstovi ažurirani za nove fotografije
+- [x] Napomene o ilustrativnim fotografijama uklonjene sa `/` i `/galerija`
 - [ ] Ime, biografija i portret osnivačice dodati na `/o-nama`
 - [ ] Cene, rokovi i FAQ potvrđeni
 - [ ] Logo zamenjen (ako postoji)

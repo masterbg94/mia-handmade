@@ -89,7 +89,8 @@ const jsonLd = {
       url: siteConfig.url,
       telephone: siteConfig.phoneIntl,
       email: siteConfig.email,
-      image: `${siteConfig.url}/images/work-bride-window.jpg`,
+      image: `${siteConfig.url}/images/instagram/vencanica-kolonada.jpg`,
+      sameAs: [siteConfig.instagramUrl],
       priceRange: "$$",
       address: {
         "@type": "PostalAddress",

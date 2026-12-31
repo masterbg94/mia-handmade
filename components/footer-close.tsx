@@ -10,7 +10,7 @@ export function FooterClose() {
 
   return (
     <div className="border-b border-chalk/15">
-      <div className="wrap grid gap-8 py-14 sm:py-16 lg:grid-cols-12 lg:items-end lg:gap-12 lg:py-20">
+      <div className="wrap grid gap-6 py-10 sm:gap-8 sm:py-14 lg:grid-cols-12 lg:items-end lg:gap-12 lg:py-20">
         <div className="lg:col-span-7">
           <h2 className="font-display text-[clamp(2.2rem,4.6vw,4.25rem)] leading-[1.0] tracking-[-0.025em] text-chalk [font-weight:540]">
             Vaš komad počinje razgovorom.

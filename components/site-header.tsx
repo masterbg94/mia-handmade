@@ -5,7 +5,8 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { ArrowUpRight, Menu, X } from "lucide-react"
 import { Logo } from "@/components/logo"
-import { navLinks, siteConfig, siteLinks } from "@/lib/site"
+import { InstagramIcon } from "@/components/icons"
+import { siteConfig, siteLinks } from "@/lib/site"
 
 export function SiteHeader() {
   const pathname = usePathname()
@@ -136,8 +137,8 @@ export function SiteHeader() {
         <div className="wrap flex h-[var(--header-h)] items-center justify-between gap-6">
           <Logo />
 
-          <nav className="hidden items-center gap-7 lg:flex" aria-label="Glavna navigacija">
-            {navLinks.map((link) => {
+          <nav className="hidden items-center gap-5 xl:gap-7 lg:flex" aria-label="Glavna navigacija">
+            {siteLinks.map((link) => {
               const active = isActive(link.href)
               return (
                 <Link
@@ -250,6 +251,18 @@ export function SiteHeader() {
               >
                 {siteConfig.email}
               </a>
+              {siteConfig.instagramUrl ? (
+                <a
+                  href={siteConfig.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  tabIndex={open ? 0 : -1}
+                  className="inline-flex min-h-11 items-center gap-2 no-underline transition-colors hover:text-baize"
+                >
+                  <InstagramIcon className="h-4 w-4" />
+                  @{siteConfig.instagramHandle}
+                </a>
+              ) : null}
               <span className="py-2 text-sm leading-relaxed">{siteConfig.postalAddress}</span>
             </div>
           </div>

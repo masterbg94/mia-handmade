@@ -96,7 +96,7 @@ Krojački motivi su suzdržani: tanka linija reza, isprekidana linija šava, mal
 - Bricolage Grotesque naslovi, Hanken Grotesk telo i Spline Sans Mono samo za prave rokove i mere
 - Oštre ivice (`2px` radius na kontrolama, `0` na slikama), bez senki na karticama
 - Fotografije bez gradijenata i teksta preko slike; naslov i kategorija stoje ispod slike
-- Kretanje je namerno: kredena linija, kroj-rez prelaz slike, ušivanje linije šava skrolom, mekani FAQ, View Transitions i lupa 2×
+- Kretanje je namerno: kredena linija, kroj-rez prelaz slike, ušivanje linije šava skrolom, mekani FAQ i View Transitions za filtere galerije
 
 ## Colors
 
@@ -157,7 +157,7 @@ Kontrole, inputi i kartice koriste `2px` radius. Slike su oštre (`0px`) i nikad
 - **Kroj-rez:** nova slika usluge ulazi `clip-path` paralelogram wipe-om (`480ms`, `cubic-bezier(0.65, 0, 0.35, 1)`) preko prethodne.
 - **Proces:** GSAP ScrollTrigger `scrub: 0.5` upravlja linijom šava; sticky slika na `/proces` menja se `IntersectionObserver` crossfade-om (`260ms`).
 - **FAQ:** kontrolisani `<details>` sa WAAPI animacijom visine panela `240ms cubic-bezier(0.2, 0, 0, 1)`.
-- **Galerija:** View Transitions (`flushSync` + `document.startViewTransition`) za morph slike i filtere; lupa 2× u lightbox-u; `Escape` prvo gasi lupu pa zatvara.
+- **Galerija:** View Transitions (`flushSync` + `document.startViewTransition`) samo za promenu filtera; otvaranje lightbox-a je CSS fade (`220ms cubic-bezier(0.2, 0, 0, 1)`) sa blagim scale-om slike (`260ms cubic-bezier(0.22, 1, 0.36, 1)`), bez morph-a preko stranice. Sliku menjaju bočne strelice i tasteri `←`/`→`; `Escape` zatvara i vraća fokus.
 - **Header:** skriva se pri skrolu nadole posle 120px i vraća pri skrolu nagore (`200ms`); dno nosi stvarni 2px progres bar.
 
 Sav pokret se gasi pod `prefers-reduced-motion: reduce`: nema canvas-a, CSS animacija, wipe-a, scrub-a, View Transitions ni WAAPI visine; sadržaj je u osnovnom HTML/CSS-u uvek vidljiv.
@@ -168,26 +168,26 @@ Sav pokret se gasi pod `prefers-reduced-motion: reduce`: nema canvas-a, CSS anim
 `.btn` je `48px` dugme sa `2px` radiusom, `padding: 0.8rem 1.5rem`, Hanken Grotesk `600` `0.925rem`. Varijante: `.btn-primary` (`baize`, hover `graphite`), `.btn-outline` (transparent, `line-control` ivica, hover `graphite`), `.btn-light` (`chalk` na tamnom, hover `porcelain`), `.btn-ghost-light` (transparent sa `chalk` ivicom). Na tamnom polju `.btn-primary`/`.btn-light` se koriste u svetloj varijanti. Fokus je `2px solid baize` na svetlom i `chalk` na tamnom.
 
 ### Header & Footer
-Header je fiksiran, visina `4.5rem` desktop / `4rem` mobilni, `chalk` pozadina sa `line` donjom linijom, 4 glavne stavke (`Usluge`, `Radovi`, `Proces`, `O ateljeu`) i `Zakaži termin` dugme. Mobilni meni je ceo `chalk` sa 5 linkova (uključuje FAQ), focus trap-om i `Escape` povratkom.
+Header je fiksiran, visina `4.5rem` desktop / `4rem` mobilni, `chalk` pozadina sa `line` donjom linijom, 7 glavnih stavki (`Početna`, `Usluge`, `Radovi`, `Proces`, `O ateljeu`, `FAQ`, `Kontakt`) i `Zakaži termin` dugme. Mobilni meni je ceo `chalk` sa svim stranicama, focus trap-om i `Escape` povratkom.
 
-Footer je `baize-section`: gornji zatvarajući pasus `Vaš komad počinje razgovorom.` sa `Piši na WhatsApp` i telefonom (ne prikazuje se na `/kontakt`), ispod informativni pojas sa logom, 3 kolone linkova i copyright trakom. Kolone nose `brass` naslove i `chalk` linkove.
+Footer je `baize-section`: gornji zatvarajući pasus `Vaš komad počinje razgovorom.` sa `Piši na WhatsApp` i telefonom (ne prikazuje se na `/kontakt`), ispod informativni pojas sa logom, Instagram ikonom u `44px` kvadratu, kolonama `Usluge`, `Sajt`, `Kontakt` i copyright trakom. Na mobilnom je pojas u dve kolone: `Usluge` i `Sajt` jedna pored druge, `Kontakt` preko cele širine u dva stupca; sekcije dele tanka `chalk/15` gornja linija. Na `lg` prelazi u 12-kolonsku mrežu (`4/3/2/3`). Kolone nose `brass` naslove i `chalk` linkove; redovi linkova su kompaktni (`min-h-9`), sekcije `pt-4`, mreža `gap-x-8` na `lg`.
 
 ### Booking form
-`card-surface` bez senke, naslov `Pošaljite upit za nekoliko trenutaka`, 4 polja (`Ime *`, native `<select>` `Usluga *`, tekstualni `Datum događaja ili rok`, `Poruka`). Pregled WhatsApp poruke je na `stone` sa levom `baize` linijom. Primary dugme je `type="submit"` (Enter radi); `window.open` otvara WhatsApp, a ako popup bude blokiran prikazuje se `Otvori WhatsApp poruku` link. Greške koriste `--color-error`, fokusiraju error summary i nose `aria-invalid`.
+`card-surface` bez senke, naslov `Pošaljite upit za nekoliko trenutaka`, 4 polja (`Ime *`, `Usluga *` kao pristupačan custom combobox sa listbox panelom unutar kartice, tekstualni `Datum događaja ili rok`, `Poruka`). Combobox ima `role="combobox"`, `aria-expanded`, `aria-activedescendant`, strelice gore/dole, Home/End, Enter/Space, Escape, typeahead i klik van panela za zatvaranje; panel je `card-surface` sa `border-line-control`, opcije `min-h-11`, aktivna red je `stone`, izabrana ima `Check` u `baize`. Pregled WhatsApp poruke je na `stone` sa levom `baize` linijom. Primary dugme je `type="submit"` (Enter radi); `window.open` otvara WhatsApp, a ako popup bude blokiran prikazuje se `Otvori WhatsApp poruku` link. Greške koriste `--color-error`, fokusiraju error summary i nose `aria-invalid`.
 
 ### FAQ
 Kontrolisana `<details>` lista: pitanje u Bricolage `500`, `+` u `36px` kvadratu (`group-open` rotacija `45deg`, `baize` popuna). Na `/faq` postoji pretraga koja normalizuje dijakritiku i otvara sve rezultate; zatvara se bez trzaja WAAPI-jem.
 
 ### Gallery
-CSS kolonska mreža bez rupa, filteri samo za kategorije sa najmanje 3 rada (trenutno `Sve`, `Venčanice i svečano`, `Muška odeća`), tab podvlačenje u `baize`. Lightbox ima fokus trap, strelice, `Escape`, povrat fokusa i `Detalj 2×` lupy sa nativnim skrolovanjem.
+CSS kolonska mreža bez rupa, filteri samo za kategorije sa najmanje 3 rada (trenutno `Sve`, `Venčanice i svečano`, `Muška odeća`), tab podvlačenje u `baize`. Lightbox ima fokus trap, bočne strelice (Prethodna/Sledeća), `Escape`, klik na pozadinu i povrat fokusa; nema 2× lupe.
 
 ### Contact map
-Sivi Google Maps embed sa filterom `grayscale(1) contrast(1.05)`, fallback u `stone` bez pilula; okvir `1px line`, `2px` radius.
+Sivi Google Maps embed sa filterom `grayscale(1) contrast(1.05)`, centriran na koordinate ateljea (`z=16`), `iframe` se učitava direktno bez probe; fallback u `stone` sa adresom bez pilula. Na `< 1024px` mapa ide do ivica ekrana (`mobile-bleed`, bez bočnih ivica i radijusa); na `lg` okvir `1px line`, `2px` radius.
 
 ## Accessibility
 - WCAG 2.2 AA kontrasti za sve tekst/pozadinu parove (vidi Colors).
 - Vidljiv `:focus-visible` outline `2px` sa `3px` offsetom; boja `baize` na svetlom, `chalk` na tamnom/`baize`/footeru. Nema `clip-path` na fokusabilnim kontrolama.
-- Skip link, jedan `h1` po stranici, semantičke sekcije, povezane labele, `aria-pressed` na filterima i lupi, `aria-expanded` na akordeonu, error summary sa fokusom, `44px`+ ciljevi.
+- Skip link, jedan `h1` po stranici, semantičke sekcije, povezane labele, `aria-pressed` na filterima, `aria-expanded` na akordeonu, error summary sa fokusom, `44px`+ ciljevi za glavne akcije; kompaktni footer linkovi su `36px` (iznad WCAG 2.2 AA minimuma od `24px`).
 - `prefers-reduced-motion` isključuje canvas, animacije, scrub, View Transitions i tranzicije.
 - Dekorativni motivi su `aria-hidden`; tehničke skice imaju `role="img"` i `aria-label`.
 

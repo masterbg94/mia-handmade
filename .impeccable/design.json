@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-30T15:50:00Z",
+  "generatedAt": "2026-12-31T15:30:00Z",
   "title": "Design System: Mia handmade",
   "extensions": {
     "colorMeta": {
@@ -209,7 +209,7 @@
       {
         "name": "ease-out-expo",
         "value": "cubic-bezier(0.22, 1, 0.36, 1)",
-        "purpose": "Hero chalk line draw and deliberate reveals."
+        "purpose": "Mouse chalk trail and deliberate reveals."
       },
       {
         "name": "ease-wipe",
@@ -318,8 +318,8 @@
     "keyCharacteristics": [
       "Chalk, Porcelain and Stone surfaces with Graphite text and one Baize action colour",
       "Bricolage Grotesque display, Hanken Grotesk body, Spline Sans Mono only for real timeframes",
-      "Sharp image edges, 2px controls and text below photographs",
-      "Six purposeful interactions: chalk line and mouse trail, service cut-wipe, scroll stitch, WAAPI FAQ, View Transitions with 2x zoom, auto-hide header",
+      "Sharp image edges, 2px controls and text below photographs; the home hero is a full-height cover photo with a flat Baize veil and chalk text",
+      "Six purposeful interactions: chalk mouse trail, service cut-wipe, scroll stitch, WAAPI FAQ, View Transitions with 2x zoom, auto-hide header",
       "Flat by default: tonal bands and 1px rules, shadows only on floating elements"
     ],
     "rules": [
@@ -330,7 +330,7 @@
       },
       {
         "name": "The Sharp Cut Rule",
-        "body": "Photographs are sharp rectangles with labels below them; never rounded balloons or text over gradients.",
+        "body": "Photographs are sharp rectangles with labels below them. The sole exception is the home hero: full-height cover photo under a flat Baize 78% veil with chalk text and no gradient.",
         "section": "layout"
       },
       {
@@ -345,7 +345,7 @@
       },
       {
         "name": "The First Screen Promise Rule",
-        "body": "On mobile the hero image starts at y <= 430px and the contact form starts before 560px.",
+        "body": "On mobile the home hero fills 100svh with headline, primary CTA, phone and note visible without scrolling; the contact form starts before 560px.",
         "section": "layout"
       },
       {
@@ -362,14 +362,15 @@
     "dos": [
       "Use Chalk/Stone/Graphite/Baize bands with one Baize accent.",
       "Use Bricolage Grotesque for headlines and one weight accent at most.",
-      "Use sharp image edges, 2px controls and captions below photographs.",
+      "Use sharp image edges, 2px controls and captions below photographs outside the home hero.",
+      "Keep the home hero veil flat Baize 78% and all hero text Chalk.",
       "Keep UI text at 12px minimum and touch targets at 44px minimum.",
       "Preserve visible focus and skip link; stop all motion for reduced motion."
     ],
     "donts": [
       "Reintroduce bordo/burgundy, red CTA buttons or legacy tokens (oxblood, bone, blush, thread, coal).",
-      "Use Brass for small text on light surfaces.",
-      "Put text over photographs or use dark gradients over images.",
+      "Use Brass for small text on light surfaces or over the photo hero.",
+      "Put text over photographs or use dark gradients over images, except the home hero flat Baize veil. Never use a gradient scrim.",
       "Use pill buttons, rounded image balloons, paper-dots, tape-ticks or marquee.",
       "Use decorative 01/02/03 indexes.",
       "Invent prices, reviews, founder details, availability or address details."
@@ -378,6 +379,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "609d12d2386dfcfd051c6d49e32ae5f7bd0ada889767de02f8cf19f446c9bae0"
+    "digest": "05bf92b4f43d9ed908f1d3593e67f74446545224c15696c92e529d6c56d521d4"
   }
 }

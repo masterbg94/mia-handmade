@@ -61,7 +61,7 @@ export function ChalkTrail() {
         const age = now - previous.t
         const life = Math.max(0, 1 - age / TRAIL_LIFE_MS)
         if (life <= 0) continue
-        ctx.strokeStyle = `rgba(29, 59, 46, ${(0.18 * life).toFixed(3)})`
+        ctx.strokeStyle = `rgba(245, 244, 239, ${(0.2 * life).toFixed(3)})`
         ctx.lineWidth = 1.5
         ctx.lineCap = "round"
         ctx.beginPath()

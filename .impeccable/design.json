@@ -1,0 +1,383 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-30T15:50:00Z",
+  "title": "Design System: Mia handmade",
+  "extensions": {
+    "colorMeta": {
+      "chalk": {
+        "role": "background",
+        "displayName": "Chalk",
+        "canonical": "#f5f4ef",
+        "tonalRamp": [
+          "#777875",
+          "#a5a5a2",
+          "#ccccc7",
+          "#e3e2dd",
+          "#f5f4ef",
+          "#f6f5f1",
+          "#f8f7f3",
+          "#faf9f6"
+        ]
+      },
+      "porcelain": {
+        "role": "surface",
+        "displayName": "Porcelain",
+        "canonical": "#fcfbf8",
+        "tonalRamp": [
+          "#7a7b79",
+          "#a9aaa8",
+          "#d2d1cf",
+          "#e9e8e6",
+          "#fcfbf8",
+          "#fcfbf9",
+          "#fdfcfa",
+          "#fdfdfb"
+        ]
+      },
+      "stone": {
+        "role": "alternating-section",
+        "displayName": "Stone",
+        "canonical": "#e7e5dc",
+        "tonalRamp": [
+          "#71716d",
+          "#9c9c95",
+          "#c0bfb8",
+          "#d6d4cc",
+          "#e7e5dc",
+          "#eae8e0",
+          "#eeece6",
+          "#f2f1ec"
+        ]
+      },
+      "graphite": {
+        "role": "text",
+        "displayName": "Graphite",
+        "canonical": "#181b19",
+        "tonalRamp": [
+          "#141715",
+          "#151817",
+          "#171a18",
+          "#171a18",
+          "#181b19",
+          "#343635",
+          "#595b59",
+          "#808280"
+        ]
+      },
+      "muted": {
+        "role": "secondary-text",
+        "displayName": "Muted",
+        "canonical": "#535852",
+        "tonalRamp": [
+          "#2e322f",
+          "#3c403c",
+          "#474c46",
+          "#4e524d",
+          "#535852",
+          "#686c67",
+          "#838782",
+          "#a0a3a0"
+        ]
+      },
+      "baize": {
+        "role": "primary",
+        "displayName": "Baize",
+        "canonical": "#1d3b2e",
+        "tonalRamp": [
+          "#16251f",
+          "#182d24",
+          "#1b3429",
+          "#1c382c",
+          "#1d3b2e",
+          "#385347",
+          "#5c7269",
+          "#83938c"
+        ]
+      },
+      "baize-deep": {
+        "role": "deep-accent",
+        "displayName": "Baize Deep",
+        "canonical": "#13291f",
+        "tonalRamp": [
+          "#111d18",
+          "#12211a",
+          "#12251d",
+          "#13271e",
+          "#13291f",
+          "#2f433a",
+          "#55655e",
+          "#7d8984"
+        ]
+      },
+      "brass": {
+        "role": "dark-detail",
+        "displayName": "Brass",
+        "canonical": "#c8a469",
+        "tonalRamp": [
+          "#635439",
+          "#88714b",
+          "#a78a59",
+          "#b99862",
+          "#c8a469",
+          "#cfaf7b",
+          "#d7bd93",
+          "#e1cdac"
+        ]
+      },
+      "line": {
+        "role": "border",
+        "displayName": "Line",
+        "canonical": "#d5d2c7",
+        "tonalRamp": [
+          "#696963",
+          "#908f88",
+          "#b2b0a6",
+          "#c5c3b9",
+          "#d5d2c7",
+          "#dad7ce",
+          "#e1dfd7",
+          "#e8e6e0"
+        ]
+      },
+      "line-control": {
+        "role": "control-border",
+        "displayName": "Line Control",
+        "canonical": "#858880",
+        "tonalRamp": [
+          "#454844",
+          "#5c5f5a",
+          "#70736c",
+          "#7c7f77",
+          "#858880",
+          "#94968f",
+          "#a7a9a4",
+          "#bcbeb9"
+        ]
+      },
+      "error": {
+        "role": "error",
+        "displayName": "Error",
+        "canonical": "#b42318",
+        "tonalRamp": [
+          "#5a1a15",
+          "#7b1d16",
+          "#962017",
+          "#a72218",
+          "#b42318",
+          "#bd3d34",
+          "#c96159",
+          "#d68680"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Bricolage Grotesque headlines and section titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Hanken Grotesk body, navigation and controls."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Small uppercase Hanken Grotesk labels."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Spline Sans Mono for real timeframes and measurements only."
+      }
+    },
+    "shadows": [
+      {
+        "name": "input-focus",
+        "value": "0 0 0 3px rgba(29,59,46,0.18)",
+        "purpose": "Visible Baize focus ring on inputs."
+      },
+      {
+        "name": "input-invalid",
+        "value": "0 0 0 3px rgba(180,35,24,0.14)",
+        "purpose": "Inline validation error state."
+      },
+      {
+        "name": "floating-whatsapp",
+        "value": "0 16px 36px -14px rgba(24,27,25,0.55)",
+        "purpose": "Only floating contact button shadow."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Hero chalk line draw and deliberate reveals."
+      },
+      {
+        "name": "ease-wipe",
+        "value": "cubic-bezier(0.65, 0, 0.35, 1)",
+        "purpose": "Service image cut-wipe transition."
+      },
+      {
+        "name": "duration-standard",
+        "value": "200ms",
+        "purpose": "Buttons, links and header hide."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0.01ms",
+        "purpose": "prefers-reduced-motion fallback disables canvas, scrub, wipes and view transitions."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1440px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main conversion action; Baize background with chalk text, 2px radius.",
+      "html": "<button class=\"ds-btn-primary\">Zakažite termin</button>",
+      "css": ".ds-btn-primary { min-height:48px; display:inline-flex; align-items:center; justify-content:center; gap:8px; border:1px solid #1d3b2e; border-radius:2px; background:#1d3b2e; color:#f5f4ef; padding:0.8rem 1.5rem; font-family:Hanken Grotesk,sans-serif; font-size:0.925rem; font-weight:600; } .ds-btn-primary:hover { background:#181b19; border-color:#181b19; } .ds-btn-primary:focus-visible { outline:2px solid #1d3b2e; outline-offset:3px; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary action on light surfaces; control border with graphite hover.",
+      "html": "<button class=\"ds-btn-outline\">Pišite na WhatsApp</button>",
+      "css": ".ds-btn-outline { min-height:48px; display:inline-flex; align-items:center; justify-content:center; gap:8px; border:1px solid #858880; border-radius:2px; background:transparent; color:#181b19; padding:0.8rem 1.5rem; font-family:Hanken Grotesk,sans-serif; font-size:0.925rem; font-weight:600; } .ds-btn-outline:hover { background:#181b19; border-color:#181b19; color:#f5f4ef; }"
+    },
+    {
+      "name": "Light Button",
+      "kind": "button",
+      "refersTo": "button-light",
+      "description": "Primary action on dark Graphite or Baize surfaces.",
+      "html": "<button class=\"ds-btn-light\">Piši na WhatsApp</button>",
+      "css": ".ds-btn-light { min-height:48px; display:inline-flex; align-items:center; justify-content:center; gap:8px; border:1px solid #f5f4ef; border-radius:2px; background:#f5f4ef; color:#181b19; padding:0.8rem 1.5rem; font-family:Hanken Grotesk,sans-serif; font-size:0.925rem; font-weight:600; } .ds-btn-light:hover { background:#fcfbf8; border-color:#fcfbf8; }"
+    },
+    {
+      "name": "Ghost Light Button",
+      "kind": "button",
+      "refersTo": "button-ghost-light",
+      "description": "Secondary action on dark surfaces; transparent with chalk border.",
+      "html": "<button class=\"ds-btn-ghost-light\">Kontakt</button>",
+      "css": ".ds-btn-ghost-light { min-height:48px; display:inline-flex; align-items:center; justify-content:center; gap:8px; border:1px solid rgba(245,244,239,0.4); border-radius:2px; background:transparent; color:#f5f4ef; padding:0.8rem 1.5rem; font-family:Hanken Grotesk,sans-serif; font-size:0.925rem; font-weight:600; } .ds-btn-ghost-light:hover { background:#f5f4ef; color:#181b19; border-color:#f5f4ef; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Booking form field with porcelain surface, control border and Baize focus.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">IME *</span><input class=\"ds-input\" placeholder=\"Vaše ime\"></label>",
+      "css": ".ds-field { display:block; } .ds-field-label { display:block; margin-bottom:7px; color:#181b19; font-family:Hanken Grotesk,sans-serif; font-size:12px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; } .ds-input { width:100%; min-height:52px; border:1px solid #858880; border-radius:2px; background:#fcfbf8; color:#181b19; padding:0.85rem 1rem; font-family:Hanken Grotesk,sans-serif; font-size:0.95rem; } .ds-input::placeholder { color:#535852; } .ds-input:focus { outline:none; border-color:#1d3b2e; box-shadow:0 0 0 3px rgba(29,59,46,0.18); }"
+    },
+    {
+      "name": "Navigation Link",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Desktop navigation link with 2px Baize active underline.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Glavna navigacija\"><a class=\"ds-nav-link ds-nav-active\" aria-current=\"page\" href=\"/usluge\">Usluge</a></nav>",
+      "css": ".ds-nav { display:flex; gap:28px; } .ds-nav-link { position:relative; padding:8px 0; color:#535852; text-decoration:none; font-family:Hanken Grotesk,sans-serif; font-size:0.925rem; font-weight:500; } .ds-nav-link::after { content:\"\"; position:absolute; left:0; right:0; bottom:-4px; height:2px; background:#1d3b2e; transform:scaleX(0); transform-origin:left; transition:transform 300ms ease; } .ds-nav-link:hover,.ds-nav-active { color:#181b19; } .ds-nav-link:hover::after,.ds-nav-active::after { transform:scaleX(1); }"
+    },
+    {
+      "name": "Service Row",
+      "kind": "card",
+      "refersTo": "service-index",
+      "description": "Editorial service index row separated by 1px rules with mono timeframe.",
+      "html": "<article class=\"ds-service-row\"><h3>Venčanice i svečane haljine</h3><p class=\"ds-mono\">6–10 nedelja</p><p>Od prve skice do poslednje probe.</p></article>",
+      "css": ".ds-service-row { border-top:1px solid #d5d2c7; border-bottom:1px solid #d5d2c7; border-left:2px solid transparent; padding:24px 0 24px 16px; } .ds-service-row h3 { margin:0; color:#181b19; font-family:Bricolage Grotesque,sans-serif; font-size:1.85rem; font-weight:540; line-height:1.05; } .ds-mono { color:#1d3b2e; font-family:Spline Sans Mono,monospace; font-size:0.85rem; }"
+    },
+    {
+      "name": "FAQ Row",
+      "kind": "custom",
+      "refersTo": "faq",
+      "description": "Controlled details row with WAAPI panel animation and Baize plus marker.",
+      "html": "<details class=\"ds-faq\" open><summary class=\"ds-faq-summary\"><span>Kako da zakažem termin?</span><span class=\"ds-faq-icon\">+</span></summary><p class=\"ds-faq-copy\">Najbrže kroz formu na stranici Kontakt.</p></details>",
+      "css": ".ds-faq { border-bottom:1px solid #d5d2c7; } .ds-faq-summary { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; padding:20px 0; list-style:none; color:#181b19; font-family:Bricolage Grotesque,sans-serif; font-size:1.5rem; font-weight:500; line-height:1.2; } .ds-faq-summary::-webkit-details-marker { display:none; } .ds-faq-icon { display:inline-flex; width:36px; height:36px; flex:none; align-items:center; justify-content:center; border:1px solid #858880; color:#181b19; transition:transform 200ms ease; } .ds-faq[open] .ds-faq-icon { transform:rotate(45deg); background:#1d3b2e; border-color:#1d3b2e; color:#f5f4ef; } .ds-faq-copy { margin:0; padding:0 40px 24px 0; color:#535852; font-family:Hanken Grotesk,sans-serif; font-size:0.98rem; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Kreda i sukno",
+    "overview": "A calm, precise atelier portfolio built like a tailor's worktable: chalk-white ground, sharp graphite typography, and one deep baize green carrying primary actions and page close. Warmth and proof come from real fabric, seam, hand and tool photography, not rounded badges. Tailoring motifs stay restrained: cut line, stitched dash, pattern notch and technical flats.",
+    "keyCharacteristics": [
+      "Chalk, Porcelain and Stone surfaces with Graphite text and one Baize action colour",
+      "Bricolage Grotesque display, Hanken Grotesk body, Spline Sans Mono only for real timeframes",
+      "Sharp image edges, 2px controls and text below photographs",
+      "Six purposeful interactions: chalk line and mouse trail, service cut-wipe, scroll stitch, WAAPI FAQ, View Transitions with 2x zoom, auto-hide header",
+      "Flat by default: tonal bands and 1px rules, shadows only on floating elements"
+    ],
+    "rules": [
+      {
+        "name": "The One Accent Rule",
+        "body": "Baize is the only saturated brand colour; red (#b42318) exists only for form errors.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sharp Cut Rule",
+        "body": "Photographs are sharp rectangles with labels below them; never rounded balloons or text over gradients.",
+        "section": "layout"
+      },
+      {
+        "name": "The Mono Truth Rule",
+        "body": "Spline Sans Mono is reserved for real timeframes, measurements and phone blocks, never decorative indexes.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Italic Headline Rule",
+        "body": "Headlines use Bricolage weight contrast; italic appears only in the one human quote on O nama.",
+        "section": "typography"
+      },
+      {
+        "name": "The First Screen Promise Rule",
+        "body": "On mobile the hero image starts at y <= 430px and the contact form starts before 560px.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat by Default Rule",
+        "body": "Separate sections with tonal bands and 1px rules; reserve shadows for floating lightbox and WhatsApp button.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Motion With Meaning Rule",
+        "body": "Every animation explains the craft (chalk line, fabric cut, sewing stitch) and is fully disabled under reduced motion.",
+        "section": "motion"
+      }
+    ],
+    "dos": [
+      "Use Chalk/Stone/Graphite/Baize bands with one Baize accent.",
+      "Use Bricolage Grotesque for headlines and one weight accent at most.",
+      "Use sharp image edges, 2px controls and captions below photographs.",
+      "Keep UI text at 12px minimum and touch targets at 44px minimum.",
+      "Preserve visible focus and skip link; stop all motion for reduced motion."
+    ],
+    "donts": [
+      "Reintroduce bordo/burgundy, red CTA buttons or legacy tokens (oxblood, bone, blush, thread, coal).",
+      "Use Brass for small text on light surfaces.",
+      "Put text over photographs or use dark gradients over images.",
+      "Use pill buttons, rounded image balloons, paper-dots, tape-ticks or marquee.",
+      "Use decorative 01/02/03 indexes.",
+      "Invent prices, reviews, founder details, availability or address details."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "609d12d2386dfcfd051c6d49e32ae5f7bd0ada889767de02f8cf19f446c9bae0"
+  }
+}

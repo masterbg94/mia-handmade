@@ -2,23 +2,15 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowUpRight, Check } from "lucide-react"
-import { CtaBand, PageHero } from "@/components/shared"
-import { ServiceQuiz } from "@/components/service-quiz"
-import { services, timeframes } from "@/lib/site"
-import { RevealObserver } from "@/components/reveal-observer"
+import { Eyebrow, PageHero } from "@/components/shared"
+import { ServiceSketch } from "@/components/service-sketch"
+import { services, whatsappHref } from "@/lib/site"
 
 export const metadata: Metadata = {
   title: "Usluge — šivenje i krojenje po meri",
   description:
     "Venčanice i svečane haljine, prepravke i širenje, muška odeća po meri, kostimi i uniforme. Pogledajte šta sve radimo u ateljeu Mia handmade.",
   alternates: { canonical: "/usluge" },
-}
-
-const serviceTimeframes: Record<string, string> = {
-  "vencanice-i-svecane-haljine": "6–10 nedelja",
-  "prepravke-i-sirenje": "3–10 dana",
-  "muska-odeca-po-meri": "3–6 nedelja",
-  "kostimi-i-uniforme": "Po dogovoru",
 }
 
 export default function ServicesPage() {
@@ -30,27 +22,44 @@ export default function ServicesPage() {
           <>
             Sve što možete
             <br />
-            <em className="font-light italic text-oxblood">da zašijete</em> na meru.
+            da zašijete na meru.
           </>
         }
         intro="Jedan atelje za obećanja, svakodnevicu i scenu. Od venčanice koja se pamti do sakoa koji stoji tačno tamo gde treba — radimo komade po meri, ali i prepravke koje produžavaju život omiljenoj garderobi."
-        meta={["Sve usluge", "Mere uživo", "Probe po dogovoru"]}
-      />
+      >
+        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
+          Okvirni rokovi zavise od modela, tkanine i broja proba; tačan rok
+          potvrđujemo na konsultaciji.
+        </p>
+      </PageHero>
 
-      <section className="border-b border-line bg-cream">
-        <div className="wrap grid gap-px sm:grid-cols-2 lg:grid-cols-4" aria-label="Brzi prelaz na usluge">
-          {services.map((service) => (
+      <section className="border-b border-line bg-porcelain" aria-label="Brzi prelaz na usluge">
+        <div className="wrap grid sm:grid-cols-2 lg:grid-cols-4">
+          {services.map((service, index) => (
             <Link
               key={service.slug}
               href={`#${service.slug}`}
-              className="group flex items-baseline justify-between gap-4 border-t border-line py-5 pr-6 transition-colors hover:text-oxblood sm:border-t-0 sm:border-l sm:px-6 lg:first:border-l-0 lg:first:pl-0"
+              className={`group flex items-center justify-between gap-3 border-b border-line py-4 no-underline transition-colors hover:text-baize ${
+                index === services.length - 1 ? "border-b-0 sm:border-b" : ""
+              } ${index % 2 === 1 ? "sm:border-l sm:border-line sm:pl-5" : ""} ${
+                index >= 2 ? "lg:border-t lg:border-line" : "lg:border-t-0"
+              } ${
+                index === 2 ? "lg:border-l-0 lg:pl-0" : ""
+              } ${index >= 2 ? "lg:pl-5" : ""} ${
+                index === 0 ? "lg:pl-0" : ""
+              }`}
             >
-              <span className="font-display text-[1.2rem] leading-tight">
-                {service.title}
+              <span>
+                <span className="block font-display text-[1.15rem] leading-tight [font-weight:540]">
+                  {service.title}
+                </span>
+                <span className="mt-1 block font-mono text-xs text-baize">
+                  {service.timeframe}
+                </span>
               </span>
               <ArrowUpRight
-                className="h-4 w-4 shrink-0 text-muted transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-oxblood"
-                strokeWidth={1.5}
+                className="h-4 w-4 shrink-0 text-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-baize"
+                strokeWidth={1.6}
                 aria-hidden="true"
               />
             </Link>
@@ -65,80 +74,80 @@ export default function ServicesPage() {
             key={service.slug}
             id={service.slug}
             className={`scroll-mt-[calc(var(--header-h)+1.5rem)] border-b border-line ${
-              index % 2 === 1 ? "bg-cream" : "bg-bone"
+              index % 2 === 1 ? "bg-stone" : "bg-chalk"
             }`}
           >
-            <div className="wrap py-16 sm:py-20 lg:py-28">
-              <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
+            <div className="wrap py-12 sm:py-20 lg:py-24">
+              <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-16">
                 <div
-                  className={`relative aspect-[4/5] overflow-hidden bg-sand lg:col-span-5 ${
+                  className={`relative aspect-[4/5] overflow-hidden bg-stone lg:col-span-5 ${
                     reversed ? "lg:order-2" : ""
                   }`}
-                  data-reveal
                 >
-                  <Image
-                    src={service.image}
-                    alt={service.imageAlt}
-                    fill
-                    loading={index === 0 ? "eager" : undefined}
-                    sizes="(max-width: 1024px) 100vw, 42vw"
-                    className="object-cover"
-                  />
+                  {service.image ? (
+                    <Image
+                      src={service.image}
+                      alt={service.imageAlt}
+                      fill
+                      loading={index === 0 ? "eager" : undefined}
+                      sizes="(max-width: 1024px) 100vw, 42vw"
+                      className="object-cover"
+                    />
+                  ) : service.sketch ? (
+                    <ServiceSketch variant={service.sketch} alt={service.imageAlt} />
+                  ) : null}
                 </div>
 
-                <div className={`lg:col-span-7 ${reversed ? "lg:order-1" : ""}`} data-reveal>
-                  <p className="eyebrow flex items-center gap-3 text-oxblood">
-                    <span className="inline-block h-px w-8 bg-rosewood" aria-hidden="true" />
-                    Usluga
-                  </p>
-                  <h2 className="mt-4 font-display text-[clamp(2.2rem,4.3vw,3.9rem)] leading-[0.98] tracking-[-0.03em]">
-                    {service.title}
-                  </h2>
-                  <p className="mt-6 max-w-2xl text-[1rem] leading-relaxed text-muted">
+                <div className={`lg:col-span-7 ${reversed ? "lg:order-1" : ""}`}>
+                  <Eyebrow>Usluga</Eyebrow>
+                  <div className="mt-4 flex flex-wrap items-baseline gap-x-5 gap-y-2">
+                    <h2 className="font-display text-[clamp(2.1rem,4vw,3.65rem)] leading-[1] tracking-[-0.025em] [font-weight:540]">
+                      {service.title}
+                    </h2>
+                    <p className="flex items-center gap-2">
+                      <span className="label text-muted">Okvirni rok</span>
+                      <span className="font-mono text-[0.95rem] text-baize">
+                        {service.timeframe}
+                      </span>
+                    </p>
+                  </div>
+                  <p className="mt-5 max-w-2xl text-[1rem] leading-relaxed text-muted">
                     {service.description}
                   </p>
 
-                  <div className="mt-8 grid gap-7 border-t border-line pt-7 sm:grid-cols-2">
-                    <div>
-                      <h3 className="label text-muted">Šta uključuje</h3>
-                      <ul className="mt-4 space-y-2.5">
-                        {service.includes.map((item) => (
-                          <li key={item} className="flex items-start gap-2.5 text-sm leading-relaxed">
-                            <Check
-                              className="mt-0.5 h-4 w-4 shrink-0 text-oxblood"
-                              strokeWidth={1.6}
-                              aria-hidden="true"
-                            />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                    <div>
-                      <h3 className="label text-muted">Okvirni rok</h3>
-                      <p className="mt-4 font-display text-[2rem] leading-none tracking-[-0.02em]">
-                        {serviceTimeframes[service.slug]}
-                      </p>
-                      <p className="mt-3 text-sm leading-relaxed text-muted">
-                        Tačan rok dobijate na konsultaciji, na osnovu modela, tkanine i
-                        broja proba.
-                      </p>
-                    </div>
+                  <div className="mt-6 border-t border-line pt-5 sm:mt-8 sm:pt-6">
+                    <h3 className="label text-muted">Šta uključuje</h3>
+                    <ul className="mt-4 grid gap-x-8 gap-y-2.5 sm:grid-cols-2">
+                      {service.includes.map((item) => (
+                        <li key={item} className="flex items-start gap-2.5 text-[0.95rem] leading-relaxed">
+                          <Check
+                            className="mt-0.5 h-4 w-4 shrink-0 text-baize"
+                            strokeWidth={1.6}
+                            aria-hidden="true"
+                          />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
 
-                  <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                  <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center">
                     <Link
                       href={`/kontakt?usluga=${service.slug}`}
                       className="btn btn-primary"
                     >
                       {service.ctaLabel}
-                      <ArrowUpRight className="h-4 w-4" strokeWidth={1.6} />
+                      <ArrowUpRight className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
                     </Link>
                     <a
-                      href="#mini-vodic"
+                      href={whatsappHref(
+                        `Zdravo! Zanima me: ${service.title}. Želim da zakažem konsultaciju.`,
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="btn btn-outline"
                     >
-                      Nisam siguran — vodič
+                      Pišite na WhatsApp
                     </a>
                   </div>
                 </div>
@@ -148,51 +157,33 @@ export default function ServicesPage() {
         )
       })}
 
-      {/* Mini vodic */}
-      <section id="mini-vodic" className="scroll-mt-[calc(var(--header-h)+1.5rem)] section bg-bone">
-        <div className="wrap grid gap-10 lg:grid-cols-12 lg:gap-14">
-          <div className="lg:col-span-5" data-reveal>
-            <p className="eyebrow flex items-center gap-3 text-oxblood">
-              <span className="inline-block h-px w-8 bg-rosewood" aria-hidden="true" />
-              Mini vodič
-            </p>
-            <h2 className="section-title mt-5">
-              Izaberite pravu
-              <br />
-              uslugu u tri koraka.
+      <section className="border-b border-line bg-chalk">
+        <div className="wrap flex flex-col gap-6 py-12 sm:py-16 lg:flex-row lg:items-center lg:justify-between">
+          <div className="max-w-2xl">
+            <h2 className="font-display text-[clamp(1.9rem,3.2vw,2.75rem)] leading-[1.02] tracking-[-0.02em] [font-weight:540]">
+              Niste sigurni koja usluga je prava?
             </h2>
-            <p className="mt-6 max-w-md text-[0.98rem] leading-relaxed text-muted">
-              Nije potrebno da znate tačan naziv usluge. Recite nam šta imate i
-              kakav vam je rok, a vodič će predložiti polaznu tačku. Odluka uvek
-              ostaje vaša.
+            <p className="mt-4 text-[1rem] leading-relaxed text-muted">
+              Pošaljite nam šta imate ili fotografiju komada — odgovaramo lično i
+              predlažemo rešenje.
             </p>
-
-            <dl className="mt-9 space-y-5 border-t border-line pt-7 text-sm">
-              {timeframes.map((item) => (
-                <div key={item.label} className="grid grid-cols-[1fr_auto] gap-x-4">
-                  <dt className="text-muted">{item.label}</dt>
-                  <dd className="label uppercase tracking-[0.1em] text-ink">
-                    {item.time}
-                  </dd>
-                  <dd className="col-span-2 mt-1 text-xs leading-relaxed text-muted">
-                    {item.note}
-                  </dd>
-                </div>
-              ))}
-            </dl>
           </div>
-          <div className="lg:col-span-7" data-reveal>
-            <ServiceQuiz />
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+            <a
+              href={whatsappHref()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-primary"
+            >
+              Piši na WhatsApp
+              <ArrowUpRight className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
+            </a>
+            <Link href="/kontakt" className="text-link">
+              ili popuni formu
+            </Link>
           </div>
         </div>
       </section>
-
-      <CtaBand
-        eyebrow="Konsultacija"
-        title="Nije sigurno koja usluga? To ćemo rešiti na razgovoru."
-        description="Recite nam šta vam treba i za kada. Predložićemo termin i okvirni rok — bez obaveze."
-      />
-      <RevealObserver />
     </>
   )
 }

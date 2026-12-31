@@ -12,6 +12,12 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Vendored skill/agent assets, not application code.
+    ".agents/**",
+    ".opencode/**",
+    ".codex/**",
+    // Verification runtime (Chrome profile, evidence), not application code.
+    ".verify/**",
   ]),
 ]);
 
